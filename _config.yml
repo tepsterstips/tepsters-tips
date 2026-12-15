@@ -21,15 +21,13 @@ location: The Pacific Northwest
 lang: en-US
 
 # --- Web address -----------------------------------------------------
-# While the site lives at smpearson.github.io/tepsters-tips these two stay
-# as they are. When the site moves to its own domain (for example
-# https://www.tepsterstips.com), set url to that address and baseurl to "".
-# SETUP-CHECKLIST.md, step 6, walks through it.
-url: "https://smpearson.github.io"
-baseurl: "/tepsters-tips"
+# The site's own domain. baseurl stays "" (empty) on its own domain.
+# The CNAME file in the top folder holds the same address for GitHub Pages.
+url: "https://www.tepsterstips.com"
+baseurl: ""
 
-# Search engines. Keep this false until the site is on its own domain and
-# Tom has reviewed every page. Then set it to true so Google can list it.
+# Search engines. Keep this false until Tom has reviewed every page.
+# Then set it to true so Google can list it.
 indexable: false
 
 # --- YouTube ---------------------------------------------------------

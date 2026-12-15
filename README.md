@@ -3,7 +3,7 @@
 The website for **Tepsters Tips** (Science Meets Curiosity) and author **Tom Pearson**: videos,
 books and, later, a shop.
 
-- **Preview:** https://smpearson.github.io/tepsters-tips/
+- **Live:** https://www.tepsterstips.com
 - **Tom, start here:** [START-HERE.md](START-HERE.md)
 - **AI assistants, read first:** [AI-INSTRUCTIONS.md](AI-INSTRUCTIONS.md)
 - **Guides:** [setup checklist](owner-guide/SETUP-CHECKLIST.md) ·

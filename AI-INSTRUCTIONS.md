@@ -39,17 +39,16 @@ change. Keep answers short, and give one complete file per message.
 - After a change is committed to `main`, GitHub rebuilds the site in about 1-2 minutes. The
   **Actions** tab shows each build ("pages build and deployment"); a red X means the build
   failed, usually because of a YAML mistake (see "Common mistakes" below).
-- Links and image paths inside templates must use `{{ '/path/' | relative_url }}` so they keep
-  working at both the temporary address (`smpearson.github.io/tepsters-tips`) and the site's
-  own domain.
+- Links and image paths inside templates must use `{{ '/path/' | relative_url }}`.
+- The `CNAME` file in the top folder holds `www.tepsterstips.com` for GitHub Pages. Don't
+  delete or rename it.
 
 ## Web address (domain) and accounts
 
 - The domain is **tepsterstips.com**, registered at **Porkbun**. The site's main address is
   **https://www.tepsterstips.com**; the bare `tepsterstips.com` redirects to it.
 - In `_config.yml` the matching settings are `url: "https://www.tepsterstips.com"` and
-  `baseurl: ""` (at the temporary address they are `https://smpearson.github.io` and
-  `/tepsters-tips`).
+  `baseurl: ""`.
 - DNS records in Porkbun that keep the site working, never to be deleted: four **A** records
   with an empty Host (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`,
   `185.199.111.153`), a **CNAME** with Host `www` pointing to `GITHUB-USERNAME.github.io`

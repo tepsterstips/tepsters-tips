@@ -43,9 +43,9 @@ The free plan is all you need.
 
 ## 4. Your web address: tepsterstips.com (nothing to buy)
 
-**tepsterstips.com** is being registered for you, paid several years ahead, and connected to the
-site. For now it's held in another Porkbun account (Porkbun is the domain company); step 6 moves
-it into your own. Once it's connected, the site's address is **https://www.tepsterstips.com**.
+**tepsterstips.com** is registered for you, paid several years ahead, and connected to the
+site, which is live at **https://www.tepsterstips.com**. For now the address is held in another
+Porkbun account (Porkbun is the domain company); step 6 moves it into your own.
 
 Your business card says www.tomtepster.com; use www.tepsterstips.com on new cards.
 

@@ -16,10 +16,9 @@ website fee, no website builder, and nothing locked in. Here is what you need to
 - **Built for easy reading:** a text-size and high-contrast button (the **Aa** button at the
   top), no pop-ups, no autoplay, and it works on computers, tablets and phones.
 
-Its web address is **tepsterstips.com**, already registered for you and paid several years
-ahead. Until that address is connected, the site lives at a temporary preview address:
-**https://smpearson.github.io/tepsters-tips/**. Search engines are asked not to list it until
-you've reviewed everything.
+It's live at **https://www.tepsterstips.com**. The address is registered for you and paid
+several years ahead. Search engines are asked not to list the site until you've reviewed
+everything.
 
 ## What to do first
 
