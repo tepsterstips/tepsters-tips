@@ -112,7 +112,6 @@ navigation:
 # =====================================================================
 #  Technical settings below. Change only with care.
 # =====================================================================
-image: /assets/images/og-image.jpg
 logo: /assets/images/logo-badge-512.png
 markdown: kramdown
 kramdown:
@@ -134,8 +133,9 @@ collections:
     permalink: /shop/:name/
 
 defaults:
+  # image = the picture shown when a page is shared on social media or in messages
   - scope: { path: "" }
-    values: { layout: page }
+    values: { layout: page, image: /assets/images/og-image.jpg }
   - scope: { path: "", type: books }
     values: { layout: book }
   - scope: { path: "", type: products }

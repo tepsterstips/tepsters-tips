@@ -10,7 +10,7 @@ layout: default
     </div>
   </header>
   <div class="wrap prose-wrap">
-    {%- if page.image %}<img class="post-image" src="{{ page.image | relative_url }}" alt="{{ page.image_alt }}">{% endif %}
+    {%- if page.image and page.image != "/assets/images/og-image.jpg" %}<img class="post-image" src="{{ page.image | relative_url }}" alt="{{ page.image_alt }}">{% endif %}
     <div class="prose">{{ content }}</div>
     {%- if page.video %}
     <div class="post-video">{% assign pv = site.data.latest_videos | where: "id", page.video | first %}{% if pv %}{% include video-card.html video=pv %}{% else %}<a class="btn btn-subscribe" href="https://www.youtube.com/watch?v={{ page.video }}" rel="noopener">{% include icon.html name="youtube" %}<span>Watch the video</span></a>{% endif %}</div>

@@ -11,6 +11,7 @@ kindle_unlimited: true
 amazon_url: https://a.co/d/0aImMpUA
 audiobook_url: ""
 sample_url: ""
+image: /assets/images/book-pearson-ancestry-cover.jpg   # picture shown when the page is shared
 cover: /assets/images/book-pearson-ancestry-cover.jpg
 cover_alt: "Cover of Pearson Ancestry: From England To America by Tom Pearson: a tall sailing ship over an old map."
 back_cover: ""

@@ -12,6 +12,7 @@ kindle_unlimited: true   # shows "Read free with Kindle Unlimited"
 amazon_url: https://a.co/d/0frrLT8W
 audiobook_url: ""        # add when the audiobook is ready
 sample_url: ""           # link to a free sample chapter (a PDF in assets/books/) when ready
+image: /assets/images/book-20-things-cover.jpg   # picture shown when the page is shared
 cover: /assets/images/book-20-things-cover.jpg
 cover_alt: "Cover of 20 Things I Wish Someone Had Told Me by Tom E. Pearson: a mountain trail at sunrise with a signpost reading Love, Choices, Mistakes, Friendship, Courage, Gratitude, Faith, Dreams, Letting Go."
 back_cover: /assets/images/book-20-things-back.jpg
