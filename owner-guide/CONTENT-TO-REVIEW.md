@@ -36,6 +36,9 @@ This list points at the parts that need your eye most, and the questions only yo
 - **Work with me:** three ways to work together (featured products, creator collaborations,
   interviews and conversations) and a "How I work" list. These are suggestions; keep, change or
   remove any of them.
+- **Work with me, "Scan or share":** QR codes for your website and your YouTube channel, with
+  PNG and SVG downloads for flyers, slides and business cards. The YouTube code uses your
+  channel's permanent address, so it keeps working even if you change your @ handle.
 - **Shop "coming soon" cards:** merch, prints and bookmarks, audiobooks, and gear from the videos.
 - **Channel topics** on the Videos page, taken from your channel description, plus "Hands-on DIY"
   for the Audi and metalwork videos.

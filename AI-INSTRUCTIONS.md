@@ -65,6 +65,7 @@ change. Keep answers short, and give one complete file per message.
 | Site-wide settings (name, contact email, newsletter, shop on/off, social links, menu) | `_config.yml` |
 | Books (one file per book; text below the `---` is the description) | `_books/*.md` |
 | Book covers, photos, logo | `assets/images/` |
+| QR codes for the website and the YouTube channel (PNG for print, SVG for any size), shown on the Work with me page | `assets/images/qr/` |
 | Hand-picked videos (first one shows big) | `_data/featured_videos.yml` |
 | Playlists | `_data/playlists.yml` |
 | Latest videos (machine-written from YouTube, don't edit by hand) | `_data/latest_videos.json` |
