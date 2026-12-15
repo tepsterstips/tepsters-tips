@@ -1,0 +1,24 @@
+---
+title: Podcast
+description: Podcast episodes from Tepsters Tips.
+permalink: /podcast/
+sitemap: false
+layout: bare
+---
+<header class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">Podcast</p>
+    <h1>Podcast</h1>
+  </div>
+</header>
+<div class="wrap"><div class="search-wrap">
+  {%- if site.data.podcast.size > 0 %}
+  <ul class="post-list">
+    {%- for ep in site.data.podcast %}
+    <li><h2><a href="{{ ep.url }}" rel="noopener" data-track="podcast-{{ forloop.index }}">{{ ep.title }}</a></h2><p class="post-date">{{ ep.date | date: "%B %-d, %Y" }}</p><p>{{ ep.description }}</p></li>
+    {%- endfor %}
+  </ul>
+  {%- else %}
+  <p>Podcast episodes will appear here.</p>
+  {%- endif %}
+</div></div>

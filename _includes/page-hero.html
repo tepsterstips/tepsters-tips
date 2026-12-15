@@ -1,0 +1,7 @@
+<header class="page-hero{% if include.dark %} page-hero-dark{% endif %}">
+  <div class="wrap">
+    {%- if include.eyebrow %}<p class="eyebrow">{{ include.eyebrow }}</p>{% endif %}
+    <h1>{{ include.title | default: page.title }}</h1>
+    {%- if include.lead %}<p class="lead">{{ include.lead }}</p>{% endif %}
+  </div>
+</header>

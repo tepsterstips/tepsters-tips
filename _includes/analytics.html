@@ -1,0 +1,10 @@
+{%- comment -%}
+  Privacy-friendly visitor counts with GoatCounter: no cookies, no personal data.
+  Switched on only when analytics.goatcounter is filled in _config.yml, and only on
+  the live site (never while previewing on a computer).
+  Links with data-track="..." are counted as clicks, for example "amazon-..."
+  and "youtube-..." links, so Tom can see which links send people to Amazon or YouTube.
+{%- endcomment -%}
+{%- if site.analytics.goatcounter != "" and jekyll.environment == "production" -%}
+<script data-goatcounter="https://{{ site.analytics.goatcounter }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+{%- endif -%}

@@ -1,0 +1,28 @@
+---
+title: Articles
+description: Articles and notes from Tom Pearson and Tepsters Tips.
+permalink: /articles/
+layout: bare
+---
+<header class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">Articles</p>
+    <h1>Articles</h1>
+    <p class="lead">Notes, deeper dives and the stories behind the videos and books.</p>
+  </div>
+</header>
+<div class="wrap"><div class="search-wrap">
+  {%- if site.posts.size > 0 %}
+  <ul class="post-list">
+    {%- for post in site.posts %}
+    <li>
+      <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+      <p class="post-date"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time></p>
+      <p>{{ post.description | default: post.excerpt | strip_html | truncatewords: 45 }}</p>
+    </li>
+    {%- endfor %}
+  </ul>
+  {%- else %}
+  <p>No articles yet. New ones will appear here.</p>
+  {%- endif %}
+</div></div>

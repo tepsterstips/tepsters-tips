@@ -1,0 +1,133 @@
+---
+layout: default
+description: >-
+  Engineer, author and lifelong question-asker Tom Pearson explores science, human
+  history, health and hands-on DIY on Tepsters Tips, and writes books about the
+  lessons life teaches along the way.
+body_class: home
+---
+{%- assign long_videos = site.data.latest_videos | where: "short", false -%}
+{%- assign latest = long_videos | first -%}
+{%- assign featured_book = site.books | where: "featured", true | first -%}
+{%- unless featured_book %}{% assign featured_book = site.books | sort: "order" | first %}{% endunless -%}
+
+<section class="space home-hero" aria-labelledby="home-title">
+  <div class="orbit" aria-hidden="true"></div>
+  <div class="wrap home-hero-grid">
+    <div class="home-hero-text">
+      <p class="eyebrow">Science Meets Curiosity</p>
+      <h1 id="home-title">Curious minds <span class="accent">welcome.</span></h1>
+      <p class="lead">I'm Tom Pearson: engineer, author and lifelong question-asker. On Tepsters Tips I explore how the world works, from the first humans' journey out of Africa to tracking down what's really wrong with a car, and I write about the lessons life teaches along the way.</p>
+      <div class="btn-row">
+        <a class="btn btn-amazon btn-large" href="{{ featured_book.url | relative_url }}">{% include icon.html name="book" %}<span>Get the new book</span></a>
+        <a class="btn btn-subscribe btn-large" href="{{ site.youtube.subscribe_url }}" rel="noopener" data-track="subscribe-home">{% include icon.html name="youtube" %}<span>Subscribe</span></a>
+      </div>
+    </div>
+    {%- if latest %}
+    <div class="home-hero-video">
+      {% include video-card.html video=latest size="big" label="Latest video" %}
+    </div>
+    {%- endif %}
+  </div>
+</section>
+
+{%- if featured_book %}
+<section class="cream section" aria-labelledby="featured-book">
+  <div class="wrap book-feature">
+    <a class="book-feature-cover" href="{{ featured_book.url | relative_url }}" tabindex="-1" aria-hidden="true">
+      <img src="{{ featured_book.cover | relative_url }}" alt="" width="330" height="497" loading="lazy">
+    </a>
+    <div class="book-feature-text">
+      <p class="eyebrow">The new book</p>
+      <h2 id="featured-book"><a href="{{ featured_book.url | relative_url }}" class="plain-link">{{ featured_book.title }}</a></h2>
+      {%- if featured_book.subtitle != "" %}<p class="book-subtitle">{{ featured_book.subtitle }}</p>{% endif %}
+      <p class="book-hook">{{ featured_book.hook }}</p>
+      <p>{{ featured_book.short }}</p>
+      {% include buy-buttons.html book=featured_book %}
+      <p><a href="{{ featured_book.url | relative_url }}">Read more about the book</a></p>
+      {%- for q in featured_book.quotes limit:1 %}
+      <figure class="pull-quote">
+        <blockquote><p>&ldquo;{{ q.text }}&rdquo;</p></blockquote>
+        <figcaption>&mdash; {{ q.source }}</figcaption>
+      </figure>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+<section class="section" aria-labelledby="from-channel">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">From the channel</p>
+        <h2 id="from-channel">More to watch</h2>
+      </div>
+      <a class="more" href="{{ '/videos/' | relative_url }}">All videos {% include icon.html name="arrow" %}</a>
+    </div>
+    {%- assign pick = site.data.featured_videos | first %}
+    <div class="feature-grid">
+      {% include video-card.html video=pick size="big" label="Hand-picked" %}
+      <div class="feature-side">
+        {%- for v in long_videos offset:1 limit:3 %}
+        {% include video-card.html video=v %}
+        {%- endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section cream" aria-labelledby="books-shop">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Books &amp; shop</p>
+        <h2 id="books-shop">Books by Tom</h2>
+      </div>
+      <a class="more" href="{{ '/shop/' | relative_url }}">Visit the shop {% include icon.html name="arrow" %}</a>
+    </div>
+    {%- assign shop_products = site.products | where: "featured", true -%}
+    {%- if site.shop.enabled and shop_products.size > 0 %}
+    <div class="product-cards spaced">
+      {%- for p in shop_products limit:4 %}
+      <article class="product-card"><a href="{{ p.url | relative_url }}"><img src="{{ p.image | relative_url }}" alt="{{ p.image_alt }}" loading="lazy"><span class="video-title">{{ p.title }}</span><span>{{ p.price }}</span></a></article>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+    <div class="book-grid">
+      {%- assign books = site.books | sort: "order" %}
+      {%- for b in books %}
+      {% include book-card.html book=b %}
+      {%- endfor %}
+    </div>
+    {%- unless site.shop.enabled %}
+    <p class="buy-note spaced-top">Coming soon to the shop: Tepsters Tips merch, art prints and bookmarks, and audiobook editions.</p>
+    {%- endunless %}
+  </div>
+</section>
+
+<section class="section" aria-labelledby="about-teaser">
+  <div class="wrap about-teaser">
+    <img class="portrait" src="{{ '/assets/images/tom-pearson.jpg' | relative_url }}" alt="Tom Pearson smiling, wearing glasses and a navy fleece jacket." width="320" height="337" loading="lazy">
+    <div>
+      <p class="eyebrow">A bit about me</p>
+      <h2 id="about-teaser">Hi, I'm Tom.</h2>
+      <p>I grew up on a farm in Indiana, taking apart motors, toasters, engines and water pumps to see how they worked. That curiosity became a 35-year career as a manufacturing and process engineer in the computer industry, at Intel and HP, helping turn complex technical ideas into real products, from personal computers to smart watches.</p>
+      <p>These days I'm still asking how things work, and sharing what I find.</p>
+      <ul class="stats">
+        <li><span class="stat-num">35</span><span class="stat-label">years as an engineer</span></li>
+        <li><span class="stat-num">30</span><span class="stat-label">U.S. patents</span></li>
+        <li><span class="stat-num">{{ site.books.size }}</span><span class="stat-label">{% if site.books.size == 1 %}book{% else %}books{% endif %} published</span></li>
+      </ul>
+      <a class="btn btn-secondary" href="{{ '/about/' | relative_url }}">More about Tom {% include icon.html name="arrow" %}</a>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  {% include newsletter.html id="home" %}
+  <div class="find-me">
+    <p class="eyebrow">Find me on</p>
+    {% include social-links.html large=true %}
+  </div>
+</div>

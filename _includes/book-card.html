@@ -1,0 +1,12 @@
+{%- assign b = include.book -%}
+<article class="book-card">
+  <a class="book-card-cover" href="{{ b.url | relative_url }}" tabindex="-1" aria-hidden="true">
+    <img src="{{ b.cover | relative_url }}" alt="" loading="lazy" decoding="async" width="300" height="452">
+  </a>
+  <div class="book-card-body">
+    <h3 class="book-card-title"><a href="{{ b.url | relative_url }}">{{ b.title }}</a></h3>
+    <p class="book-card-meta">{{ b.genre }} &middot; {{ b.released }}</p>
+    <p class="book-card-short">{{ b.short }}</p>
+    {% include buy-buttons.html book=b compact=true %}
+  </div>
+</article>

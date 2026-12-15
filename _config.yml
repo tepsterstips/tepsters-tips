@@ -1,0 +1,160 @@
+# =====================================================================
+#  Tepsters Tips website: main settings
+#  ---------------------------------------------------------------------
+#  This is the one file for site-wide settings. Every setting has a
+#  comment saying what it does. Leave a value as "" (empty) to switch
+#  that feature off: the site hides it automatically.
+#
+#  After you change this file, GitHub rebuilds the site in 1-2 minutes.
+#  AI assistants: read AI-INSTRUCTIONS.md before changing anything.
+# =====================================================================
+
+# --- Who and what ----------------------------------------------------
+title: Tepsters Tips
+tagline: Science Meets Curiosity
+author_name: Tom Pearson
+description: >-
+  Tepsters Tips is the home of engineer and author Tom Pearson: curiosity-driven
+  videos on science, human history, health and hands-on DIY, plus his books,
+  including "20 Things I Wish Someone Had Told Me."
+location: The Pacific Northwest
+lang: en-US
+
+# --- Web address -----------------------------------------------------
+# While the site lives at smpearson.github.io/tepsters-tips these two stay
+# as they are. When the site moves to its own domain (for example
+# https://www.tepsterstips.com), set url to that address and baseurl to "".
+# SETUP-CHECKLIST.md, step 6, walks through it.
+url: "https://smpearson.github.io"
+baseurl: "/tepsters-tips"
+
+# Search engines. Keep this false until the site is on its own domain and
+# Tom has reviewed every page. Then set it to true so Google can list it.
+indexable: false
+
+# --- YouTube ---------------------------------------------------------
+youtube:
+  channel_name: Tepsters Tips
+  channel_url: https://www.youtube.com/@tepsterstips
+  channel_id: UCqxrF6Uzh3DorrOeUPwYyAg
+  # The Subscribe button opens YouTube with the subscribe prompt shown.
+  subscribe_url: https://www.youtube.com/@tepsterstips?sub_confirmation=1
+
+# --- Contact ---------------------------------------------------------
+contact:
+  # The public email address shown on the site. Still to be decided.
+  # Example: hello@tepsterstips.com
+  email: ""
+  # Address a contact form sends to (from a form service such as Formspree).
+  # Example: https://formspree.io/f/abcdwxyz . Leave "" to hide the form.
+  form_action: ""
+
+# --- Newsletter ------------------------------------------------------
+newsletter:
+  # Fill ONE of these after choosing a newsletter service (see
+  # SETUP-CHECKLIST.md, step 8). Leave both "" and the site shows a
+  # "Subscribe on YouTube" invitation instead.
+  #
+  # signup_url: the link to the service's own sign-up page.
+  signup_url: ""
+  # form_action: the address the service gives for an embedded sign-up form.
+  form_action: ""
+  # The name the service expects for the email box (usually "email").
+  email_field: email
+
+# --- Visitor counts (privacy-friendly, no cookies) --------------------
+analytics:
+  # GoatCounter site code, e.g. "tepsterstips" for tepsterstips.goatcounter.com.
+  # Leave "" for no visitor counting at all.
+  goatcounter: ""
+
+# --- Shop ------------------------------------------------------------
+shop:
+  # false = the Shop page shows the books (Buy on Amazon) and says that
+  #         merch, prints and audiobooks are coming.
+  # true  = products from the _products folder are shown and can be bought
+  #         through their payment links. Also shows the shop policies link.
+  enabled: false
+  ships_to: the United States and Canada
+  sells_from: Oregon, United States
+
+# --- Amazon ----------------------------------------------------------
+amazon:
+  # Set to true once Tom has joined Amazon Associates and swapped in his
+  # tagged links. This shows the required disclosure line on the site.
+  associates: false
+  # Tom's Amazon Author Page link (author.amazon.com or amazon.com/author/...).
+  author_page_url: ""
+
+# --- Social links (shown in the footer and on the About page) ---------
+# Add more lines in the same shape to show more icons. Supported icons:
+# youtube, instagram, facebook, x, tiktok, linkedin, threads, email, amazon.
+social_links:
+  - name: YouTube
+    icon: youtube
+    url: https://www.youtube.com/@tepsterstips
+
+# --- Menu across the top ----------------------------------------------
+navigation:
+  - title: Videos
+    url: /videos/
+  - title: Books
+    url: /books/
+  - title: Shop
+    url: /shop/
+  - title: About
+    url: /about/
+  - title: Work with me
+    url: /work-with-me/
+  - title: Contact
+    url: /contact/
+
+# =====================================================================
+#  Technical settings below. Change only with care.
+# =====================================================================
+image: /assets/images/og-image.jpg
+logo: /assets/images/logo-badge-512.png
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+timezone: America/Los_Angeles
+permalink: /articles/:year/:title/
+
+plugins:
+  - jekyll-sitemap
+  - jekyll-seo-tag
+
+collections:
+  books:
+    output: true
+    permalink: /books/:name/
+  products:
+    output: true
+    permalink: /shop/:name/
+
+defaults:
+  - scope: { path: "" }
+    values: { layout: page }
+  - scope: { path: "", type: books }
+    values: { layout: book }
+  - scope: { path: "", type: products }
+    values: { layout: product }
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+
+exclude:
+  - README.md
+  - START-HERE.md
+  - AI-INSTRUCTIONS.md
+  - AGENTS.md
+  - CLAUDE.md
+  - GEMINI.md
+  - LICENSE.md
+  - owner-guide
+  - tools
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
+  - "*.py"

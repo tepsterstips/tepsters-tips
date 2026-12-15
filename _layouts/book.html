@@ -1,0 +1,96 @@
+---
+layout: default
+---
+{%- assign b = page -%}
+<article class="book-page">
+  <header class="book-hero">
+    <div class="wrap book-hero-grid">
+      <div class="book-hero-cover">
+        <img src="{{ b.cover | relative_url }}" alt="{{ b.cover_alt }}" width="400" height="603" fetchpriority="high">
+      </div>
+      <div class="book-hero-text">
+        <p class="eyebrow"><a href="{{ '/books/' | relative_url }}">Books</a> &middot; {{ b.genre }}</p>
+        <h1>{{ b.title }}</h1>
+        {%- if b.subtitle and b.subtitle != "" %}<p class="book-subtitle">{{ b.subtitle }}</p>{% endif %}
+        <p class="book-byline">by {{ b.author }} &middot; {{ b.released }}</p>
+        {%- if b.hook %}<p class="book-hook">{{ b.hook }}</p>{% endif %}
+        {% include buy-buttons.html book=b %}
+        {%- for q in b.quotes limit:1 %}
+        <figure class="pull-quote">
+          <blockquote><p>&ldquo;{{ q.text }}&rdquo;</p></blockquote>
+          <figcaption>&mdash; {{ q.source }}</figcaption>
+        </figure>
+        {%- endfor %}
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap book-body">
+    <div class="prose book-description">
+      <h2>About the book</h2>
+      {{ content }}
+    </div>
+    <aside class="book-aside" aria-label="Book details">
+      <dl class="book-facts">
+        <dt>Author</dt><dd>{{ b.author }}</dd>
+        <dt>Published</dt><dd>{{ b.released }}</dd>
+        <dt>Formats</dt><dd>{{ b.formats | join: ", " }}</dd>
+        <dt>Genre</dt><dd>{{ b.genre }}</dd>
+      </dl>
+      {%- if b.tags.size > 0 %}
+      <ul class="tag-list" aria-label="Topics">
+        {%- for t in b.tags %}<li>{{ t }}</li>{% endfor %}
+      </ul>
+      {%- endif %}
+      {%- if b.back_cover and b.back_cover != "" %}
+      <figure class="back-cover">
+        <img src="{{ b.back_cover | relative_url }}" alt="{{ b.back_cover_alt }}" loading="lazy" width="300" height="451">
+        <figcaption>Back cover</figcaption>
+      </figure>
+      {%- endif %}
+    </aside>
+  </div>
+
+  {%- if b.gallery.size > 0 %}
+  <section class="wrap book-gallery" aria-label="From the book">
+    {%- for g in b.gallery %}
+    <figure>
+      <img src="{{ g.src | relative_url }}" alt="{{ g.alt }}" loading="lazy">
+      {%- if g.caption %}<figcaption>{{ g.caption }}</figcaption>{% endif %}
+    </figure>
+    {%- endfor %}
+  </section>
+  {%- endif %}
+
+  {%- if b.quotes.size > 1 %}
+  <section class="wrap quotes-more" aria-label="What readers say">
+    {%- for q in b.quotes offset:1 %}
+    <figure class="pull-quote"><blockquote><p>&ldquo;{{ q.text }}&rdquo;</p></blockquote><figcaption>&mdash; {{ q.source }}</figcaption></figure>
+    {%- endfor %}
+  </section>
+  {%- endif %}
+
+  {%- if b.related_videos.size > 0 %}
+  <section class="wrap section" aria-labelledby="book-videos">
+    <h2 id="book-videos" class="section-title">Watch on the channel</h2>
+    <div class="video-grid">
+      {%- for vid in b.related_videos %}
+        {%- assign found = site.data.latest_videos | where: "id", vid | first -%}
+        {%- unless found %}{%- assign found = site.data.featured_videos | where: "id", vid | first -%}{% endunless -%}
+        {%- if found %}{% include video-card.html video=found %}{% endif %}
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endif %}
+
+  <section class="wrap section">
+    <div class="buy-band">
+      <img src="{{ b.cover | relative_url }}" alt="" width="90" height="136" loading="lazy">
+      <div>
+        <h2>Ready to read <em>{{ b.title }}</em>?</h2>
+        {% include buy-buttons.html book=b compact=true %}
+      </div>
+    </div>
+    {%- if site.amazon.associates %}<p class="small-print">As an Amazon Associate I earn from qualifying purchases.</p>{% endif %}
+  </section>
+</article>

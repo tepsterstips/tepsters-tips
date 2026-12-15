@@ -1,0 +1,24 @@
+---
+title: Search
+description: Search the Tepsters Tips site for books, videos and articles.
+permalink: /search/
+sitemap: false
+layout: bare
+---
+<header class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">Search</p>
+    <h1>Search the site</h1>
+    <p class="lead">Find books, videos and pages.</p>
+  </div>
+</header>
+<div class="wrap"><div class="search-wrap">
+  <form id="search-form" class="search-box" role="search" data-index="{{ '/search.json' | relative_url }}" action="{{ '/search/' | relative_url }}">
+    <label class="sr-only" for="search-input">Search for</label>
+    <input id="search-input" type="search" name="q" autocomplete="off" placeholder="Try &ldquo;Audi&rdquo; or &ldquo;migration&rdquo;">
+    <button class="btn btn-primary btn-large" type="submit">{% include icon.html name="search" %}<span>Search</span></button>
+  </form>
+  <p id="search-status" class="search-status" role="status" aria-live="polite"></p>
+  <ul id="search-results" class="search-results"></ul>
+  <noscript><p>Search needs JavaScript. You can also browse the <a href="{{ '/books/' | relative_url }}">Books</a> and <a href="{{ '/videos/' | relative_url }}">Videos</a> pages.</p></noscript>
+</div></div>

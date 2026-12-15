@@ -1,0 +1,51 @@
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand brand-footer" href="{{ '/' | relative_url }}">
+        <img class="brand-badge" src="{{ '/assets/images/logo-badge.png' | relative_url }}" alt="" width="48" height="48" loading="lazy">
+        <span class="brand-text">
+          <span class="brand-name">{{ site.title }}</span>
+          <span class="brand-tag">{{ site.tagline }}</span>
+        </span>
+      </a>
+      <p class="footer-line">Never stop asking questions.</p>
+      {% include social-links.html %}
+      {%- if site.contact.email != "" %}
+      <p class="footer-email">{% include icon.html name="mail" %}<a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></p>
+      {%- endif %}
+    </div>
+
+    <nav class="footer-col" aria-label="Explore">
+      <h2 class="footer-heading">Explore</h2>
+      <ul>
+        {%- for item in site.navigation %}
+        <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
+        {%- endfor %}
+        <li><a href="{{ '/newsletter/' | relative_url }}">Newsletter</a></li>
+        {%- if site.posts.size > 0 %}<li><a href="{{ '/articles/' | relative_url }}">Articles</a></li>{% endif %}
+        {%- if site.data.podcast.size > 0 %}<li><a href="{{ '/podcast/' | relative_url }}">Podcast</a></li>{% endif %}
+        <li><a href="{{ '/search/' | relative_url }}">Search</a></li>
+      </ul>
+    </nav>
+
+    <nav class="footer-col" aria-label="Policies">
+      <h2 class="footer-heading">The fine print</h2>
+      <ul>
+        <li><a href="{{ '/privacy/' | relative_url }}">Privacy policy</a></li>
+        <li><a href="{{ '/cookies/' | relative_url }}">Cookie notice</a></li>
+        <li><a href="{{ '/terms/' | relative_url }}">Terms of use</a></li>
+        <li><a href="{{ '/affiliate-disclosure/' | relative_url }}">Affiliate disclosure</a></li>
+        {%- if site.shop.enabled %}<li><a href="{{ '/shop-policies/' | relative_url }}">Shipping &amp; returns</a></li>{% endif %}
+        <li><a href="{{ '/accessibility/' | relative_url }}">Accessibility</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="wrap footer-bottom">
+    <p>&copy; {{ site.time | date: '%Y' }} {{ site.author_name }}. All rights reserved.</p>
+    {%- if site.amazon.associates %}
+    <p class="footer-disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
+    {%- endif %}
+    <a class="back-to-top" href="#top">{% include icon.html name="up" %}<span>Back to top</span></a>
+  </div>
+</footer>

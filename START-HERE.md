@@ -1,0 +1,56 @@
+# Start here: your Tepsters Tips website
+
+Hi Tom! This is your website, built from your survey answers. It is yours to keep: no monthly
+website fee, no website builder, and nothing locked in. Here is what you need to know.
+
+## What you have
+
+- A complete site with **Home, Videos, Books (with a page for each book), Shop, About, Work with
+  me and Contact**, plus Search, a Newsletter page, and the fine-print pages (privacy, cookies,
+  terms, affiliate disclosure, accessibility, and shop policies for later).
+- **Your YouTube channel built in:** your hand-picked favorites, your latest videos, and a
+  Subscribe button on every page.
+- **Your books** with covers, full descriptions, review quotes and Buy on Amazon buttons.
+- **A shop that's ready for later:** for now it shows your books and what's coming (merch,
+  prints and bookmarks, audiobooks). When you're ready, you add products and switch it on.
+- **Built for easy reading:** a text-size and high-contrast button (the **Aa** button at the
+  top), no pop-ups, no autoplay, and it works on computers, tablets and phones.
+
+Right now it lives at a temporary preview address:
+**https://smpearson.github.io/tepsters-tips/**. Search engines are asked not to list it until
+it moves to your own web address and you've reviewed everything.
+
+## What to do first
+
+1. **Read through the site** and note anything you'd like changed. All the text is a first
+   draft written from your answers. [owner-guide/CONTENT-TO-REVIEW.md](owner-guide/CONTENT-TO-REVIEW.md)
+   lists the drafts and a few questions only you can answer.
+2. **Set up your accounts** with [owner-guide/SETUP-CHECKLIST.md](owner-guide/SETUP-CHECKLIST.md).
+   It goes step by step: your GitHub account, moving the site into it, your web address, your
+   email, the newsletter, and so on. Do them in order; each step says how long it takes.
+3. **Learn the update routine** in [owner-guide/HOW-TO-UPDATE.md](owner-guide/HOW-TO-UPDATE.md):
+   how to add a book, feature a video, write an article or add a product with ChatGPT or Gemini.
+
+## How it works, in one paragraph
+
+The website is a set of plain text files stored on GitHub (a free service for storing and
+publishing files). Whenever a file changes, GitHub rebuilds the site and publishes it, free, in
+about a minute or two. You change things by editing a file on github.com, and your AI assistant
+can write the new text for you. Every change is saved in the history, so nothing is ever lost.
+
+## Working with an AI assistant
+
+Your AI assistant should read **AI-INSTRUCTIONS.md** first. That file tells it how the site is
+organized and your rules: check with you before changing anything, no political content, keep
+personal email addresses private, and keep the site calm, fast and easy to read. When you start
+a conversation with ChatGPT or Gemini about the site, paste that file in first (the update guide
+has ready-made prompts).
+
+## What it costs
+
+- **GitHub and the website itself:** free.
+- **Your web address (domain):** a yearly fee to a domain company.
+- **Email at your domain:** depends on the email service you pick (the checklist compares options).
+- **Newsletter, contact form, visitor counts:** all have free starter plans.
+- **Shop (later):** no monthly fee with simple payment links; the payment company takes a small
+  fee from each sale.

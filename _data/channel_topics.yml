@@ -1,0 +1,19 @@
+# The subjects the channel covers, shown on the Videos and Work with me pages.
+- title: Science and human history
+  text: Human evolution, ancient migrations and the Out-of-Africa story.
+  icon: globe
+- title: Health and longevity
+  text: Nutrition, aging, and how the body works.
+  icon: heart
+- title: Technology and innovation
+  text: Artificial intelligence, data centers, robotics and emerging technology.
+  icon: chip
+- title: Personal development
+  text: Human behavior, psychology and lessons for everyday life.
+  icon: compass
+- title: Hands-on DIY
+  text: Car repairs on an Audi Q5, metalwork, and projects around the home.
+  icon: wrench
+- title: Practical knowledge
+  text: Interesting discoveries, clear explanations and things people may not know.
+  icon: bulb

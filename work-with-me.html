@@ -1,0 +1,49 @@
+---
+title: Work with me
+description: Sponsorships, collaborations and interviews with Tom Pearson of Tepsters Tips.
+permalink: /work-with-me/
+layout: bare
+---
+<header class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">Work with me</p>
+    <h1>Let's make something worth watching</h1>
+    <p class="lead">Tepsters Tips is built on one idea: science meets curiosity. If your product, show or channel fits that idea, I'd like to hear from you.</p>
+  </div>
+</header>
+
+<section class="section section-tight-top" aria-labelledby="ways">
+  <div class="wrap">
+    <h2 id="ways" class="section-title">Ways to work together</h2>
+    <ul class="topic-grid">
+      <li class="topic">{% include icon.html name="wrench" %}<h3>Featured products</h3><p>Tools, parts and products that fit the channel and that I would recommend to a friend.</p></li>
+      <li class="topic">{% include icon.html name="youtube" %}<h3>Creator collaborations</h3><p>Videos with other science, engineering, history and DIY creators.</p></li>
+      <li class="topic">{% include icon.html name="book" %}<h3>Interviews and conversations</h3><p>About the channel, engineering and innovation, or my books.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section cream" aria-labelledby="audience">
+  <div class="wrap">
+    <h2 id="audience" class="section-title">What the channel covers</h2>
+    <ul class="topic-grid">
+      {%- for t in site.data.channel_topics %}
+      <li class="topic">{% include icon.html name=t.icon %}<h3>{{ t.title }}</h3><p>{{ t.text }}</p></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="how">
+  <div class="wrap"><div class="prose">
+    <h2 id="how">How I work</h2>
+    <ul>
+      <li>I only feature things that fit the channel and that I'd genuinely recommend.</li>
+      <li>Sponsored content and affiliate links are always clearly labeled.</li>
+      <li>The channel stays focused on learning and curiosity. I don't take on political content.</li>
+    </ul>
+    <h2>Background</h2>
+    <p>Thirty-five years as a manufacturing and process engineer in the computer industry, including roles at Intel and HP, and 30 U.S. patents. <a href="{{ '/about/' | relative_url }}">More about Tom</a>.</p>
+    <p><a class="btn btn-primary btn-large" href="{{ '/contact/' | relative_url }}">{% include icon.html name="mail" %}<span>Get in touch</span></a></p>
+  </div></div>
+</section>

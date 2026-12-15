@@ -1,0 +1,5 @@
+<ul class="social-links{% if include.large %} social-links-large{% endif %}" aria-label="{{ site.author_name }} elsewhere">
+  {%- for s in site.social_links %}
+  <li><a href="{{ s.url }}" rel="noopener me" data-track="social-{{ s.icon }}" aria-label="{{ s.name }}">{% include icon.html name=s.icon %}{% if include.large %}<span>{{ s.name }}</span>{% endif %}</a></li>
+  {%- endfor %}
+</ul>

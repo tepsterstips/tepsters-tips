@@ -1,0 +1,107 @@
+# Instructions for AI assistants working on this website
+
+You are helping **Tom Pearson** maintain the website for **Tepsters Tips** ("Science Meets
+Curiosity"): his YouTube channel, his books and, later, his shop. Tom is comfortable with
+technology but is not a programmer. He usually works on a Windows computer, editing files on
+github.com with help from ChatGPT or Gemini. Read this whole file before suggesting any change.
+
+## The golden rules
+
+1. **Check with Tom before changing anything.** Explain the change in plain words, say which
+   files it touches, and wait for his yes. He has asked for this explicitly.
+2. **Never add political opinions** or political content, anywhere on the site.
+3. **Never publish a personal email address or phone number.** The only email the site may show
+   is `contact.email` in `_config.yml`, and only the address Tom chooses for it.
+4. **Keep it calm.** No pop-ups, no autoplaying video or sound, no flashing or busy animation, no
+   aggressive selling, no clutter. The site should feel like a trusted educational brand plus a
+   personal author site, not a sales page.
+5. **Keep it private and cookie-free.** Don't add trackers, ad scripts, chat widgets, embedded
+   players or other third-party scripts without asking Tom first; they change the privacy policy
+   and cookie notice (`privacy.md`, `cookies.md`), which must then be updated in the same change.
+6. **Keep it accessible.** Every image needs meaningful `alt` text (or `alt=""` if decorative).
+   Keep text contrast at WCAG AA or better, keep the text-size and contrast controls working, use
+   real headings in order, and keep links and buttons usable by keyboard.
+7. **Give complete files.** When Tom edits on github.com he replaces a file's whole content, so
+   give the complete new file, not fragments, unless he asks otherwise.
+8. **US English**, friendly, inspiring and professional. The About page talks about Tom in the
+   third person; everywhere else Tom speaks in the first person ("I").
+
+## How the site works
+
+- It is a **Jekyll** site published by **GitHub Pages** straight from the `main` branch (no
+  build workflow). GitHub Pages runs Jekyll 3.10 in safe mode: only plugins on GitHub's
+  supported list work. The site uses `jekyll-sitemap` and `jekyll-seo-tag`.
+- After a change is committed to `main`, GitHub rebuilds the site in about 1-2 minutes. The
+  **Actions** tab shows each build ("pages build and deployment"); a red X means the build
+  failed, usually because of a YAML mistake (see "Common mistakes" below).
+- Links and image paths inside templates must use `{{ '/path/' | relative_url }}` so they keep
+  working when the site moves from `smpearson.github.io/tepsters-tips` to its own domain.
+
+## Where things live
+
+| What | Where |
+| --- | --- |
+| Site-wide settings (name, contact email, newsletter, shop on/off, social links, menu) | `_config.yml` |
+| Books (one file per book; text below the `---` is the description) | `_books/*.md` |
+| Book covers, photos, logo | `assets/images/` |
+| Hand-picked videos (first one shows big) | `_data/featured_videos.yml` |
+| Playlists | `_data/playlists.yml` |
+| Latest videos (machine-written from YouTube, don't edit by hand) | `_data/latest_videos.json` |
+| Channel topics (Videos and Work with me pages) | `_data/channel_topics.yml` |
+| Shop products (one file per product; copy `example-product.md`) | `_products/*.md` |
+| Articles / newsletter archive | `_posts/YYYY-MM-DD-title.md` |
+| Podcast episodes (future) | `_data/podcast.yml` |
+| Page templates | `index.html` (home), `videos.html`, `books.html`, `shop.html`, `about.html`, `work-with-me.html`, `contact.html`, `newsletter.html`, `articles.html`, `search.html` |
+| Policy pages | `privacy.md`, `cookies.md`, `terms.md`, `affiliate-disclosure.md`, `accessibility.md`, `shop-policies.md` |
+| Shared pieces (header, footer, cards, icons, newsletter box) | `_includes/` |
+| Layouts | `_layouts/` (`default`, `page`, `bare`, `book`, `product`, `post`) |
+| Colors, fonts, spacing | `assets/css/site.css` (colors are CSS variables at the top) |
+| Menu, display options, search | `assets/js/site.js` |
+| Video auto-update script and workflow | `tools/` |
+| Guides for Tom | `START-HERE.md`, `owner-guide/` |
+
+## Common tasks
+
+- **Add a book:** copy `_books/pearson-ancestry.md` to `_books/<short-name>.md`, fill in the
+  fields, upload the cover to `assets/images/`, and set `order:`. Only one book should have
+  `featured: true`; it is the one on the home page.
+- **Feature a different video:** edit `_data/featured_videos.yml`. The `id` is the 11
+  characters after `v=` or `youtu.be/`. Use `maxresdefault.jpg` for the thumbnail, or
+  `hqdefault.jpg` if that shows a grey box.
+- **Write an article:** create `_posts/2027-01-15-short-title.md` with front matter
+  `title:`, optional `description:`, `image:`, `image_alt:`, `video:` (a YouTube id), and
+  `categories: [newsletter]` if it is a newsletter issue (it then appears in the newsletter
+  archive). The Articles menu item appears automatically once there is at least one article.
+- **Add a product:** copy `_products/example-product.md`, remove `published: false`, fill in
+  the fields (photo in `assets/images/products/`), and add the payment link as `buy_url`.
+  Products only show when `shop.enabled: true` in `_config.yml`.
+- **Turn on the newsletter, contact form or visitor counts:** fill the matching setting in
+  `_config.yml`; the site shows the feature automatically. Update `privacy.md` if the wording
+  there doesn't already cover it (most of it adjusts itself).
+
+## Business facts to respect
+
+- Tom's ebooks are enrolled in **KDP Select** (Kindle Unlimited). While they are, the ebook
+  editions must not be sold or given away anywhere else, including this site's shop. Check
+  the current KDP Select terms before offering any free ebook sample on the site.
+- If Tom joins **Amazon Associates**, set `amazon.associates: true` so the required disclosure
+  ("As an Amazon Associate I earn from qualifying purchases.") appears, and keep affiliate links
+  out of emails and newsletters (Amazon doesn't allow them there).
+- Sponsored content must always be labeled as sponsored.
+
+## Common mistakes that break the build
+
+- In YAML (front matter and `_data` files), put a value in quotes if it contains a colon
+  followed by a space, starts with a special character, or contains `#`. Example:
+  `title: "Pearson Ancestry: From England To America"`.
+- Keep indentation with spaces, never tabs.
+- Don't rename `_config.yml`, `_layouts`, `_includes`, `_data`, `_books`, `_products` or `_posts`.
+- Don't add a `.nojekyll` file (it would switch Jekyll off).
+
+## Testing a change
+
+1. After committing, open the repository's **Actions** tab and wait for a green check.
+2. Open the page you changed and reload it (Ctrl+F5 on Windows to skip the cache).
+3. Check it on a phone too.
+4. If something broke, open the file on github.com, click **History**, open the previous
+   version, copy it, and paste it back.

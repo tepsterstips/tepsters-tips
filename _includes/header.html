@@ -1,0 +1,36 @@
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }}, home">
+      <img class="brand-badge" src="{{ '/assets/images/logo-badge.png' | relative_url }}" alt="" width="48" height="48">
+      <span class="brand-text">
+        <span class="brand-name">{{ site.title }}</span>
+        <span class="brand-tag">{{ site.tagline }}</span>
+      </span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle-bars" aria-hidden="true"></span>
+      <span class="nav-toggle-label">Menu</span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        {%- for item in site.navigation %}
+        {%- assign item_url = item.url | relative_url %}
+        {%- assign here = page.url | relative_url %}
+        <li><a href="{{ item_url }}"{% if here == item_url or here contains item_url and item.url != '/' %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+        {%- endfor %}
+        {%- if site.posts.size > 0 %}
+        {%- assign articles_url = '/articles/' | relative_url %}
+        <li><a href="{{ articles_url }}"{% if page.url contains '/articles/' %} aria-current="page"{% endif %}>Articles</a></li>
+        {%- endif %}
+      </ul>
+      <div class="nav-tools">
+        <a class="icon-btn" href="{{ '/search/' | relative_url }}" aria-label="Search the site">{% include icon.html name="search" %}</a>
+        <button class="icon-btn" type="button" data-display-toggle aria-expanded="false" aria-controls="display-panel" aria-label="Text size and contrast">{% include icon.html name="type" %}</button>
+        <a class="btn btn-subscribe btn-small" href="{{ site.youtube.subscribe_url }}" data-track="subscribe-header" rel="noopener">{% include icon.html name="youtube" %}<span>Subscribe</span></a>
+      </div>
+    </nav>
+  </div>
+  {% include display-panel.html %}
+</header>

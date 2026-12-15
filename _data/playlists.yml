@@ -1,0 +1,6 @@
+# Playlists shown on the Videos page. The id is the part after "list=" in
+# the playlist's link.
+- id: PL_J9h6xFLGImFer_CjxH1tVjjL4SqrDvb
+  title: First Humans
+  description: Maps of how the first humans spread out of Africa and into the Americas.
+  thumbnail: https://i.ytimg.com/vi/D06FYg4AalI/hqdefault.jpg

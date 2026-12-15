@@ -1,0 +1,19 @@
+# Hand-picked videos. They appear on the Videos page in this order: the FIRST
+# one is shown big, the rest smaller beside it.
+#
+# To feature a different video: copy its YouTube link, take the 11 letters
+# after "v=" (or after "youtu.be/") as the id, and paste the title exactly.
+# thumbnail: use .../maxresdefault.jpg; if the picture comes out as a grey
+# box, change it to .../hqdefault.jpg (older uploads lack the large one).
+- id: IcdRkeTb6gM
+  title: Map of Human Migration out of Africa
+  thumbnail: https://i.ytimg.com/vi/IcdRkeTb6gM/maxresdefault.jpg
+- id: LhYRYyPdnD0
+  title: 20 Things I Wish Someone Had Told Me | Life Lessons I Learned the Hard Way
+  thumbnail: https://i.ytimg.com/vi/LhYRYyPdnD0/maxresdefault.jpg
+- id: D06FYg4AalI
+  title: Map of Humans into America
+  thumbnail: https://i.ytimg.com/vi/D06FYg4AalI/hqdefault.jpg
+- id: JZK0r0Vtxow
+  title: Portugal Foodie Trip 2024
+  thumbnail: https://i.ytimg.com/vi/JZK0r0Vtxow/maxresdefault.jpg

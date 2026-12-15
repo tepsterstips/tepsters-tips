@@ -1,0 +1,17 @@
+---
+title: Page not found
+permalink: /404.html
+sitemap: false
+layout: bare
+---
+<div class="wrap not-found">
+  <p class="eyebrow">Error 404</p>
+  <h1>That page wandered off.</h1>
+  <p class="lead centered">Keep asking questions: try the search, or start from one of these.</p>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="{{ '/' | relative_url }}">Home</a>
+    <a class="btn btn-secondary" href="{{ '/books/' | relative_url }}">Books</a>
+    <a class="btn btn-secondary" href="{{ '/videos/' | relative_url }}">Videos</a>
+    <a class="btn btn-ghost" href="{{ '/search/' | relative_url }}">{% include icon.html name="search" %}<span>Search</span></a>
+  </div>
+</div>

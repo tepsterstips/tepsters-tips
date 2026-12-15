@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en-US' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- unless site.indexable %}
+  <meta name="robots" content="noindex, nofollow">
+  {%- endunless %}
+  {% seo %}
+  <meta name="theme-color" content="#141b2d">
+  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="any">
+  <link rel="icon" type="image/png" href="{{ '/assets/images/favicon-32.png' | relative_url }}" sizes="32x32">
+  <link rel="apple-touch-icon" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}">
+  <link rel="preload" href="{{ '/assets/fonts/inter-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/space-grotesk-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <script>
+    /* Apply saved display choices before the page paints (no flash). */
+    (function () {
+      try {
+        var d = document.documentElement;
+        var t = localStorage.getItem('tt.textSize');
+        var c = localStorage.getItem('tt.contrast');
+        if (t) d.setAttribute('data-text', t);
+        if (c) d.setAttribute('data-contrast', c);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="page-{{ page.body_class | default: 'standard' }}">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  {% include header.html %}
+  <main id="main" tabindex="-1">
+    {{ content }}
+  </main>
+  {% include footer.html %}
+  <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  {% include analytics.html %}
+</body>
+</html>

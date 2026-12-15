@@ -1,0 +1,17 @@
+---
+layout: default
+---
+{% include page-hero.html eyebrow=page.eyebrow lead=page.lead %}
+<div class="wrap{% unless page.wide %} prose-wrap{% endunless %}">
+  {%- if page.template_note %}
+  <aside class="template-note" role="note">
+    <strong>Template for Tom to review.</strong> {{ page.template_note }}
+  </aside>
+  {%- endif %}
+  <div class="{% unless page.wide %}prose{% endunless %}">
+    {{ content }}
+  </div>
+  {%- if page.updated %}
+  <p class="page-updated">Last updated: {{ page.updated | date: "%B %-d, %Y" }}</p>
+  {%- endif %}
+</div>

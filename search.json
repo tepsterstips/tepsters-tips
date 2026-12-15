@@ -1,0 +1,32 @@
+---
+layout: null
+permalink: /search.json
+sitemap: false
+---
+[
+{%- assign sep = "" -%}
+{%- for b in site.books -%}
+{{ sep }}{"kind":"Book","title":{{ b.title | jsonify }},"url":{{ b.url | relative_url | jsonify }},"text":{{ b.short | append: " " | append: b.teaser | append: " " | append: b.content | strip_html | normalize_whitespace | jsonify }}}{%- assign sep = "," -%}
+{%- endfor -%}
+{%- for p in site.products -%}{%- if site.shop.enabled -%}
+{{ sep }}{"kind":"Shop","title":{{ p.title | jsonify }},"url":{{ p.url | relative_url | jsonify }},"text":{{ p.summary | append: " " | append: p.content | strip_html | normalize_whitespace | jsonify }}}{%- assign sep = "," -%}
+{%- endif -%}{%- endfor -%}
+{%- for post in site.posts -%}
+{{ sep }}{"kind":"Article","title":{{ post.title | jsonify }},"url":{{ post.url | relative_url | jsonify }},"text":{{ post.content | strip_html | normalize_whitespace | truncatewords: 80 | jsonify }}}{%- assign sep = "," -%}
+{%- endfor -%}
+{%- for v in site.data.featured_videos -%}
+{{ sep }}{"kind":"Video","title":{{ v.title | jsonify }},"url":{{ "https://www.youtube.com/watch?v=" | append: v.id | jsonify }},"text":"Favorite video"}{%- assign sep = "," -%}
+{%- endfor -%}
+{%- for v in site.data.latest_videos -%}{%- assign dup = site.data.featured_videos | where: "id", v.id | first -%}{%- unless dup -%}
+{{ sep }}{"kind":"{% if v.short %}Short{% else %}Video{% endif %}","title":{{ v.title | jsonify }},"url":{{ v.url | jsonify }},"text":{{ v.published | date: "%B %Y" | jsonify }}}{%- assign sep = "," -%}
+{%- endunless -%}{%- endfor -%}
+{%- for pl in site.data.playlists -%}
+{{ sep }}{"kind":"Playlist","title":{{ pl.title | jsonify }},"url":{{ "https://www.youtube.com/playlist?list=" | append: pl.id | jsonify }},"text":{{ pl.description | jsonify }}}{%- assign sep = "," -%}
+{%- endfor -%}
+{%- for t in site.data.channel_topics -%}
+{{ sep }}{"kind":"Channel topic","title":{{ t.title | jsonify }},"url":{{ "/videos/" | relative_url | jsonify }},"text":{{ t.text | jsonify }}}{%- assign sep = "," -%}
+{%- endfor -%}
+{%- for pg in site.pages -%}{%- if pg.title and pg.sitemap != false and pg.url != "/404.html" -%}
+{{ sep }}{"kind":"Page","title":{{ pg.title | jsonify }},"url":{{ pg.url | relative_url | jsonify }},"text":{{ pg.description | default: "" | append: " " | append: pg.content | strip_html | normalize_whitespace | truncatewords: 60 | jsonify }}}{%- assign sep = "," -%}
+{%- endif -%}{%- endfor -%}
+]

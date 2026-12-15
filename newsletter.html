@@ -1,0 +1,29 @@
+---
+title: Newsletter
+description: Occasional updates from Tepsters Tips about new videos, books, interesting discoveries and upcoming projects.
+permalink: /newsletter/
+layout: bare
+---
+{%- assign issues = site.categories.newsletter -%}
+<header class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">Newsletter</p>
+    <h1>The Tepsters Tips newsletter</h1>
+    <p class="lead">New videos, new books, interesting discoveries and upcoming projects, sent only now and then.</p>
+  </div>
+</header>
+<div class="wrap">
+  {% include newsletter.html id="page" %}
+  <section class="archive" aria-labelledby="archive">
+    <h2 id="archive">Past issues</h2>
+    {%- if issues and issues.size > 0 %}
+    <ul class="post-list">
+      {%- for post in issues %}
+      <li><h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3><p class="post-date">{{ post.date | date: "%B %-d, %Y" }}</p>{% if post.excerpt %}{{ post.excerpt | strip_html | truncatewords: 40 | prepend: "<p>" | append: "</p>" }}{% endif %}</li>
+      {%- endfor %}
+    </ul>
+    {%- else %}
+    <p>The first issue hasn't gone out yet. Past issues will be collected here.</p>
+    {%- endif %}
+  </section>
+</div>

@@ -1,0 +1,26 @@
+---
+layout: default
+---
+{%- assign p = page -%}
+<article class="wrap product-page">
+  <div class="product-grid">
+    <div class="product-media">
+      <img src="{{ p.image | relative_url }}" alt="{{ p.image_alt }}" width="600" height="600">
+    </div>
+    <div class="product-text">
+      <p class="eyebrow"><a href="{{ '/shop/' | relative_url }}">Shop</a>{% if p.category %} &middot; {{ p.category }}{% endif %}</p>
+      <h1>{{ p.title }}</h1>
+      <p class="product-price">{{ p.price }}</p>
+      <div class="prose">{{ content }}</div>
+      {%- if site.shop.enabled and p.buy_url and p.buy_url != "" %}
+      <a class="btn btn-primary btn-large" href="{{ p.buy_url }}" rel="noopener" data-track="buy-{{ p.slug }}">{% include icon.html name="cart" %}<span>{{ p.buy_label | default: "Buy now" }}</span></a>
+      <p class="buy-note">Free shipping to {{ site.shop.ships_to }}. Secure checkout.</p>
+      {%- else %}
+      <p class="buy-note">Coming soon.</p>
+      {%- endif %}
+      {%- if p.video %}
+      <p class="product-video">{% include icon.html name="youtube" %} Featured in <a href="https://www.youtube.com/watch?v={{ p.video }}" rel="noopener" data-track="youtube-video-{{ p.video }}">{{ p.video_title | default: "this video" }}</a></p>
+      {%- endif %}
+    </div>
+  </div>
+</article>
