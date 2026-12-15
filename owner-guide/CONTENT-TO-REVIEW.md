@@ -9,8 +9,8 @@ This list points at the parts that need your eye most, and the questions only yo
    listed two (*20 Things I Wish Someone Had Told Me* and *Pearson Ancestry: From England To
    America*). If there's a third, send its details and cover. The site counts books
    automatically, so nothing else needs changing.
-2. **Which web address?** Survey ideas: tepsterstips.com, tepster.com, tompearson.com. Your
-   business card says www.tomtepster.com. See SETUP-CHECKLIST.md step 4.
+2. **Your web address is tepsterstips.com** (one of your survey ideas). Your business card says
+   www.tomtepster.com, so use www.tepsterstips.com on new cards. See SETUP-CHECKLIST.md step 4.
 3. **Contact email.** Still to be decided. Until it's set, the Contact page invites people to
    comment on a video instead.
 4. **Amazon Author Page link.** Add it once you've claimed your books (checklist step 12).

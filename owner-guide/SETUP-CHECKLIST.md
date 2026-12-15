@@ -7,6 +7,11 @@ pricing page before you sign up.
 Keep a list of every account you create (website, username, what it's for) somewhere safe, such
 as a password manager.
 
+**Stuck on a step?** [HOW-TO-UPDATE.md](HOW-TO-UPDATE.md) has a ready-made prompt for each step
+(section *Help with setting up*). Paste it into any AI assistant, free versions included, and it
+will walk you through one click at a time. Never type a password, sign-in code or card number
+into an AI chat.
+
 ---
 
 ## 1. Turn on two-step sign-in for your main email (10 minutes)
@@ -19,7 +24,7 @@ Before creating new accounts, protect the email that controls them.
 ## 2. Create your GitHub account (10 minutes)
 
 1. Go to **github.com/signup** and sign up with your email. Pick a username you're happy to keep
-   (for example `tompearson` or `tepsterstips`); it will appear in the website's temporary
+   (for example `tompearson` or `tepsterstips`); it will appear in your GitHub web
    address.
 2. Confirm your email.
 3. Turn on two-step sign-in: click your picture (top right), **Settings**, **Password and
@@ -28,70 +33,59 @@ Before creating new accounts, protect the email that controls them.
 
 The free plan is all you need.
 
-## 3. Move the website into your account (10 minutes)
+## 3. Get edit access to the site (5 minutes)
 
 1. Send your GitHub username to the person who built the site (GitHub user `smpearson`).
-2. They transfer the repository to you (on GitHub: **Settings**, then **Transfer ownership**).
-3. You'll get an email from GitHub. Click the link to accept.
-4. On github.com, open the repository **tepsters-tips**, then **Settings**, then **Pages**.
-   Check that **Source** says *Deploy from a branch* and the branch is **main** with **/ (root)**.
-   Click **Save** if you had to change anything.
-5. Your temporary address becomes `https://YOUR-USERNAME.github.io/tepsters-tips/`. Open
-   `_config.yml`, click the pencil icon, and change the `url:` line to
-   `url: "https://YOUR-USERNAME.github.io"`. Click **Commit changes**.
+2. You'll be added to the site's repository as a **collaborator**. Accept the invitation from
+   GitHub's email.
+3. You can now edit every file of the site. Its settings (publishing and the web address) stay
+   with the current owner until the site moves into your account in step 6.
 
-## 4. Decide on your web address (5 minutes)
+## 4. Your web address: tepsterstips.com (nothing to buy)
 
-Your survey ideas were **tepsterstips.com**, **tepster.com** and **tompearson.com**, and your
-business card says **www.tomtepster.com**. Pick one main address. Check which are still
-available on any domain company's website. If a short one is taken, the matching name of your
-channel (tepsterstips.com) is a strong choice because it's what viewers will search for.
+**tepsterstips.com** is being registered for you, paid several years ahead, and connected to the
+site. For now it's held in another Porkbun account (Porkbun is the domain company); step 6 moves
+it into your own. Once it's connected, the site's address is **https://www.tepsterstips.com**.
 
-If your business card uses a different address than the one you choose, buy that one too and
-forward it to the main one (most domain companies offer free forwarding).
+Your business card says www.tomtepster.com; use www.tepsterstips.com on new cards.
 
-## 5. Buy the web address (15 minutes)
+## 5. Create your Porkbun account (15 minutes)
 
-Use a well-known domain company (for example Cloudflare, Porkbun, Namecheap or Squarespace
-Domains). When buying:
+1. Sign up at **porkbun.com** with your own email address.
+2. In your account settings, turn on **two-factor authentication**.
+3. If Porkbun asks you to verify your ID, do it. (Porkbun checks the ID of new accounts before
+   domains can move between accounts.)
+4. Send your Porkbun username to the person who built the site. Never send a password or a
+   sign-in code.
 
-- Choose **1 year** or more, and turn on **auto-renew** so it never lapses.
-- Make sure **WHOIS privacy** (hiding your home address from public lookups) is on. Most include
-  it free.
-- You don't need any add-ons (website builders, hosting, SSL certificates). GitHub provides the
-  hosting and the secure padlock for free.
+## 6. Take ownership of the web address and the site (20 minutes)
 
-## 6. Connect the web address to the site (20 minutes, then up to a day of waiting)
+**The web address:**
 
-Example below uses `tepsterstips.com`; use your own.
+1. Porkbun emails you that **tepsterstips.com** is being pushed to your account. Click
+   **ACCEPT TRANSFER** within 72 hours (after that it has to be sent again).
+2. In Porkbun, open **Domain Management**, then **Details** next to tepsterstips.com:
+   - update the **contact details** to your own name, address and email;
+   - check that **WHOIS privacy** is on (it hides your details from public lookups);
+   - turn on **auto-renew** with your own payment method, so the address never lapses when the
+     prepaid years run out.
+3. Leave the **DNS records** as they are. They are what connect the address to the site.
 
-**On GitHub, first verify you own the address** (protects it from being misused):
+**The site:**
 
-1. Click your picture, **Settings**, **Pages** (in the left list, under *Code, planning, and
-   automation*), then **Add a domain**.
-2. Type `tepsterstips.com` and click **Add domain**. GitHub shows a **TXT record**. Keep this page
-   open.
-
-**At your domain company, open the DNS settings** for your address and add:
-
-| Type | Name / Host | Value |
-| --- | --- | --- |
-| TXT | (the name GitHub showed, starting `_github-pages-challenge-`) | (the value GitHub showed) |
-| A | `@` | `185.199.108.153` |
-| A | `@` | `185.199.109.153` |
-| A | `@` | `185.199.110.153` |
-| A | `@` | `185.199.111.153` |
-| CNAME | `www` | `YOUR-USERNAME.github.io` |
-
-Delete any existing "parking" A or CNAME records the company added for `@` or `www`.
-
-**Back on GitHub:**
-
-1. On the verify page, click **Verify** (if it fails, wait an hour and try again).
-2. Open the **tepsters-tips** repository, **Settings**, **Pages**. Under **Custom domain** type
-   `www.tepsterstips.com` and click **Save**.
-3. When the check turns green (can take up to a day), tick **Enforce HTTPS**.
-4. Edit `_config.yml`: set `url: "https://www.tepsterstips.com"` and `baseurl: ""`. Commit.
+1. The site's repository is transferred to your GitHub account. Accept it from GitHub's email.
+2. Verify the web address on your GitHub account, so no one else can use it for a GitHub site:
+   click your picture, **Settings**, **Pages** (left list, under *Code, planning, and
+   automation*), **Add a domain**, type `tepsterstips.com`, click **Add domain**. GitHub shows a
+   TXT record. In Porkbun's DNS for tepsterstips.com add a record with **Type** `TXT`, **Host**
+   the part GitHub shows before `.tepsterstips.com`, and **Answer** the value GitHub shows. Back on
+   GitHub click **Verify** (if it fails, wait an hour and try again). The previous owner removes
+   their own verification first, because only one GitHub account can hold it.
+3. In Porkbun's DNS for tepsterstips.com, edit the **CNAME** record whose Host is `www` so its
+   Answer is `YOUR-USERNAME.github.io` (your GitHub username). Leave the four **A** records as
+   they are.
+4. Open the repository's **Settings**, then **Pages**, and check: *Deploy from a branch*,
+   **main**, **/ (root)**; **Custom domain** `www.tepsterstips.com`; **Enforce HTTPS** ticked.
 
 ## 7. Email at your web address (30 minutes)
 
@@ -100,12 +94,13 @@ You asked for a full, separate inbox (like `hello@tepsterstips.com`). Options:
 - **Google Workspace** or **Microsoft 365**: full mailbox, monthly fee per user. Easy if you like
   Gmail or Outlook.
 - **Zoho Mail**: has offered a free plan for one domain; check the current terms.
-- **Free forwarding** from your domain company: no separate inbox (mail arrives in your Gmail),
-  but no cost. You can upgrade later.
+- **Porkbun's free email forwarding** (up to 20 addresses): for example `hello@tepsterstips.com`
+  delivered to your Gmail. No separate inbox, but free, and you can switch to a full inbox later.
 
-Each service shows the DNS records to add (usually **MX** and **TXT** records), in the same DNS
-page as step 6. Then put the address in `_config.yml` under `contact:` → `email:`. It will appear
-on the Contact page and in the footer.
+Each service shows the DNS records to add (usually **MX** and **TXT** records) in Porkbun's DNS
+for tepsterstips.com. Until the address is in your own Porkbun account (step 6), send those
+records to the person who built the site to add. Then put the address in `_config.yml` under
+`contact:` → `email:`. It will appear on the Contact page and in the footer.
 
 ## 8. Newsletter (30 minutes)
 
@@ -179,13 +174,31 @@ GoatCounter dashboard.
 6. Add products (see HOW-TO-UPDATE.md), fill in everything in [brackets] in
    `shop-policies.md`, then set `shop:` → `enabled: true` in `_config.yml`.
 
-## 15. Go live in search engines (20 minutes, after steps 6 and your review)
+## 15. Go live in search engines (20 minutes, after your review)
 
 1. In `_config.yml`, set `indexable: true`. Commit.
 2. Go to **search.google.com/search-console**, add your domain, and verify it (it gives you one
-   more TXT record for your DNS).
+   more TXT record for Porkbun's DNS).
 3. Under **Sitemaps**, submit `https://www.tepsterstips.com/sitemap.xml`.
 
 ---
 
 **Done!** From here on it's just updates: see HOW-TO-UPDATE.md.
+
+---
+
+## For reference: how the web address is connected
+
+These DNS records in Porkbun connect tepsterstips.com to the site. Keep them.
+
+| Type | Host | Answer |
+| --- | --- | --- |
+| A | (blank) | `185.199.108.153` |
+| A | (blank) | `185.199.109.153` |
+| A | (blank) | `185.199.110.153` |
+| A | (blank) | `185.199.111.153` |
+| CNAME | `www` | `GITHUB-USERNAME.github.io` (the account that owns the site) |
+| TXT | `_github-pages-challenge-GITHUB-USERNAME` | (the code GitHub shows when verifying) |
+
+In `_config.yml` the matching settings are `url: "https://www.tepsterstips.com"` and
+`baseurl: ""`.

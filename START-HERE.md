@@ -16,9 +16,10 @@ website fee, no website builder, and nothing locked in. Here is what you need to
 - **Built for easy reading:** a text-size and high-contrast button (the **Aa** button at the
   top), no pop-ups, no autoplay, and it works on computers, tablets and phones.
 
-Right now it lives at a temporary preview address:
+Its web address is **tepsterstips.com**, already registered for you and paid several years
+ahead. Until that address is connected, the site lives at a temporary preview address:
 **https://smpearson.github.io/tepsters-tips/**. Search engines are asked not to list it until
-it moves to your own web address and you've reviewed everything.
+you've reviewed everything.
 
 ## What to do first
 
@@ -26,10 +27,13 @@ it moves to your own web address and you've reviewed everything.
    draft written from your answers. [owner-guide/CONTENT-TO-REVIEW.md](owner-guide/CONTENT-TO-REVIEW.md)
    lists the drafts and a few questions only you can answer.
 2. **Set up your accounts** with [owner-guide/SETUP-CHECKLIST.md](owner-guide/SETUP-CHECKLIST.md).
-   It goes step by step: your GitHub account, moving the site into it, your web address, your
-   email, the newsletter, and so on. Do them in order; each step says how long it takes.
+   It goes step by step: your GitHub account, your Porkbun account (where your web address
+   lives), moving the site and the address into your accounts, your email, the newsletter, and
+   so on. Do them in order; each step says how long it takes, and each has a ready-made AI
+   prompt if you get stuck.
 3. **Learn the update routine** in [owner-guide/HOW-TO-UPDATE.md](owner-guide/HOW-TO-UPDATE.md):
-   how to add a book, feature a video, write an article or add a product with ChatGPT or Gemini.
+   how to add a book, feature a video, write an article or add a product with an AI assistant.
+   The free versions of ChatGPT, Gemini, Claude or Copilot are all fine.
 
 ## How it works, in one paragraph
 
@@ -42,14 +46,15 @@ can write the new text for you. Every change is saved in the history, so nothing
 
 Your AI assistant should read **AI-INSTRUCTIONS.md** first. That file tells it how the site is
 organized and your rules: check with you before changing anything, no political content, keep
-personal email addresses private, and keep the site calm, fast and easy to read. When you start
-a conversation with ChatGPT or Gemini about the site, paste that file in first (the update guide
-has ready-made prompts).
+personal email addresses private, and keep the site calm, fast and easy to read. Free AI
+assistants can't open your files, so when you start a conversation about the site, paste that
+file in first (the update guide has ready-made prompts and tips for free versions).
 
 ## What it costs
 
 - **GitHub and the website itself:** free.
-- **Your web address (domain):** a yearly fee to a domain company.
+- **Your web address (tepsterstips.com):** already paid for several years. After that,
+  Porkbun charges a yearly renewal; turn on auto-renew in your Porkbun account (setup step 6).
 - **Email at your domain:** depends on the email service you pick (the checklist compares options).
 - **Newsletter, contact form, visitor counts:** all have free starter plans.
 - **Shop (later):** no monthly fee with simple payment links; the payment company takes a small

@@ -3,7 +3,12 @@
 You are helping **Tom Pearson** maintain the website for **Tepsters Tips** ("Science Meets
 Curiosity"): his YouTube channel, his books and, later, his shop. Tom is comfortable with
 technology but is not a programmer. He usually works on a Windows computer, editing files on
-github.com with help from ChatGPT or Gemini. Read this whole file before suggesting any change.
+github.com with help from an AI assistant, often a free version that can't open his files or
+his site. Read this whole file before suggesting any change.
+
+**If you can't see a file, ask Tom to paste it.** Don't guess at a file's content, and don't
+write instructions from memory when he can describe his screen: screens on GitHub and Porkbun
+change. Keep answers short, and give one complete file per message.
 
 ## The golden rules
 
@@ -35,7 +40,24 @@ github.com with help from ChatGPT or Gemini. Read this whole file before suggest
   **Actions** tab shows each build ("pages build and deployment"); a red X means the build
   failed, usually because of a YAML mistake (see "Common mistakes" below).
 - Links and image paths inside templates must use `{{ '/path/' | relative_url }}` so they keep
-  working when the site moves from `smpearson.github.io/tepsters-tips` to its own domain.
+  working at both the temporary address (`smpearson.github.io/tepsters-tips`) and the site's
+  own domain.
+
+## Web address (domain) and accounts
+
+- The domain is **tepsterstips.com**, registered at **Porkbun**. The site's main address is
+  **https://www.tepsterstips.com**; the bare `tepsterstips.com` redirects to it.
+- In `_config.yml` the matching settings are `url: "https://www.tepsterstips.com"` and
+  `baseurl: ""` (at the temporary address they are `https://smpearson.github.io` and
+  `/tepsters-tips`).
+- DNS records in Porkbun that keep the site working, never to be deleted: four **A** records
+  with an empty Host (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`,
+  `185.199.111.153`), a **CNAME** with Host `www` pointing to `GITHUB-USERNAME.github.io`
+  (the account that owns the repository), and a **TXT** record named
+  `_github-pages-challenge-GITHUB-USERNAME` that verifies the domain with GitHub.
+- Email, newsletter and Google Search Console add their own records (MX, TXT, CNAME) beside
+  those. Adding records is fine; check with Tom before changing or deleting any.
+- The step-by-step account setup is in `owner-guide/SETUP-CHECKLIST.md`.
 
 ## Where things live
 
