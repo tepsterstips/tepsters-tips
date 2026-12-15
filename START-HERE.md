@@ -17,8 +17,7 @@ website fee, no website builder, and nothing locked in. Here is what you need to
   top), no pop-ups, no autoplay, and it works on computers, tablets and phones.
 
 It's live at **https://www.tepsterstips.com**. The address is registered for you and paid
-several years ahead. Search engines are asked not to list the site until you've reviewed
-everything.
+several years ahead. The site is public, so Google and other search engines can list it.
 
 ## What to do first
 

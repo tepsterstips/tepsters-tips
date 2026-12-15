@@ -36,6 +36,9 @@ change. Keep answers short, and give one complete file per message.
 - It is a **Jekyll** site published by **GitHub Pages** straight from the `main` branch (no
   build workflow). GitHub Pages runs Jekyll 3.10 in safe mode: only plugins on GitHub's
   supported list work. The site uses `jekyll-sitemap` and `jekyll-seo-tag`.
+- `indexable: true` in `_config.yml` lets search engines list the site. A page with
+  `sitemap: false` in its front matter is kept out of search (noindex); use it for unfinished
+  pages.
 - After a change is committed to `main`, GitHub rebuilds the site in about 1-2 minutes. The
   **Actions** tab shows each build ("pages build and deployment"); a red X means the build
   failed, usually because of a YAML mistake (see "Common mistakes" below).

@@ -174,12 +174,14 @@ GoatCounter dashboard.
 6. Add products (see HOW-TO-UPDATE.md), fill in everything in [brackets] in
    `shop-policies.md`, then set `shop:` → `enabled: true` in `_config.yml`.
 
-## 15. Go live in search engines (20 minutes, after your review)
+## 15. Help Google find your site (20 minutes)
 
-1. In `_config.yml`, set `indexable: true`. Commit.
-2. Go to **search.google.com/search-console**, add your domain, and verify it (it gives you one
+The site is already open to search engines. This step helps Google find it sooner and shows you
+which searches bring people to it.
+
+1. Go to **search.google.com/search-console**, add your domain, and verify it (it gives you one
    more TXT record for Porkbun's DNS).
-3. Under **Sitemaps**, submit `https://www.tepsterstips.com/sitemap.xml`.
+2. Under **Sitemaps**, submit `https://www.tepsterstips.com/sitemap.xml`.
 
 ---
 

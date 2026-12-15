@@ -26,9 +26,10 @@ lang: en-US
 url: "https://www.tepsterstips.com"
 baseurl: ""
 
-# Search engines. Keep this false until Tom has reviewed every page.
-# Then set it to true so Google can list it.
-indexable: false
+# Search engines. true lets Google and others list the site; false hides the
+# whole site from search. Pages with `sitemap: false` (404, search, podcast,
+# shop policies) stay out of search either way.
+indexable: true
 
 # --- YouTube ---------------------------------------------------------
 youtube:
