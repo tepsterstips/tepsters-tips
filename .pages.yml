@@ -380,7 +380,7 @@ content:
         default: night-sky
         options:
           values:
-            - { value: night-sky, label: Night sky (navy and gold, the original) }
+            - { value: night-sky, label: "Night sky (navy and gold, the original)" }
             - { value: forest, label: Forest (deep green and gold) }
             - { value: ocean, label: Ocean (deep blue and coral) }
             - { value: plum, label: Plum (purple and gold) }
@@ -392,7 +392,7 @@ content:
         options:
           values:
             - { value: modern, label: Modern (the original) }
-            - { value: classic, label: Classic (serif headings, like a book) }
+            - { value: classic, label: "Classic (serif headings, like a book)" }
             - { value: simple, label: Simple (the device's own font) }
       - name: text_size
         type: select

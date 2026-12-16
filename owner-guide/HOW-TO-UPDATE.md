@@ -27,14 +27,16 @@ on once; see step 3 of SETUP-CHECKLIST.md.)
 bottom (a banner, a featured book, videos, text, cards, a picture and so on).
 
 - Click a section to open it and change its words, pictures, buttons or background.
-- **Add a section:** click **Add item** at the bottom of the list and choose the kind.
+- **Add a section:** click **Add item** at the bottom of the list. A new, empty numbered
+  section appears; click it and choose the kind from the list (banner, text, quote, picture
+  and so on), then fill it in.
 - **Move a section:** drag it up or down by its handle.
 - **Delete a section:** use its delete button. To take it off the page for now without losing
   it, turn on **Hide this section** instead.
 - Click **Save**. The site updates in 1-2 minutes; reload it (Ctrl+F5) to see the change.
 
 **Make a new page:** **Pages**, **More pages (make your own)**, **New page**. Give it a name,
-add sections and save. Its address is `/its-file-name/` (for a page named "Speaking", that's
+add sections and click **Create entry**. Its address is `/its-file-name/` (for a page named "Speaking", that's
 `www.tepsterstips.com/speaking/`). To put it in the menu, open **Menu** and add a line with the
 page's name and that address.
 
@@ -42,7 +44,13 @@ page's name and that address.
 Photos look best around 1200-1600 pixels wide. Always fill in the box that describes the
 picture, for people who can't see it.
 
-**Undo a mistake:** every save is kept in the site's history on github.com. Open the file on
+**Changed your mind before saving?** The editor remembers unsaved changes in your browser and
+shows a **Draft** button next to **Save**. Click **Draft**, then **Discard**, to throw them
+away. Nothing reaches the website until you click **Save**.
+
+**Undo a mistake after saving:** every save is kept in the site's history. The clock button
+next to **Save** lists every save of the page you have open; click one to see on github.com
+exactly what changed (red was taken out, green was put in). To go back, open the file on
 github.com, click **History**, open the earlier version and copy it back (see "If something
 goes wrong" below), or ask your AI assistant to help.
 
