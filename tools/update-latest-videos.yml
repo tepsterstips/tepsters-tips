@@ -1,12 +1,6 @@
-# Keeps the "latest videos" on the website up to date, once a day.
-#
-# HOW TO TURN THIS ON (one time, about 3 minutes; see SETUP-CHECKLIST.md step 9):
-#   1. On github.com, open the website repository.
-#   2. Click "Add file" > "Create new file".
-#   3. In the name box type exactly:  .github/workflows/update-latest-videos.yml
-#   4. Paste this whole file into the big box, then click "Commit changes".
-# After that it runs every morning, and you can run it any time from the
-# "Actions" tab > "Update latest videos" > "Run workflow".
+# A copy of .github/workflows/update-latest-videos.yml, kept here for reference.
+# The live one is in .github/workflows. It does nothing unless
+# "Update the latest videos every morning" is on in Site settings (Pages CMS).
 
 name: Update latest videos
 
@@ -25,14 +19,27 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check the switch in Site settings
+        id: switch
+        run: |
+          if grep -Eq '^[[:space:]]+update_latest_videos:[[:space:]]*true[[:space:]]*$' _config.yml; then
+            echo "on=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Off in Site settings (Update the latest videos every morning). Nothing to do."
+            echo "on=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/setup-python@v5
+        if: steps.switch.outputs.on == 'true'
         with:
           python-version: "3.12"
 
       - name: Read the YouTube feed
+        if: steps.switch.outputs.on == 'true'
         run: python3 tools/update_latest_videos.py
 
       - name: Save if anything changed, then rebuild the site
+        if: steps.switch.outputs.on == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

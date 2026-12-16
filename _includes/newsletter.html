@@ -9,7 +9,7 @@
     <p>Occasional updates about new videos, books, interesting discoveries and upcoming projects. Simple, and never too often.</p>
   </div>
   <div class="newsletter-action">
-    {%- if site.newsletter.form_action != "" %}
+    {%- if site.newsletter.form_action and site.newsletter.form_action != "" %}
     <form class="nl-form" action="{{ site.newsletter.form_action }}" method="post" target="_blank" data-track-form="newsletter">
       <label for="nl-email-{{ include.id | default: 'main' }}">Email address</label>
       <div class="nl-row">
@@ -18,7 +18,7 @@
       </div>
       <p class="nl-small">No spam. Unsubscribe any time. See the <a href="{{ '/privacy/' | relative_url }}">privacy policy</a>.</p>
     </form>
-    {%- elsif site.newsletter.signup_url != "" %}
+    {%- elsif site.newsletter.signup_url and site.newsletter.signup_url != "" %}
     <a class="btn btn-primary btn-large" href="{{ site.newsletter.signup_url }}" rel="noopener" data-track="newsletter-signup">{% include icon.html name="mail" %}<span>Get the newsletter</span></a>
     <p class="nl-small">No spam. Unsubscribe any time.</p>
     {%- else %}

@@ -2,10 +2,11 @@
 
 Everything is done in your web browser. No software to install. There are two ways:
 
-- **The click editor (Pages CMS)**, the easy way, for almost everything: words, pictures,
-  sections, the menu, books, videos, colors and fonts. Forms and buttons, no code.
-- **Editing files on github.com**, for anything the editor doesn't cover (site-wide settings
-  in `_config.yml`, the policy pages), usually with an AI assistant writing the new text.
+- **The click editor (Pages CMS)**, the easy way, for everything: words, pictures, sections,
+  pages, the menu, books, videos, colors and fonts, and the site settings (email, newsletter,
+  shop, links). Forms and buttons, no code.
+- **Editing files on github.com**, if you ever want to change the design itself (the layout
+  or styling files), usually with an AI assistant writing the new text.
 
 ## The click editor (Pages CMS)
 
@@ -20,8 +21,14 @@ see the site there, do step 3 of SETUP-CHECKLIST.md first.)
   **More pages** (make your own new pages here).
 - **Theme:** the color scheme, the fonts and the text size for the whole site.
 - **Menu:** the links across the top and bottom of every page.
+- **Site settings:** the site's name and tagline, your contact email and contact form, the
+  newsletter, opening the shop, Amazon links, visitor counts, social media links, daily video
+  updates and Google.
 - **Books**, **Articles and newsletters**, **Videos** (hand-picked videos, playlists and
   channel topics), **Shop items**.
+- **Policy pages:** privacy, terms, cookies, accessibility, affiliate disclosure, and shipping
+  and returns.
+- **Podcast episodes:** add an episode and a Podcast page and footer link appear by themselves.
 
 **Change a page:** open it under **Pages**. Each page is a list of **sections** from top to
 bottom (a banner, a featured book, videos, text, cards, a picture and so on). Each section shows
@@ -63,10 +70,17 @@ wide. Always fill in the box that describes the picture, for people who can't se
 - **Write an article or post a newsletter issue:** **Articles and newsletters**, **New
   article**. For a newsletter issue, choose **Newsletter issue** under **Kind**.
 - **Add a shop item:** **Shop items**, **New shop item**.
+- **Change your email address, newsletter, contact form or social media links:** **Site
+  settings**, change the box, **Save**. Leave a box empty to hide that feature.
+- **Open or close the shop:** **Site settings**, **Shop**, **Shop is open**, **Save**. Fill in
+  **Policy pages**, **Shipping, returns and refunds** before you open it.
+- **Update a policy page:** **Policy pages**, pick the page, change the text, update **Last
+  updated**, **Save**. The page text uses Markdown (`##` starts a heading, `-` starts a list
+  line); leave the lines with `{%` and `%}` as they are, they show or hide parts by themselves.
 
-**Not in the editor:** the site's email address, newsletter and contact-form links, visitor
-counts, Amazon links and opening the shop live in one settings file, `_config.yml`. Change
-those on github.com (next section); SETUP-CHECKLIST.md steps 7-14 say exactly what to put.
+**Good to know about Site settings:** it saves the site's main settings file, `_config.yml`.
+The first save there removes the `#` notes from that file (the form's own descriptions explain
+each setting instead). It keeps the technical settings further down the file as they are.
 
 **Changed your mind before saving?** The editor remembers unsaved changes in your browser and
 shows a **Draft** button next to **Save**. Click **Draft**, then **Discard**, to throw them

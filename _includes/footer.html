@@ -10,7 +10,7 @@
       </a>
       <p class="footer-line">Never stop asking questions.</p>
       {% include social-links.html %}
-      {%- if site.contact.email != "" %}
+      {%- if site.contact.email and site.contact.email != "" %}
       <p class="footer-email">{% include icon.html name="mail" %}<a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></p>
       {%- endif %}
     </div>

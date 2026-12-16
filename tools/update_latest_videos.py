@@ -2,8 +2,9 @@
 """Refresh _data/latest_videos.json from the Tepsters Tips YouTube feed.
 
 The site shows "latest videos" from that file. The GitHub Actions workflow in
-tools/update-latest-videos.yml runs this script once a day (after Tom adds the
-workflow, see owner-guide/SETUP-CHECKLIST.md). Anyone can also run it by hand:
+.github/workflows/update-latest-videos.yml runs this script every morning when
+"Update the latest videos every morning" is on in Site settings (Pages CMS).
+Anyone can also run it by hand:
 
     python3 tools/update_latest_videos.py
 
@@ -17,9 +18,26 @@ import sys
 import urllib.request
 import xml.etree.ElementTree as ET
 
-CHANNEL_ID = "UCqxrF6Uzh3DorrOeUPwYyAg"
+import re
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+DEFAULT_CHANNEL_ID = "UCqxrF6Uzh3DorrOeUPwYyAg"
+
+
+def channel_id_from_settings():
+    """The channel id from Site settings (youtube: channel_id: in _config.yml)."""
+    try:
+        with open(os.path.join(ROOT, "_config.yml"), encoding="utf-8") as fh:
+            text = fh.read()
+    except OSError:
+        return DEFAULT_CHANNEL_ID
+    match = re.search(r"^\s+channel_id:\s*[\"']?(UC[\w-]+)", text, re.M)
+    return match.group(1) if match else DEFAULT_CHANNEL_ID
+
+
+CHANNEL_ID = channel_id_from_settings()
 FEED = f"https://www.youtube.com/feeds/videos.xml?channel_id={CHANNEL_ID}"
-OUT = os.path.join(os.path.dirname(__file__), "..", "_data", "latest_videos.json")
+OUT = os.path.join(ROOT, "_data", "latest_videos.json")
 NS = {
     "a": "http://www.w3.org/2005/Atom",
     "yt": "http://www.youtube.com/xml/schemas/2015",

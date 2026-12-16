@@ -14,8 +14,8 @@ website fee, no website builder, and nothing locked in. Here is what you need to
 - **A shop that's ready for later:** for now it shows your books and what's coming (merch,
   prints and bookmarks, audiobooks). When you're ready, you add products and switch it on.
 - **A click editor (Pages CMS):** change words and pictures, add, move, hide or delete
-  sections, make new pages, and pick colors, fonts and the text size, all with forms and
-  buttons. No code.
+  sections, make new pages, pick colors, fonts and the text size, and change every site
+  setting (email, newsletter, shop, links), all with forms and buttons. No code.
 - **Built for easy reading:** a text-size and high-contrast button (the **Aa** button at the
   top), no pop-ups, no autoplay, and it works on computers, tablets and phones.
 

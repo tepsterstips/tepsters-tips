@@ -5,7 +5,7 @@
 {%- assign ct = include.sec -%}
 <div class="wrap">
   <div class="contact-cards">
-    {%- if site.contact.email != "" %}
+    {%- if site.contact.email and site.contact.email != "" %}
     <div class="contact-card">
       <h2>{% include icon.html name="mail" %} Email</h2>
       <p><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></p>
@@ -19,7 +19,7 @@
     {%- endfor %}
   </div>
 
-  {%- if site.contact.form_action != "" %}
+  {%- if site.contact.form_action and site.contact.form_action != "" %}
   <section aria-labelledby="form-title">
     <h2 id="form-title">Send a message</h2>
     <form class="form-grid" action="{{ site.contact.form_action }}" method="post">
@@ -50,7 +50,7 @@
       <p class="form-hint">By sending, you agree to the <a href="{{ '/privacy/' | relative_url }}">privacy policy</a>.</p>
     </form>
   </section>
-  {%- elsif site.contact.email == "" %}
+  {%- elsif site.contact.email == nil or site.contact.email == "" %}
   <p class="template-note" role="note">A contact form and email address are coming soon. Until then, the best way to reach Tom is a comment on any <a href="{{ site.youtube.channel_url }}" rel="noopener">Tepsters Tips</a> video.</p>
   {%- endif %}
 </div>

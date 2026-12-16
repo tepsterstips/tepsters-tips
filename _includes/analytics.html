@@ -5,6 +5,6 @@
   Links with data-track="..." are counted as clicks, for example "amazon-..."
   and "youtube-..." links, so Tom can see which links send people to Amazon or YouTube.
 {%- endcomment -%}
-{%- if site.analytics.goatcounter != "" and jekyll.environment == "production" -%}
+{%- if site.analytics.goatcounter and site.analytics.goatcounter != "" and jekyll.environment == "production" -%}
 <script data-goatcounter="https://{{ site.analytics.goatcounter }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 {%- endif -%}

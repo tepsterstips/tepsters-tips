@@ -8,7 +8,7 @@ template_note: "This describes the site as built. If you ever add a service that
 **This website does not set any cookies.** That's why you don't see a cookie banner here.
 
 - Videos open on YouTube rather than playing inside this site, so YouTube's cookies are not set while you browse here.
-{%- if site.analytics.goatcounter != "" %}
+{%- if site.analytics.goatcounter and site.analytics.goatcounter != "" %}
 - Visitor counting uses GoatCounter, which works without cookies.
 {%- endif %}
 - If you change the text size or contrast, your choice is saved in your browser's local storage, not in a cookie, and never leaves your device.

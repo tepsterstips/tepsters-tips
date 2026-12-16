@@ -7,7 +7,7 @@
     <h2 id="{{ include.sid }}">{{ tx.heading }}</h2>{% endif %}
     {{ tx.text | markdownify }}
     {%- if tx.show_amazon_links %}
-    {%- if site.amazon.author_page_url != "" %}
+    {%- if site.amazon.author_page_url and site.amazon.author_page_url != "" %}
     <p><a class="btn btn-secondary" href="{{ site.amazon.author_page_url }}" rel="noopener" data-track="amazon-author-page">{% include icon.html name="amazon" %}<span>{{ site.author_name }}'s Amazon Author Page</span></a></p>
     {%- endif %}
     {%- if site.amazon.associates %}<p class="small-print">As an Amazon Associate I earn from qualifying purchases.</p>{% endif %}

@@ -80,7 +80,7 @@ change. Keep answers short, and give one complete file per message.
 
 | What | Where |
 | --- | --- |
-| Site-wide settings (name, contact email, newsletter, shop on/off, social links) | `_config.yml` |
+| Site-wide settings (name, contact email, newsletter, shop on/off, Amazon, visitor counts, social links, Google code, daily video updates) | `_config.yml`, edited in Pages CMS under **Site settings**. Saving there removes the file's `#` notes and keeps undeclared (technical) keys. |
 | Menu across the top and bottom | `_data/menu.yml` (falls back to `navigation:` in `_config.yml`) |
 | Theme: color scheme, fonts, site-wide text size | `_data/theme.yml` (choices are styled in `assets/css/site.css`) |
 | Pages CMS editor setup | `.pages.yml` |
@@ -94,7 +94,9 @@ change. Keep answers short, and give one complete file per message.
 | Channel topics (Videos and Work with me pages) | `_data/channel_topics.yml` |
 | Shop products (one file per product; copy `example-product.md`) | `_products/*.md` |
 | Articles / newsletter archive | `_posts/YYYY-MM-DD-title.md` |
-| Podcast episodes (future) | `_data/podcast.yml` |
+| Podcast episodes (future) | `_data/podcast.yml` (Pages CMS: **Podcast episodes**) |
+| Policy pages (privacy, terms, cookies, accessibility, affiliate disclosure, shipping and returns) | `privacy.md`, `terms.md`, `cookies.md`, `accessibility.md`, `affiliate-disclosure.md`, `shop-policies.md` (Pages CMS: **Policy pages**; keep their `{% if %}` lines) |
+| Daily "latest videos" refresh | `.github/workflows/update-latest-videos.yml` runs `tools/update_latest_videos.py` each morning only when `youtube.update_latest_videos: true` |
 | Pages built from sections (content in front matter) | `index.html` (home), `videos.html`, `books.html`, `shop.html`, `about.html`, `work-with-me.html`, `contact.html`, `newsletter.html`, `pages/*.html` |
 | Section types | `_includes/section.html`, `_includes/sections/*.html` |
 | Other page templates | `articles.html`, `search.html`, `podcast.html`, `404.html` |
@@ -122,8 +124,15 @@ change. Keep answers short, and give one complete file per message.
   the fields (photo in `assets/images/products/`), and add the payment link as `buy_url`.
   Products only show when `shop.enabled: true` in `_config.yml`.
 - **Turn on the newsletter, contact form or visitor counts:** fill the matching setting in
-  `_config.yml`; the site shows the feature automatically. Update `privacy.md` if the wording
-  there doesn't already cover it (most of it adjusts itself).
+  Pages CMS **Site settings** (it saves `_config.yml`); the site shows the feature
+  automatically. Update `privacy.md` if the wording there doesn't already cover it (most of it
+  adjusts itself).
+- **Settings may be missing instead of empty.** Pages CMS can drop an empty setting from
+  `_config.yml`. Templates must treat a missing setting like an empty one: write
+  `{% if site.x and site.x != "" %}`, never `{% if site.x != "" %}`.
+- **Google Search Console code:** `google_search_console_code` in `_config.yml` adds the
+  `google-site-verification` meta tag. Don't use the key `google_site_verification`: the SEO
+  plugin prints an empty tag for it when it is blank.
 
 ## Business facts to respect
 

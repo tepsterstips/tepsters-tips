@@ -1,9 +1,11 @@
 # =====================================================================
 #  Tepsters Tips website: main settings
 #  ---------------------------------------------------------------------
-#  This is the one file for site-wide settings. Every setting has a
-#  comment saying what it does. Leave a value as "" (empty) to switch
-#  that feature off: the site hides it automatically.
+#  This is the one file for site-wide settings. Change them in the click
+#  editor (Pages CMS) under "Site settings", which explains each one.
+#  Saving there removes these # notes; AI-INSTRUCTIONS.md describes every
+#  setting too. Leave a value empty to switch that feature off: the site
+#  hides it automatically.
 #
 #  After you change this file, GitHub rebuilds the site in 1-2 minutes.
 #  AI assistants: read AI-INSTRUCTIONS.md before changing anything.
@@ -31,6 +33,10 @@ baseurl: ""
 # shop policies) stay out of search either way.
 indexable: true
 
+# Google Search Console "HTML tag" code (only the part inside content="...").
+# Leave "" until Google asks for it (SETUP-CHECKLIST.md, step 15).
+google_search_console_code: ""
+
 # --- YouTube ---------------------------------------------------------
 youtube:
   channel_name: Tepsters Tips
@@ -38,6 +44,8 @@ youtube:
   channel_id: UCqxrF6Uzh3DorrOeUPwYyAg
   # The Subscribe button opens YouTube with the subscribe prompt shown.
   subscribe_url: https://www.youtube.com/@tepsterstips?sub_confirmation=1
+  # true = every morning, GitHub checks YouTube and refreshes "latest videos".
+  update_latest_videos: false
 
 # --- Contact ---------------------------------------------------------
 contact:

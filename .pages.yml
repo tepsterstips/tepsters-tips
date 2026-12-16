@@ -416,6 +416,85 @@ content:
       - { name: title, type: string, label: Words in the menu, required: true }
       - { name: url, type: string, label: Where it goes, required: true, description: "A page on this site, e.g. /about/ . A page you made under More pages uses its name in small letters with dashes: a page named Speaking Events is /speaking-events/ ." }
 
+  - name: site-settings
+    label: Site settings (email, newsletter, shop, links)
+    type: file
+    path: _config.yml
+    fields:
+      - { name: title, type: string, label: Site name, required: true, description: Shown in the header and footer and in Google. }
+      - { name: tagline, type: string, label: Tagline, description: The short line under the site name. }
+      - { name: author_name, type: string, label: Your name as shown on the site }
+      - { name: description, type: text, label: Description for Google, description: Used for any page that has no description of its own. }
+      - { name: indexable, type: boolean, label: Let Google and other search engines list the site, description: Turn off to hide the whole site from search results. }
+      - { name: google_search_console_code, type: string, label: Google verification code, description: "Optional. From Google Search Console's HTML tag: paste only the code inside content=\"...\" (setup step 15)." }
+      - name: contact
+        type: object
+        label: Contact
+        fields:
+          - { name: email, type: string, label: Email address shown on the site, description: "e.g. hello@tepsterstips.com . Leave empty to hide it." }
+          - { name: form_action, type: string, label: Contact form address, description: "From a form service such as Formspree, e.g. https://formspree.io/f/abcdwxyz . Leave empty to hide the form." }
+      - name: newsletter
+        type: object
+        label: Newsletter
+        description: Fill in ONE of the two addresses. Leave both empty and the sign-up boxes invite people to subscribe on YouTube instead.
+        fields:
+          - { name: signup_url, type: string, label: Link to the newsletter's sign-up page }
+          - { name: form_action, type: string, label: Sign-up form address, description: "The action=\"...\" address from the service's embedded form." }
+          - { name: email_field, type: string, label: Name of the form's email box, description: Usually email. }
+      - name: shop
+        type: object
+        label: Shop
+        fields:
+          - { name: enabled, type: boolean, label: Shop is open, description: "Off: the Shop page shows the books and says more is coming. On: shop items are shown with their Buy buttons, plus the shop policies link. Fill in Policy pages > Shipping, returns and refunds first." }
+          - { name: ships_to, type: string, label: Ships to, description: e.g. the United States and Canada }
+          - { name: sells_from, type: string, label: Sells from, description: "e.g. Oregon, United States" }
+      - name: amazon
+        type: object
+        label: Amazon
+        fields:
+          - { name: author_page_url, type: string, label: Amazon Author Page link, description: Leave empty to hide the Author Page buttons. }
+          - { name: associates, type: boolean, label: I'm an Amazon Associate, description: Turn on once your book links are your tagged Associates links. Shows the required disclosure line. }
+      - name: youtube
+        type: object
+        label: YouTube
+        fields:
+          - { name: channel_name, type: string, label: Channel name }
+          - { name: channel_url, type: string, label: Channel link }
+          - { name: channel_id, type: string, label: Channel id, description: The code starting with UC in the channel's advanced settings. Used to find the latest videos. }
+          - { name: subscribe_url, type: string, label: Subscribe button link }
+          - { name: update_latest_videos, type: boolean, label: Update the latest videos every morning, description: Turn on and GitHub checks YouTube each morning and refreshes the latest videos on the site. }
+      - name: analytics
+        type: object
+        label: Visitor counts
+        fields:
+          - { name: goatcounter, type: string, label: GoatCounter code, description: "e.g. tepsterstips for tepsterstips.goatcounter.com . Leave empty for no visitor counting." }
+      - name: social_links
+        type: object
+        label: Social media links (footer and About page)
+        list:
+          collapsible:
+            collapsed: false
+            summary: "{fields.name}"
+        fields:
+          - { name: name, type: string, label: Name, required: true, description: e.g. Instagram }
+          - name: icon
+            type: select
+            label: Icon
+            required: true
+            options:
+              values:
+                - { value: youtube, label: YouTube }
+                - { value: instagram, label: Instagram }
+                - { value: facebook, label: Facebook }
+                - { value: x, label: X (Twitter) }
+                - { value: tiktok, label: TikTok }
+                - { value: linkedin, label: LinkedIn }
+                - { value: threads, label: Threads }
+                - { value: amazon, label: Amazon }
+                - { value: mail, label: Email }
+                - { value: globe, label: Website }
+          - { name: url, type: string, label: Link, required: true }
+
   - name: books
     label: Books
     type: collection
@@ -542,3 +621,28 @@ content:
       - { name: video, type: string, label: YouTube id of the video it appears in }
       - { name: video_title, type: string, label: That video's title }
       - { name: body, type: rich-text, label: Full description }
+
+  - name: policy-pages
+    label: Policy pages
+    type: group
+    items:
+      - { name: privacy-page, label: "Privacy policy", type: file, path: privacy.md, fields: [ { name: title, type: string, label: Page title, required: true }, { name: description, type: string, label: Short description for Google }, { name: updated, type: date, label: Last updated (shown on the page) }, { name: body, type: text, label: Page text, description: "Markdown: ## starts a heading, - starts a list line, **bold**. Leave lines with {% and %} as they are: they show or hide parts by themselves." } ] }
+      - { name: terms-page, label: "Terms of use", type: file, path: terms.md, fields: [ { name: title, type: string, label: Page title, required: true }, { name: description, type: string, label: Short description for Google }, { name: updated, type: date, label: Last updated (shown on the page) }, { name: body, type: text, label: Page text, description: "Markdown: ## starts a heading, - starts a list line, **bold**. Leave lines with {% and %} as they are: they show or hide parts by themselves." } ] }
+      - { name: cookies-page, label: "Cookie notice", type: file, path: cookies.md, fields: [ { name: title, type: string, label: Page title, required: true }, { name: description, type: string, label: Short description for Google }, { name: updated, type: date, label: Last updated (shown on the page) }, { name: body, type: text, label: Page text, description: "Markdown: ## starts a heading, - starts a list line, **bold**. Leave lines with {% and %} as they are: they show or hide parts by themselves." } ] }
+      - { name: accessibility-page, label: "Accessibility", type: file, path: accessibility.md, fields: [ { name: title, type: string, label: Page title, required: true }, { name: description, type: string, label: Short description for Google }, { name: updated, type: date, label: Last updated (shown on the page) }, { name: body, type: text, label: Page text, description: "Markdown: ## starts a heading, - starts a list line, **bold**. Leave lines with {% and %} as they are: they show or hide parts by themselves." } ] }
+      - { name: affiliate-disclosure-page, label: "Affiliate disclosure", type: file, path: affiliate-disclosure.md, fields: [ { name: title, type: string, label: Page title, required: true }, { name: description, type: string, label: Short description for Google }, { name: updated, type: date, label: Last updated (shown on the page) }, { name: body, type: text, label: Page text, description: "Markdown: ## starts a heading, - starts a list line, **bold**. Leave lines with {% and %} as they are: they show or hide parts by themselves." } ] }
+      - { name: shop-policies-page, label: "Shipping, returns and refunds", type: file, path: shop-policies.md, fields: [ { name: title, type: string, label: Page title, required: true }, { name: description, type: string, label: Short description for Google }, { name: updated, type: date, label: Last updated (shown on the page) }, { name: body, type: text, label: Page text, description: "Markdown: ## starts a heading, - starts a list line, **bold**. Leave lines with {% and %} as they are: they show or hide parts by themselves." } ] }
+
+  - name: podcast
+    label: Podcast episodes
+    type: file
+    path: _data/podcast.yml
+    list:
+      collapsible:
+        collapsed: false
+        summary: "{fields.title}"
+    fields:
+      - { name: title, type: string, label: Episode title, required: true }
+      - { name: date, type: date, label: Date }
+      - { name: url, type: string, label: Link to the episode, required: true }
+      - { name: description, type: text, label: One or two sentences }

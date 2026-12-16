@@ -9,6 +9,9 @@
   <meta name="robots" content="noindex, nofollow">
   {%- endif %}
   {% seo %}
+  {%- if site.google_search_console_code and site.google_search_console_code != "" %}
+  <meta name="google-site-verification" content="{{ site.google_search_console_code }}">
+  {%- endif %}
   <meta name="theme-color" content="#141b2d">
   <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="any">
   <link rel="icon" type="image/png" href="{{ '/assets/images/favicon-32.png' | relative_url }}" sizes="32x32">
