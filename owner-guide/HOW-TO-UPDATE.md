@@ -184,7 +184,8 @@ upload with the same name as an existing picture asks whether to keep both or re
 - **Send an old address to a new page** (say you renamed a page, or printed an address on a
   flyer): **Settings**, **Redirects (old addresses)**, **New redirect**, type the old address
   (like `/old-page/`) and where it should go, **Create entry**. If the new address is itself
-  an old one, visitors go straight to the final page (and home if two point at each other).
+  an old one, visitors go straight to the final page (and home if the redirects go round in
+  a circle).
 - **A link-in-bio page** (the one link in your YouTube, Instagram or TikTok profile):
   **More pages**, **New page**, name it (for example `Links`, so its address is
   `www.tepsterstips.com/links/`), turn on **Simple page** (no menu or footer), and add a **Link
@@ -201,8 +202,8 @@ upload with the same name as an existing picture asks whether to keep both or re
   still show, and typing an episode with the same title as one from the feed changes its
   words. The Podcast episodes section can show a play button for each episode.
 - **Add a record to your domain** (a service asks you to add a TXT, MX or CNAME record):
-  **Settings**, **Domain records**, after the one-time setup in step 16. Records are only ever
-  added; change or remove one at Porkbun.
+  **Settings**, **Domain records**, after the one-time setup in step 16. Nothing is ever
+  deleted from there (a CNAME replaces the one at its host); remove a record at Porkbun.
 
 **Turn anything on or off:** every part of the site has a switch, so you can try something
 and take it away again without deleting it.

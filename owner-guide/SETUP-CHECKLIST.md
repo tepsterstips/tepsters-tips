@@ -266,15 +266,17 @@ verification tags**, click **Add item**, type the service's name, paste the tag,
 Services sometimes ask you to add a record to your domain's DNS: an email service (step 7), a
 search engine or a newsletter service proving the domain is yours. You can always add these at
 Porkbun. This step lets you add them in the click editor instead. It is safe by design: the
-editor can only **add** records, never delete one, and it can't touch the records that keep the
-website working (the table at the end of this page).
+editor never deletes a record (it adds each one next to those already there; a CNAME is the
+one kind it replaces, because a host can have only one), and it can't touch the records that
+keep the website working (the table at the end of this page).
 
 1. **Porkbun, make a key:** sign in at **porkbun.com**, click **ACCOUNT** at the top right and
    choose **API Access**. Give the key a title (for example `website editor`), choose its
    permissions so it can change DNS records, and click **Create API Key**. A box shows your
    **API Key** and **Secret Key**. Keep the page open: the secret key is shown only once.
 2. **Porkbun, allow it for this domain:** **ACCOUNT**, **Domain Management**, find
-   tepsterstips.com, click **Details** at the far right, and turn on **API Access**.
+   tepsterstips.com, click **Details** at the far right, and turn on **API Access**. The key
+   works only on domains where API Access is on.
 3. **GitHub, store the key:** open **github.com/tepsterstips/tepsters-tips**, click **Settings**,
    then in the left menu **Secrets and variables**, **Actions**. Click **New repository
    secret**, type the name `PORKBUN_API_KEY`, paste the API Key, and click **Add secret**. Do it
@@ -286,7 +288,8 @@ website working (the table at the end of this page).
    these records to Porkbun**, and click **Save**.
 5. About a minute later, open **Domain records: last result**. It lists what would be added. If
    it looks right, go back, turn off **Test run only**, and click **Save**. The result page then
-   says **Added**. DNS changes can take a while to reach everyone.
+   says **Added**. DNS changes can take a while to reach everyone. If it says **Off: nothing
+   sent**, **Send these records to Porkbun** was off when you saved.
 
 To **change or remove** a record, do it at Porkbun (**Domain Management**, **Details**, **DNS**).
 To have GitHub email you if a run fails: on github.com click your picture, **Settings**,

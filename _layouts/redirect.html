@@ -4,18 +4,32 @@
   (Pages CMS > Redirects).
 {%- endcomment -%}
 {%- assign to_raw = page.to | default: "" | strip -%}
-{%- if to_raw == "" or to_raw == page.url or to_raw == page.permalink %}{% assign to_raw = "/" %}{% endif -%}
+{%- if to_raw == "" %}{% assign to_raw = "/" %}{% endif -%}
 {%- comment -%}
-  When the new address is itself an old address with its own redirect, go
-  straight to where that one points, or home if it points back here (a loop).
+  When the new address is itself an old address with its own redirect, follow
+  the chain (up to 8 steps) and go straight to the end of it. A chain that comes
+  back to an address already passed (a loop), or is longer than that, goes home.
+  Each address is compared with and without its last "/".
 {%- endcomment -%}
-{%- assign to_next = site.redirects | where: "url", to_raw | first -%}
-{%- unless to_next %}{% assign to_slash = to_raw | append: "/" %}{% assign to_next = site.redirects | where: "url", to_slash | first %}{% endunless -%}
-{%- if to_next and to_next.url != page.url -%}
-  {%- assign to_after = to_next.to | default: "/" | strip -%}
-  {%- assign to_after_slash = to_after | append: "/" -%}
-  {%- if to_after == page.url or to_after_slash == page.url or to_after == page.permalink or to_after == to_next.url %}{% assign to_raw = "/" %}{% else %}{% assign to_raw = to_after %}{% endif -%}
-{%- endif -%}
+{%- assign rd_last = page.url | slice: -1, 1 -%}
+{%- if rd_last == "/" %}{% assign rd_len = page.url.size | minus: 1 %}{% assign rd_other = page.url | slice: 0, rd_len %}{% else %}{% assign rd_other = page.url | append: "/" %}{% endif -%}
+{%- assign rd_seen = "|" | append: page.url | append: "|" | append: rd_other | append: "|" -%}
+{%- assign rd_done = false -%}
+{%- for rd_step in (1..8) -%}
+  {%- if to_raw == "/" %}{% assign rd_done = true %}{% break %}{% endif -%}
+  {%- assign rd_last = to_raw | slice: -1, 1 -%}
+  {%- if rd_last == "/" %}{% assign rd_len = to_raw.size | minus: 1 %}{% assign rd_other = to_raw | slice: 0, rd_len %}{% else %}{% assign rd_other = to_raw | append: "/" %}{% endif -%}
+  {%- assign rd_key = "|" | append: to_raw | append: "|" -%}
+  {%- assign rd_key_other = "|" | append: rd_other | append: "|" -%}
+  {%- if rd_seen contains rd_key or rd_seen contains rd_key_other %}{% assign to_raw = "/" %}{% assign rd_done = true %}{% break %}{% endif -%}
+  {%- assign rd_next = site.redirects | where: "url", to_raw | first -%}
+  {%- unless rd_next %}{% assign rd_next = site.redirects | where: "url", rd_other | first %}{% endunless -%}
+  {%- unless rd_next %}{% assign rd_done = true %}{% break %}{% endunless -%}
+  {%- assign rd_seen = rd_seen | append: to_raw | append: "|" | append: rd_other | append: "|" -%}
+  {%- assign to_raw = rd_next.to | default: "" | strip -%}
+  {%- if to_raw == "" %}{% assign to_raw = "/" %}{% endif -%}
+{%- endfor -%}
+{%- unless rd_done %}{% assign to_raw = "/" %}{% endunless -%}
 {%- assign to_first = to_raw | slice: 0 -%}
 {%- if to_first == "/" %}{% assign to_url = to_raw | absolute_url %}{% else %}{% assign to_url = to_raw %}{% endif -%}
 <html lang="{{ site.lang | default: 'en-US' }}">

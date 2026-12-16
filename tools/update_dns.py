@@ -8,12 +8,12 @@ site uses) and passes the JSON file's path:
     python3 tools/update_dns.py dns.json
 
 Safety rules, so a typo can't take the website or email down:
-  * Nothing happens unless "Send these records to Porkbun" is on.
+  * Nothing is sent unless "Send these records to Porkbun" is on.
   * "Test run only" (on until switched off) asks Porkbun to check each change
     without making it (the API's dryRun).
-  * Records are only ever added. Nothing is deleted, and a TXT, MX, A or AAAA
-    record that is already there is never changed; a CNAME is the one kind
-    that is updated in place, because a name can have only one.
+  * Nothing is ever deleted. A TXT, MX, A or AAAA record is added next to the
+    ones already there and an existing one is never changed; a CNAME is the
+    one kind that is updated in place, because a name can have only one.
   * The records that keep the website working (A, AAAA, ALIAS and CNAME on the
     domain itself and on www) are refused, as are NS and SOA.
   * Every record is checked before anything is sent; one problem stops the run.
@@ -30,6 +30,7 @@ import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -159,10 +160,11 @@ def same_content(rtype, a, b):
     return a == b
 
 
-def write_status(test_only, ok):
+def write_status(test_only, ok, head=None):
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    head = "Test run" if test_only else "Sent to Porkbun"
-    head += ": all done" if ok else ": something needs a look (see the details)"
+    if head is None:
+        head = "Test run" if test_only else "Sent to Porkbun"
+        head += ": all done" if ok else ": something needs a look (see the details)"
     body = "\n".join(lines) or "(nothing to report)"
     with open(STATUS, "w", encoding="utf-8") as fh:
         fh.write("# Filled in by the site after each run of Domain records. Changes here do nothing.\n")
@@ -182,7 +184,8 @@ def main(path):
     with open(path, encoding="utf-8") as fh:
         conf = json.load(fh) or {}
     if conf.get("enabled") is not True:
-        print("Off in the editor (Domain records, Send these records to Porkbun). Nothing to do.")
+        say('"Send these records to Porkbun" is off, so nothing was sent. Turn it on and save to send them.')
+        write_status(True, True, head="Off: nothing sent")
         return 0
     test_only = conf.get("test_only") is not False
     domain = str(conf.get("domain") or "").strip().lower().rstrip(".")
@@ -230,7 +233,7 @@ def main(path):
         if test_only:
             body["dryRun"] = True
         if rec["type"] == "CNAME" and same:
-            path = f"/dns/editByNameType/{domain}/CNAME/{rec['name']}"
+            path = f"/dns/editByNameType/{domain}/CNAME/{urllib.parse.quote(rec['name'], safe='')}"
             verb = "Would change" if test_only else "Changed"
         else:
             body.update({"name": rec["name"], "type": rec["type"]})

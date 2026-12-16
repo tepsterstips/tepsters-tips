@@ -174,6 +174,8 @@ change. Keep answers short, and give one complete file per message.
   newsletter box): edit `_data/words.yml` (Pages CMS: **Design**, **Words around the site**).
 - **Send an old address to a new page:** add `_redirects/<name>.md` with `permalink:` (the old
   address, starting and ending with `/`) and `to:` (Pages CMS: **Settings**, **Redirects**).
+  `_layouts/redirect.html` follows chains of redirects (up to 8) to the final page and sends
+  loops home.
 - **A small style change:** put it in `custom_css` in `_data/theme.yml` (Pages CMS: **Theme**,
   **Extra style code**) rather than editing `assets/css/site.css`, so Tom can undo it in the
   editor. Give CSS only, without `<style>` tags; the site removes any `<` from that box.

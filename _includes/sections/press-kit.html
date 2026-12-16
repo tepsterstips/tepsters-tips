@@ -5,7 +5,7 @@
 {%- endcomment -%}
 {%- assign pk = include.sec -%}
 {%- assign pw = site.data.words.press -%}
-{%- assign pk_bios = pk.bios | where_exp: "b", "b.text" -%}
+{%- assign pk_bios = pk.bios | where_exp: "b", "b.text" | where_exp: "b", "b.text != ''" | where_exp: "b", "b.hide != true" -%}
 {%- assign pk_files = "" | split: "" -%}
 {%- for d in pk.downloads %}{% assign d_url = d.file | default: d.link | default: "" | strip %}{% if d_url != "" and d.hide != true %}{% assign pk_files = pk_files | push: d %}{% endif %}{% endfor -%}
 {%- if pk_bios.size > 0 or pk_files.size > 0 or pk.buttons.size > 0 %}

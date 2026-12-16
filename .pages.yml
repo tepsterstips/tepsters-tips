@@ -809,6 +809,7 @@ components:
             fields:
               - { name: title, type: string, label: Title, required: true, description: "e.g. Short bio (50 words)" }
               - { name: text, type: text, label: The bio, required: true }
+              - { name: hide, type: boolean, label: Hide this bio, default: false }
           - name: downloads
             type: object
             label: Photos and files to download
@@ -1887,7 +1888,7 @@ content:
           - name: records
             type: object
             label: Records to add
-            description: "Copy each record exactly as the service gives it. Records are only ever added: to remove or change one, do it at Porkbun (Domain Management, Details, DNS). The records that keep the website working can't be changed here."
+            description: "Copy each record exactly as the service gives it. Nothing is ever deleted: each record is added next to the ones already there, except a CNAME, which replaces the one at its host. To remove a record, do it at Porkbun (Domain Management, Details, DNS). The records that keep the website working can't be changed here."
             list: { collapsible: { collapsed: true, summary: "{fields.type} {fields.name} {fields.note}" } }
             fields:
               - name: type
@@ -1909,10 +1910,10 @@ content:
               - { name: hide, type: boolean, label: Leave this one out, default: false }
       - name: domain-records-result
         label: "Domain records: last result"
-        description: Filled in by the site after each save of Domain records. Changes here do nothing.
+        description: Filled in by the site about a minute after each save of Domain records. Reload this page to see the newest result.
         type: file
         path: _data/dns_status.yml
         fields:
-          - { name: checked, type: string, label: When it last ran }
-          - { name: result, type: string, label: Result }
-          - { name: details, type: text, label: Details }
+          - { name: checked, type: string, label: When it last ran, readonly: true }
+          - { name: result, type: string, label: Result, readonly: true }
+          - { name: details, type: text, label: Details, readonly: true }
