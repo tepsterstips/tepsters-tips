@@ -16,6 +16,9 @@
       <div class="prose">{{ vs_text | markdownify }}{% include sections/buttons.html buttons=vs.buttons %}</div>
       {%- endif %}
     </div>
+    {%- if vs_text == "" and vs.buttons.size > 0 %}
+    <div class="spaced-top">{% include sections/buttons.html buttons=vs.buttons %}</div>
+    {%- endif %}
   </div>
 </section>
 {%- endif %}

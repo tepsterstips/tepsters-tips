@@ -11,7 +11,8 @@
       {%- capture it_auto %}{% if site.books.size == 1 %}book{% else %}books{% endif %} published{% endcapture %}
       <li><span class="stat-num">{{ site.books.size }}</span><span class="stat-label">{{ it.label | default: it_auto }}</span></li>
       {%- else %}
-      <li><span class="stat-num">{{ it.number }}</span><span class="stat-label">{{ it.label }}</span></li>
+      {%- include number-text.html value=it.number %}
+      <li><span class="stat-num">{{ number_out }}</span><span class="stat-label">{{ it.label }}</span></li>
       {%- endif %}
       {%- endfor %}
     </ul>

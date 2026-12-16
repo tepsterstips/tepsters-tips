@@ -2,6 +2,7 @@
 title: Shipping, returns and refunds
 description: Shop policies for Tepsters Tips.
 permalink: /shop-policies/
+show_page: true
 sitemap: false
 updated: 2026-12-15
 template_note: "Fill in everything in [square brackets] before turning the shop on. This page is linked from the footer only once the shop is on."

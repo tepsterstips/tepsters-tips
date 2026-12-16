@@ -1,7 +1,8 @@
 {%- comment -%} The strip across the very top (Header and footer > Announcement bar). {%- endcomment -%}
 {%- assign an = site.data.header_footer.announcement -%}
 {%- if an.show and an.text and an.text != "" %}
-{%- assign an_key = an.text | append: an.link | slugify | slice: 0, 60 -%}
+{%- assign an_both = an.text | append: "|" | append: an.link -%}
+{%- assign an_key = an_both | slugify | append: "-" | append: an_both.size -%}
 <div class="announce announce-{{ an.color | default: 'highlight' }}" id="announce" data-announce-key="{{ an_key }}">
   <div class="wrap announce-inner">
     <p>{{ an.text }}</p>

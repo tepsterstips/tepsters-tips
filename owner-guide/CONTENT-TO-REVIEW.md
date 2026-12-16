@@ -12,12 +12,15 @@ This list points at the parts that need your eye most, and the questions only yo
 2. **Your web address is tepsterstips.com** (one of your survey ideas). Your business card says
    www.tomtepster.com, so use www.tepsterstips.com on new cards. See SETUP-CHECKLIST.md step 4.
 3. **Contact email.** Still to be decided. Until it's set, the Contact page invites people to
-   comment on a video instead.
+   comment on a video instead. A message form that emails you is ready too: switch it on with
+   your address (SETUP-CHECKLIST.md step 10).
 4. **Amazon Author Page link.** Add it once you've claimed your books (checklist step 12).
-5. **Free sample chapter.** You asked for one. If you'd like it, send a PDF of the chapter (and
-   check your KDP Select terms first, since the ebooks are enrolled).
+5. **Free sample chapter.** You asked for one. If you'd like it, upload a PDF of the chapter in
+   the editor (**Books**, **Edit** next to the book, **Free sample to download**). Check your
+   KDP Select terms first, since the ebooks are enrolled.
 6. **Maps for the Pearson Ancestry book.** You asked for maps as a book extra. If you have maps
-   from the book you'd like shown, send them and they'll go on that book's page.
+   from the book you'd like shown, add them in the editor (**Books**, **Edit** next to Pearson
+   Ancestry, **Pictures from the book**) and they'll show on that book's page.
 7. **Back cover of Pearson Ancestry.** Only the front cover was uploaded. Optional.
 8. **Review quote names.** Please check the exact names: "New York Readers' Favorite" and
    "Ancestry Review Today."

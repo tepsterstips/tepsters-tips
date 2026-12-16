@@ -1,42 +1,74 @@
-{%- comment -%} Products from the _products folder. Shows only when the shop is switched on. {%- endcomment -%}
+{%- comment -%}
+  Shop items from the _products folder (Pages CMS > Shop items). Shows only
+  while the shop is open (Site settings > Shop). Options in the section:
+  layout   featured_and_grid (the original), grid, list, featured_only
+  category only items whose Category matches (empty = all)
+  count    how many (empty = all); columns: auto, 2, 3, 4
+  show_summary / show_buttons / hide_sold_out: what each card shows
+{%- endcomment -%}
+{%- assign spx = include.sec -%}
+{%- assign sw = site.data.words.shop -%}
 {%- assign sp_all = site.products | sort: "order" -%}
-{%- if include.sec.only_video_products -%}
-{%- assign sp_gear = sp_all | where_exp: "p", "p.video" -%}
-{%- if site.shop.enabled and sp_gear.size > 0 %}
-<section class="section cream" aria-labelledby="{{ include.sid }}">
-  <div class="wrap">
-    <p class="eyebrow">Shop</p>
-    <h2 id="{{ include.sid }}" class="section-title">{{ include.sec.heading | default: "Featured in the videos" }}</h2>
-    <div class="product-cards">
-      {%- for p in sp_gear %}
-      <article class="product-card"><a href="{{ p.url | relative_url }}"><img src="{{ p.image | relative_url }}" alt="{{ p.image_alt }}" loading="lazy"><span class="video-title">{{ p.title }}</span><span>{{ p.price }}</span></a></article>
-      {%- endfor %}
-    </div>
-  </div>
-</section>
+{%- if spx.category and spx.category != "" -%}
+  {%- assign sp_cat = spx.category | strip | downcase -%}
+  {%- assign sp_pick = "" | split: "" -%}
+  {%- for p in sp_all %}{% assign p_cat = p.category | default: "" | strip | downcase %}{% if p_cat == sp_cat %}{% assign sp_pick = sp_pick | push: p %}{% endif %}{% endfor -%}
+  {%- assign sp_all = sp_pick -%}
 {%- endif -%}
-{%- elsif site.shop.enabled and sp_all.size > 0 %}
+{%- if spx.hide_sold_out -%}{%- assign sp_all = sp_all | where_exp: "p", "p.sold_out != true" -%}{%- endif -%}
+{%- if spx.only_video_products -%}{%- assign sp_all = sp_all | where_exp: "p", "p.video" -%}{%- endif -%}
+{%- assign sp_limit = spx.count | plus: 0 -%}{%- if sp_limit < 1 %}{% assign sp_limit = 1000 %}{% endif -%}
+{%- assign sp_layout = spx.layout | default: "featured_and_grid" -%}
+{%- if spx.only_video_products and spx.layout == nil %}{% assign sp_layout = "grid" %}{% endif -%}
+{%- case spx.columns -%}{%- when "2" -%}{%- assign sp_cols = " product-cols-2" -%}{%- when "3" -%}{%- assign sp_cols = " product-cols-3" -%}{%- when "4" -%}{%- assign sp_cols = " product-cols-4" -%}{%- else -%}{%- assign sp_cols = "" -%}{%- endcase -%}
+{%- if site.shop.enabled and sp_all.size > 0 %}
 {%- assign sp_hero = sp_all | where: "featured", true | first | default: sp_all.first -%}
-<section class="section section-tight-top" aria-label="Featured product">
+{%- if sp_layout == "featured_and_grid" or sp_layout == "featured_only" %}
+<section class="section section-tight-top" aria-label="{{ sw.featured_label | default: 'Featured' }}">
   <div class="wrap product-grid">
-    <div class="product-media"><img src="{{ sp_hero.image | relative_url }}" alt="{{ sp_hero.image_alt }}"></div>
+    <div class="product-media"><a href="{{ sp_hero.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ sp_hero.image | relative_url }}" alt="{{ sp_hero.image_alt }}"></a></div>
     <div>
-      <p class="eyebrow">{{ site.data.words.shop.featured_label | default: "Featured" }}</p>
+      <p class="eyebrow">{{ sw.featured_label | default: "Featured" }}</p>
       <h2>{{ sp_hero.title }}</h2>
-      <p class="product-price">{{ sp_hero.price }}</p>
+      {% include product-price.html p=sp_hero %}
       <p>{{ sp_hero.summary }}</p>
-      <a class="btn btn-primary btn-large" href="{{ sp_hero.url | relative_url }}">{{ site.data.words.shop.see_details | default: "See details" }} {% include icon.html name="arrow" %}</a>
+      <div class="btn-row">
+        <a class="btn btn-primary btn-large" href="{{ sp_hero.url | relative_url }}">{{ sw.see_details | default: "See details" }} {% include icon.html name="arrow" %}</a>
+        {%- if spx.show_buttons and sp_hero.sold_out != true %}{% include product-buy.html p=sp_hero compact=true %}{% endif %}
+      </div>
     </div>
   </div>
 </section>
+{%- endif %}
+{%- unless sp_layout == "featured_only" %}
+{%- assign sp_heading = spx.heading | default: "" -%}
+{%- if sp_heading == "" %}{% if spx.only_video_products %}{% assign sp_heading = "Featured in the videos" %}{% else %}{% assign sp_heading = "Everything in the shop" %}{% endif %}{% endif -%}
+{%- assign sp_eyebrow = spx.eyebrow | default: "" -%}
+{%- if sp_eyebrow == "" and spx.only_video_products %}{% assign sp_eyebrow = sw.shop_word | default: "Shop" %}{% endif -%}
 <section class="section cream" aria-labelledby="{{ include.sid }}">
   <div class="wrap">
-    <h2 id="{{ include.sid }}" class="section-title">{{ include.sec.heading | default: "Everything in the shop" }}</h2>
-    <div class="product-cards">
-      {%- for p in sp_all %}
-      <article class="product-card"><a href="{{ p.url | relative_url }}"><img src="{{ p.image | relative_url }}" alt="{{ p.image_alt }}" loading="lazy"><span class="video-title">{{ p.title }}</span><span>{{ p.price }}</span>{% if p.video_title and p.video_title != "" %}<span class="video-date">{{ site.data.words.shop.from_the_video | default: "From the video:" }} {{ p.video_title }}</span>{% endif %}</a></article>
+    {%- if sp_eyebrow != "" %}
+    <p class="eyebrow">{{ sp_eyebrow }}</p>
+    {%- endif %}
+    <h2 id="{{ include.sid }}" class="section-title">{{ sp_heading }}</h2>
+    {% include sections/intro.html text=spx.intro %}
+    <div class="{% if sp_layout == 'list' %}product-list{% else %}product-cards{{ sp_cols }}{% endif %}">
+      {%- for p in sp_all limit: sp_limit %}
+      <article class="product-card{% if p.sold_out %} is-sold-out{% endif %}">
+        <a href="{{ p.url | relative_url }}">
+          {%- if p.image and p.image != "" %}<img src="{{ p.image | relative_url }}" alt="{{ p.image_alt }}" loading="lazy">{% endif %}
+          <span class="product-card-text">
+            <span class="video-title">{{ p.title }}</span>
+            {%- include product-price.html p=p tag="span" small=true %}
+            {%- if spx.show_summary and p.summary and p.summary != "" %}<span class="product-summary">{{ p.summary }}</span>{% endif %}
+            {%- if p.video_title and p.video_title != "" %}<span class="video-date">{{ sw.from_the_video | default: "From the video:" }} {{ p.video_title }}</span>{% endif %}
+          </span>
+        </a>
+        {%- if spx.show_buttons and p.sold_out != true %}{% include product-buy.html p=p compact=true %}{% endif %}
+      </article>
       {%- endfor %}
     </div>
   </div>
 </section>
+{%- endunless %}
 {%- endif %}

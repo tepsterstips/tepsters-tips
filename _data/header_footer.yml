@@ -16,7 +16,10 @@ header:
   show_search: true
   show_display_options: true
   show_articles_link: true
+  menu_style: auto
+  tab_look: underline
   menu_button_words: Menu
+  show_social_links: false
   button:
     show: true
     label: Subscribe
@@ -24,15 +27,21 @@ header:
     style: subscribe
     icon: youtube
 footer:
+  show_logo: true
   line: Never stop asking questions.
   show_social_links: true
+  social_names: false
   show_email: true
+  show_explore_links: true
   explore_heading: Explore
   extra_links: []
   show_newsletter_link: true
   show_articles_link: true
   show_podcast_link: true
   show_search_link: true
+  show_fine_print_links: true
   fine_print_heading: The fine print
+  show_copyright: true
   copyright: ""
+  show_back_to_top: true
   back_to_top: Back to top

@@ -1,0 +1,22 @@
+{%- comment -%}
+  Shows a whole number with commas (12500 becomes 12,500). Jekyll reads an
+  unquoted 1,000 as the number 1000, so the commas are put back here. Years
+  (1900 to 2099) and anything that isn't a plain whole number stay as typed.
+  Sets number_out.
+{%- endcomment -%}
+{%- assign nt_s = include.value | append: "" | strip -%}
+{%- assign nt_rest = nt_s | remove: "0" | remove: "1" | remove: "2" | remove: "3" | remove: "4" | remove: "5" | remove: "6" | remove: "7" | remove: "8" | remove: "9" -%}
+{%- assign number_out = nt_s -%}
+{%- if nt_s != "" and nt_rest == "" and nt_s.size > 3 -%}
+  {%- assign nt_n = nt_s | plus: 0 -%}
+  {%- unless nt_s.size == 4 and nt_n >= 1900 and nt_n <= 2099 -%}
+    {%- assign nt_chars = nt_s | split: "" -%}
+    {%- assign number_out = "" -%}
+    {%- for c in nt_chars -%}
+      {%- assign nt_left = nt_s.size | minus: forloop.index -%}
+      {%- assign number_out = number_out | append: c -%}
+      {%- assign nt_mod = nt_left | modulo: 3 -%}
+      {%- if nt_left > 0 and nt_mod == 0 %}{% assign number_out = number_out | append: "," %}{% endif -%}
+    {%- endfor -%}
+  {%- endunless -%}
+{%- endif -%}

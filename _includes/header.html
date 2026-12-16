@@ -1,7 +1,12 @@
 {%- assign hf = site.data.header_footer -%}
 {%- assign hh = hf.header -%}
 {%- assign logo_src = hf.logo.picture | default: "/assets/images/logo-badge.png" -%}
-<header class="site-header" id="top">
+{%- include off-pages.html -%}
+{%- assign menu_style = hh.menu_style | default: "auto" -%}
+{%- unless menu_style == "dropdown" or menu_style == "tabs" %}{% assign menu_style = "auto" %}{% endunless -%}
+{%- assign tab_look = hh.tab_look | default: "underline" -%}
+{%- unless tab_look == "pills" or tab_look == "boxes" %}{% assign tab_look = "underline" %}{% endunless -%}
+<header class="site-header menu-{{ menu_style }} tabs-{{ tab_look }}" id="top">
   <div class="wrap header-inner">
     <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }}, home">
       <img class="brand-badge{% if hf.logo.shape == 'as_is' %} logo-as-is{% endif %}" src="{{ logo_src | relative_url }}" alt="" width="48" height="48">
@@ -17,26 +22,59 @@
       {%- endunless %}
     </a>
 
+    {%- unless menu_style == "tabs" %}
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
       <span class="nav-toggle-bars" aria-hidden="true"></span>
       <span class="nav-toggle-label">{{ hh.menu_button_words | default: "Menu" }}</span>
     </button>
+    {%- endunless %}
 
     <nav class="site-nav" id="site-nav" aria-label="Main">
-      <ul>
+      <ul class="menu-list">
         {%- assign menu_items = site.data.menu | default: site.navigation %}
-        {%- for item in menu_items %}
-        {%- assign item_url = item.url | relative_url %}
         {%- assign here = page.url | relative_url %}
-        <li><a href="{{ item_url }}"{% if here == item_url or here contains item_url and item.url != '/' %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+        {%- for item in menu_items %}
+        {%- if item.hide != true %}
+        {%- assign item_kids = "" | split: "" %}
+        {%- for kid in item.children %}{% include menu-link-off.html url=kid.url %}{% if kid.hide != true and kid.url and kid.url != "" and link_off == false %}{% assign item_kids = item_kids | push: kid %}{% endif %}{% endfor %}
+        {%- include menu-link-off.html url=item.url %}
+        {%- assign item_has_url = false %}{% if item.url and item.url != "" and link_off == false %}{% assign item_has_url = true %}{% endif %}
+        {%- if item_kids.size > 0 %}
+        {%- assign sub_id = "sub-" | append: forloop.index %}
+        {%- assign sub_here = false %}
+        {%- if item_has_url %}{% assign item_url = item.url | relative_url %}{% if here == item_url %}{% assign sub_here = true %}{% endif %}{% endif %}
+        {%- for kid in item_kids %}{% assign kid_url = kid.url | relative_url %}{% if here == kid_url %}{% assign sub_here = true %}{% endif %}{% endfor %}
+        <li class="has-sub">
+          <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="{{ sub_id }}"{% if sub_here %} data-here{% endif %}>{{ item.title }}{% include icon.html name="chevron" %}</button>
+          <ul class="sub-menu" id="{{ sub_id }}">
+            {%- if item_has_url %}
+            {%- assign item_url = item.url | relative_url %}
+            <li><a href="{% include sections/link.html url=item.url %}"{% if here == item_url %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+            {%- endif %}
+            {%- for kid in item_kids %}
+            {%- assign kid_url = kid.url | relative_url %}
+            <li><a href="{% include sections/link.html url=kid.url %}"{% if here == kid_url %} aria-current="page"{% endif %}>{{ kid.title }}</a></li>
+            {%- endfor %}
+          </ul>
+        </li>
+        {%- elsif item_has_url %}
+        {%- assign item_url = item.url | relative_url %}
+        <li><a href="{% include sections/link.html url=item.url %}"{% if here == item_url or here contains item_url and item.url != '/' %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+        {%- endif %}
+        {%- endif %}
         {%- endfor %}
-        {%- if site.posts.size > 0 and hh.show_articles_link != false %}
+        {%- include menu-link-off.html url="/articles/" %}
+        {%- if site.posts.size > 0 and hh.show_articles_link != false and link_off == false %}
         {%- assign articles_url = '/articles/' | relative_url %}
         <li><a href="{{ articles_url }}"{% if page.url contains '/articles/' %} aria-current="page"{% endif %}>Articles</a></li>
         {%- endif %}
       </ul>
       <div class="nav-tools">
-        {%- unless hh.show_search == false %}
+        {%- if hh.show_social_links == true %}
+        {% include social-links.html class="header-social" %}
+        {%- endif %}
+        {%- include menu-link-off.html url="/search/" %}
+        {%- unless hh.show_search == false or link_off %}
         <a class="icon-btn" href="{{ '/search/' | relative_url }}" aria-label="Search the site">{% include icon.html name="search" %}</a>
         {%- endunless %}
         {%- unless hh.show_display_options == false %}

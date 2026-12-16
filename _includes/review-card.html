@@ -1,0 +1,31 @@
+{%- comment -%}
+  One review card. include.q = the review; include.kind = "book" for a book's
+  review quotes (text/source), otherwise a review typed in a section or in the
+  Reviews list (quote/name/detail/stars/picture/link/video).
+{%- endcomment -%}
+{%- assign rq = include.q -%}
+{%- if include.kind == "book" %}{% assign rq_text = rq.text %}{% assign rq_name = rq.source %}{% else %}{% assign rq_text = rq.quote %}{% assign rq_name = rq.name %}{% endif -%}
+{%- assign rw = site.data.words.reviews -%}
+<li>
+  <figure class="quote-card">
+    {%- assign rq_stars = rq.stars | plus: 0 -%}
+    {%- if rq_stars > 5 %}{% assign rq_stars = 5 %}{% endif -%}
+    {%- if rq_stars > 0 %}
+    <span class="quote-stars" role="img" aria-label="{{ rq_stars }} out of 5 stars">{% for n in (1..rq_stars) %}{% include icon.html name="star" %}{% endfor %}</span>
+    {%- endif %}
+    <blockquote><p>&ldquo;{{ rq_text }}&rdquo;</p></blockquote>
+    {%- assign rq_link = rq.link | default: "" | strip -%}
+    {%- assign rq_video = rq.video | default: "" | strip -%}
+    {%- if rq_name and rq_name != "" or rq_link != "" or rq_video != "" %}
+    <figcaption class="quote-person">
+      {%- if rq.picture and rq.picture != "" %}<img src="{{ rq.picture | relative_url }}" alt="" width="48" height="48" loading="lazy">{% endif %}
+      <span>
+        {%- if rq_name and rq_name != "" %}<span class="quote-name">{{ rq_name }}</span>{% endif %}
+        {%- if rq.detail and rq.detail != "" %}<span class="quote-detail">{{ rq.detail }}</span>{% endif %}
+        {%- if rq_link != "" %}<a class="quote-link" href="{% include sections/link.html url=rq_link %}" rel="noopener">{{ rw.read_full | default: "Read the full review" }}</a>{% endif %}
+        {%- if rq_video != "" %}{% capture rq_vid %}{% include sections/youtube-id.html value=rq_video %}{% endcapture %}{% assign rq_vid = rq_vid | strip %}{% if rq_vid != "" %}<a class="quote-link" href="https://www.youtube.com/watch?v={{ rq_vid }}" rel="noopener">{{ rw.watch_video | default: "Watch the video" }}</a>{% endif %}{% endif %}
+      </span>
+    </figcaption>
+    {%- endif %}
+  </figure>
+</li>

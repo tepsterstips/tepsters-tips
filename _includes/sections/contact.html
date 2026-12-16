@@ -1,29 +1,40 @@
 {%- comment -%}
   Contact cards and the message form. The Email card and the form appear by
-  themselves once contact.email / contact.form_action are filled in _config.yml.
+  themselves once they are switched on in Site settings > Contact.
+  Messages go by email through FormSubmit (formsubmit.co) unless another form
+  service's address is filled in.
 {%- endcomment -%}
 {%- assign ct = include.sec -%}
 {%- assign cw = site.data.words.contact -%}
+{%- include contact-form-state.html -%}
+{%- assign ct_email = "" -%}
+{%- if site.contact.show_email != false and site.contact.email and site.contact.email != "" and ct.hide_email_card != true %}{% assign ct_email = site.contact.email %}{% endif -%}
+{%- if ct.hide_form == true %}{% assign cf_on = false %}{% endif -%}
 <div class="wrap">
   <div class="contact-cards">
-    {%- if site.contact.email and site.contact.email != "" %}
+    {%- if ct_email != "" %}
     <div class="contact-card">
       <h2>{% include icon.html name="mail" %} {{ cw.email_title | default: "Email" }}</h2>
-      <p><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></p>
+      <p><a href="mailto:{{ ct_email }}">{{ ct_email }}</a></p>
     </div>
     {%- endif %}
     {%- for cc in ct.cards %}
+    {%- if cc.hide != true %}
     <div class="contact-card">
       <h2>{% if cc.icon and cc.icon != "none" %}{% include icon.html name=cc.icon %} {% endif %}{{ cc.title }}</h2>
       {{ cc.text | markdownify }}
     </div>
+    {%- endif %}
     {%- endfor %}
   </div>
 
-  {%- if site.contact.form_action and site.contact.form_action != "" %}
+  {%- if cf_on %}
   <section aria-labelledby="form-title">
     <h2 id="form-title">{{ cw.form_heading | default: "Send a message" }}</h2>
-    <form class="form-grid" action="{{ site.contact.form_action }}" method="post">
+    {%- if cw.form_intro and cw.form_intro != "" %}
+    <p>{{ cw.form_intro }}</p>
+    {%- endif %}
+    <form class="form-grid" action="{{ cf_action | escape }}" method="post" data-track-form="contact">
       <div>
         <label for="cf-name">{{ cw.name_label | default: "Your name" }}</label>
         <input id="cf-name" name="name" type="text" autocomplete="name" required>
@@ -33,6 +44,7 @@
         <input id="cf-email" name="email" type="email" autocomplete="email" required>
         <p class="form-hint">{{ cw.email_hint | default: "Only used to reply to you." }}</p>
       </div>
+      {%- unless ct.hide_topic == true %}
       <div>
         {%- assign cf_topics = cw.topics -%}
         {%- if cf_topics == nil or cf_topics.size == 0 %}{% assign cf_topics = "A video|A book|Collaboration or sponsorship|Something else" | split: "|" %}{% endif %}
@@ -43,16 +55,28 @@
           {%- endfor %}
         </select>
       </div>
+      {%- endunless %}
       <div>
         <label for="cf-message">{{ cw.message_label | default: "Message" }}</label>
         <textarea id="cf-message" name="message" required></textarea>
       </div>
+      {%- if cf_service == "formsubmit" %}
+      <input type="hidden" name="_subject" value="{{ site.contact.form_subject | default: 'New message from the website' | escape }}">
+      <input type="hidden" name="_next" value="{{ '/contact/thanks/' | absolute_url }}">
+      <input type="hidden" name="_template" value="table">
+      {%- if site.contact.form_spam_check == false %}
+      <input type="hidden" name="_captcha" value="false">
+      {%- endif %}
+      <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      {%- else %}
       <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      {%- endif %}
       <div><button class="btn btn-primary btn-large" type="submit">{{ cw.button | default: "Send message" }}</button></div>
-      <p class="form-hint">By sending, you agree to the <a href="{{ '/privacy/' | relative_url }}">privacy policy</a>.</p>
+      {%- capture cf_privacy %}<a href="{{ '/privacy/' | relative_url }}">{{ cw.privacy_link_words | default: "privacy policy" }}</a>{% endcapture %}
+      <p class="form-hint">{{ cw.agree_note | default: "By sending, you agree to the [privacy]." | replace: "[privacy]", cf_privacy }}</p>
     </form>
   </section>
-  {%- elsif site.contact.email == nil or site.contact.email == "" %}
+  {%- elsif ct_email == "" and ct.hide_coming_soon != true %}
   {%- assign cf_channel = site.youtube.channel_name | default: site.title -%}
   {%- assign cf_author = site.author_name | split: " " | first -%}
   {%- capture cf_channel_link %}<a href="{{ site.youtube.channel_url }}" rel="noopener">{{ cf_channel }}</a>{% endcapture -%}

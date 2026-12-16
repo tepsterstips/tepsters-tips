@@ -1,3 +1,13 @@
-{%- comment -%} Sets uses_embeds to true when any shown page section is a box from another site (the "embed" section). The policy pages use it. {%- endcomment -%}
+{%- comment -%}
+  Sets uses_embeds to true when any shown page section is a box from another
+  site (the "embed" section), and uses_code to true when any shown section is
+  code from another service ("custom_code"). The policy pages use them.
+{%- endcomment -%}
 {%- assign uses_embeds = false -%}
-{%- for ue_page in site.pages -%}{%- for ue_sec in ue_page.sections -%}{%- if ue_sec.type == "embed" and ue_sec.hide != true -%}{%- assign uses_embeds = true -%}{%- endif -%}{%- endfor -%}{%- endfor -%}
+{%- assign uses_code = false -%}
+{%- for ue_page in site.pages -%}{%- unless ue_page.show_page == false -%}{%- for ue_sec in ue_page.sections -%}
+  {%- if ue_sec.hide != true -%}
+    {%- if ue_sec.type == "embed" -%}{%- assign uses_embeds = true -%}{%- endif -%}
+    {%- if ue_sec.type == "custom_code" and ue_sec.code and ue_sec.code != "" -%}{%- assign uses_code = true -%}{%- endif -%}
+  {%- endif -%}
+{%- endfor -%}{%- endunless -%}{%- endfor -%}

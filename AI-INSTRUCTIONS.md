@@ -17,22 +17,29 @@ change. Keep answers short, and give one complete file per message.
    files it touches, and wait for his yes. He has asked for this explicitly.
 2. **Never add political opinions** or political content, anywhere on the site.
 3. **Never publish a personal email address or phone number.** The only email the site may show
-   is `contact.email` in `_config.yml`, and only the address Tom chooses for it.
-4. **Keep it calm.** No pop-ups, no autoplaying video or sound, no flashing or busy animation, no
+   is `contact.email` in `_config.yml`, and only the address Tom chooses for it. The contact
+   form sends to `contact.form_email`, which appears in the page's code unless Tom has put
+   FormSubmit's code in `contact.form_code`.
+4. **Never add fake or made-up reviews, quotes, prices or numbers.** Reviews come from Tom, in
+   the reviewer's own words.
+5. **Keep it calm.** No pop-ups, no autoplaying video or sound, no flashing or busy animation, no
    aggressive selling, no clutter. The site should feel like a trusted educational brand plus a
    personal author site, not a sales page.
-5. **Keep it private and cookie-free.** Don't add trackers, ad scripts, chat widgets, embedded
+6. **Keep it private and cookie-free.** Don't add trackers, ad scripts, chat widgets, embedded
    players or other third-party scripts without asking Tom first; they change the privacy policy
    and cookie notice (`privacy.md`, `cookies.md`), which must then be updated in the same change.
    The one built-in exception is the `embed` section ("Map, podcast player or other site's
    box"): it loads nothing from the other site until the visitor clicks **Show it**, and the
-   policy pages add a line about it by themselves (`_includes/uses-embeds.html`).
-6. **Keep it accessible.** Every image needs meaningful `alt` text (or `alt=""` if decorative).
+   policy pages add a line about it by themselves (`_includes/uses-embeds.html`). The
+   `custom_code` section ("Code from another service") is for store buttons and sign-up
+   forms Tom chooses: it shows the pasted code straight away, and the policy pages add a line
+   about it by themselves too. The contact form posts to FormSubmit; `privacy.md` names it.
+7. **Keep it accessible.** Every image needs meaningful `alt` text (or `alt=""` if decorative).
    Keep text contrast at WCAG AA or better, keep the text-size and contrast controls working, use
    real headings in order, and keep links and buttons usable by keyboard.
-7. **Give complete files.** When Tom edits on github.com he replaces a file's whole content, so
+8. **Give complete files.** When Tom edits on github.com he replaces a file's whole content, so
    give the complete new file, not fragments, unless he asks otherwise.
-8. **US English**, friendly, inspiring and professional. The About page talks about Tom in the
+9. **US English**, friendly, inspiring and professional. The About page talks about Tom in the
    third person; everywhere else Tom speaks in the first person ("I").
 
 ## How the site works
@@ -56,15 +63,23 @@ change. Keep answers short, and give one complete file per message.
   drawn by `_includes/section.html` and `_includes/sections/`. The types are `page_header`,
   `big_header`, `call_to_action`, `text`, `picture_and_text`, `picture`, `gallery`, `columns`,
   `cards`, `story`, `quote`, `faq`, `timeline`, `stats`, `featured_book`, `books`,
-  `testimonials`, `shop_products`, `coming_soon`, `videos`, `video`, `embed`, `podcast_list`,
-  `events`, `countdown`, `articles_list`, `newsletter`, `newsletter_archive`, `contact`,
-  `social_links`, `logos`, `qr_codes`, `buttons` and `divider`. The fields each type takes are
+  `testimonials`, `shop_products`, `coming_soon`, `videos`, `video`, `embed`, `custom_code`,
+  `podcast_list`, `events`, `countdown`, `articles_list`, `newsletter`, `newsletter_archive`,
+  `contact`, `social_links`, `logos`, `qr_codes`, `buttons` and `divider`. The fields each type takes are
   listed in `.pages.yml`. Most types also take the style keys `background` (`plain`, `cream`,
   `gray`, `dark`), `space_above` and `space_below` (`normal`, `small`, `none`, `large`),
   `align` (`left`, `center`) and `hide`. To change a page's words, edit the values in its
   `sections:` list; to add a section, add an item of an existing type. Longer text fields
   (`text`, `answer`, and the rich-text boxes) go through Markdown, so Markdown or plain HTML
   both work.
+- **Everything can be switched off.** A page with `show_page: false` in its front matter
+  sends its address to the home page and drops out of the menu, footer, search and sitemap
+  (`_includes/off-pages.html`); `needs: newsletter` does the same while the newsletter is
+  off. Sections, menu items (`hide`), social links, reviews, buttons and cards each take
+  `hide: true`. Feature switches in `_config.yml` are named `enabled` (never `on:`, which YAML
+  reads as `true`). Pages CMS loads a missing true/false setting as off, so a setting that
+  defaults to on is written out as `true` in the data files, and templates test it with
+  `!= false`.
 - `.pages.yml` sets up the Pages CMS editor: which files it shows and which fields each form
   has. If you add a field to a section type or a front matter key to a page, add it to
   `.pages.yml` in the same change; Pages CMS removes keys it doesn't know from list items
@@ -91,8 +106,12 @@ change. Keep answers short, and give one complete file per message.
 
 | What | Where |
 | --- | --- |
-| Site-wide settings (name, contact email, newsletter, shop on/off, Amazon, visitor counts, social links, Google code, daily video updates) | `_config.yml`, edited in Pages CMS under **Site settings**. Saving there removes the file's `#` notes and keeps undeclared (technical) keys. |
-| Menu across the top and bottom | `_data/menu.yml` (falls back to `navigation:` in `_config.yml`) |
+| Site-wide settings (name, contact email and form, newsletter on/off, shop on/off, Amazon, visitor counts on/off, Google code, daily video updates) | `_config.yml`, edited in Pages CMS under **Site settings**. Saving there removes the file's `#` notes and keeps undeclared (technical) keys. |
+| Menu across the top and bottom (`children:` gives a small list under an item; `hide: true` leaves an item out) | `_data/menu.yml` (falls back to `navigation:` in `_config.yml`) |
+| Menu style: `menu_style` `auto` (tabs, a Menu button on narrow screens), `dropdown` or `tabs`; `tab_look` `underline`, `pills` or `boxes` | `header:` in `_data/header_footer.yml` |
+| Social media links (`icon`, `name`, `url`, `hide`; an email address becomes a mailto link) | `_data/social_links.yml` (Pages CMS: **Design**, **Social media links**). Shown by `_includes/social-links.html`. |
+| Reviews and quotes (`quote`, `name`, `detail`, `stars`, `about`, `book` or `product` as the file path, `video`, `link`, `picture`, `featured`, `hide`) | `_data/reviews.yml` (Pages CMS: **Reviews**). Book and product pages show their own; the `testimonials` section shows a chosen set. |
+| Contact form (FormSubmit) and the page shown after sending | `contact:` in `_config.yml`, `_includes/contact-form-state.html`, `_includes/sections/contact.html`, `contact-thanks.html` (`/contact/thanks/`) |
 | Theme: color scheme (or `custom` with three color codes), heading and body fonts, text size, button shape, corners, page width, banner look, fade-in, extra CSS (`custom_css`) | `_data/theme.yml` (choices are styled in `assets/css/site.css` as `html[data-...]` rules; `_layouts/default.html` turns them into attributes) |
 | Header, footer, logo, browser tab icon, announcement bar | `_data/header_footer.yml` (`_includes/header.html`, `footer.html`, `announcement.html`) |
 | Fixed labels used across the site (newsletter box, contact form, buy buttons, search, embeds, countdown, display panel) | `_data/words.yml`. Templates fall back to the old wording when a key is empty. |
@@ -119,7 +138,7 @@ change. Keep answers short, and give one complete file per message.
 | Shared pieces (header, footer, cards, icons, newsletter box) | `_includes/` |
 | Layouts | `_layouts/` (`default`, `sections`, `page`, `bare`, `book`, `product`, `post`) |
 | Colors, fonts, spacing | `assets/css/site.css` (colors are CSS variables at the top) |
-| Menu, display options, search, announcement close, events, countdown, embed click-to-load, fade-in | `assets/js/site.js` |
+| Menu and its small lists, display options, search, announcement close, events, countdown, embed click-to-load, fade-in, shop photo switcher | `assets/js/site.js` |
 | Video auto-update script and workflow | `tools/` |
 | Guides for Tom | `START-HERE.md`, `owner-guide/` |
 
@@ -135,9 +154,17 @@ change. Keep answers short, and give one complete file per message.
   `title:`, optional `description:`, `image:`, `image_alt:`, `video:` (a YouTube id), and
   `categories: [newsletter]` if it is a newsletter issue (it then appears in the newsletter
   archive). The Articles menu item appears automatically once there is at least one article.
-- **Add a product:** copy `_products/example-product.md`, remove `published: false`, fill in
-  the fields (photo in `assets/images/products/`), and add the payment link as `buy_url`.
-  Products only show when `shop.enabled: true` in `_config.yml`.
+- **Add a product:** copy `_products/example-product.md`, set `published: true`, fill in
+  the fields (photo in `assets/images/products/`), and add one `buy_links:` item per place
+  to buy it (`label`, `url`, optional `style`, `icon`, `hide`). The `url` is whatever link
+  the store or payment service gives for the item (Stripe, Square, PayPal, Gumroad, Etsy,
+  Shopify...); the site never takes payments itself. `was_price` shows a sale, `sold_out:
+  true` keeps the item without a Buy button, `pictures:` adds more photos. Older files with
+  a single `buy_url` still work. Products only show when `shop.enabled: true` in
+  `_config.yml`.
+- **Add a review:** add an item to `_data/reviews.yml`. For a book, set `about: book` and
+  `book:` to the book's file path (for example `_books/pearson-ancestry.md`); for a product,
+  `about: product` and `product:` to its path. Real reviews only.
 - **Change a label that appears on many pages** (for example "Buy on Amazon" or the
   newsletter box): edit `_data/words.yml` (Pages CMS: **Design**, **Words around the site**).
 - **Send an old address to a new page:** add `_redirects/<name>.md` with `permalink:` (the old
@@ -147,7 +174,9 @@ change. Keep answers short, and give one complete file per message.
   editor. Give CSS only, without `<style>` tags; the site removes any `<` from that box.
 - **Turn on the newsletter, contact form or visitor counts:** fill the matching setting in
   Pages CMS **Site settings** (it saves `_config.yml`); the site shows the feature
-  automatically. Update `privacy.md` if the wording there doesn't already cover it (most of it
+  automatically. The contact form needs `contact.form_on: true` and `contact.form_email`
+  (FormSubmit emails that address once to confirm it). `newsletter.enabled` and
+  `analytics.enabled` switch those features off without losing their settings. Update `privacy.md` if the wording there doesn't already cover it (most of it
   adjusts itself).
 - **Settings may be missing instead of empty.** Pages CMS can drop an empty setting from
   `_config.yml`. Templates must treat a missing setting like an empty one: write

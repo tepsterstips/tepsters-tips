@@ -13,7 +13,8 @@
       <li>
         <figure>
           {%- assign pic_linked = false -%}{%- if pic.link and pic.link != "" %}{% assign pic_linked = true %}{% elsif gl.click_to_enlarge %}{% assign pic_linked = true %}{% endif -%}
-          {%- if pic.link and pic.link != "" %}<a href="{% include sections/link.html url=pic.link %}"{% assign pl_first = pic.link | slice: 0 %}{% if pl_first != "/" %} rel="noopener"{% endif %}>{% elsif gl.click_to_enlarge %}<a href="{{ pic.picture | relative_url }}">{% endif -%}
+          {%- assign pic_name = "" -%}{%- if pic.alt == nil or pic.alt == "" %}{% capture pic_name %} aria-label="{% if pic.caption and pic.caption != "" %}{{ pic.caption | escape }}{% else %}{{ site.data.words.gallery.open_picture | default: "Open picture [number]" | replace: "[number]", forloop.index }}{% endif %}"{% endcapture %}{% endif -%}
+          {%- if pic.link and pic.link != "" %}<a href="{% include sections/link.html url=pic.link %}"{% assign pl_first = pic.link | slice: 0 %}{% if pl_first != "/" %} rel="noopener"{% endif %}{{ pic_name }}>{% elsif gl.click_to_enlarge %}<a href="{{ pic.picture | relative_url }}"{{ pic_name }}>{% endif -%}
           <img src="{{ pic.picture | relative_url }}" alt="{{ pic.alt }}" loading="lazy">
           {%- if pic_linked %}</a>{% endif %}
           {%- if pic.caption and pic.caption != "" %}<figcaption>{{ pic.caption }}</figcaption>{% endif %}

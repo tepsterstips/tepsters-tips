@@ -3,9 +3,9 @@
 Everything is done in your web browser. No software to install. There are two ways:
 
 - **The click editor (Pages CMS)**, the easy way, for everything: words, pictures, sections,
-  pages, the menu, books, videos, colors and fonts, the header and footer, an announcement
-  bar, every label on the site, redirects, and the site settings (email, newsletter, shop,
-  links). Forms and buttons, no code.
+  pages, the menu, books, videos, reviews, shop items, colors and fonts, the header and
+  footer, social media links, an announcement bar, every label on the site, redirects, and
+  the site settings (email, contact form, newsletter, shop). Forms and buttons, no code.
 - **Editing files on github.com**, only if you ever want something the editor doesn't offer,
   usually with an AI assistant writing the new text.
 
@@ -20,23 +20,28 @@ needs; you can ignore the **Upgrade plan** box in the editor.
 **What's in the left menu:**
 
 - **Pages:** Home, Videos, Books, Shop, About, Work with me, Contact, Newsletter, Articles
-  page, Podcast page, Page not found (404), and **More pages (make your own)**.
+  page, Podcast page, Message sent (the page people see after sending a message with the
+  contact form), Search page, Page not found (404), and **More pages (make your own)**.
 - **Design:**
   - **Theme (colors, fonts, shapes):** the color scheme (or your own three colors), the fonts
     for headings and for the text, text size, button shape, corners, page width, the look of
     the dark banners, and a gentle fade-in while scrolling.
   - **Header, footer and announcement bar:** a strip across the very top for news, the logo
-    and browser tab icon, a header that stays at the top while scrolling, the button on the
-    right of the header, and everything in the footer.
-  - **Menu (top and bottom of every page):** the page links.
+    and browser tab icon, a header that stays at the top while scrolling, the menu style
+    (tabs across the top or a drop-down Menu button), the button on the right of the header,
+    and everything in the footer.
+  - **Menu (top and bottom of every page):** the page links, and small lists of links under
+    a menu item.
+  - **Social media links:** the buttons to your pages on YouTube, Instagram and other sites.
   - **Words around the site:** every fixed label, like the newsletter box, the contact page
     labels, the buy buttons and the search page.
-- **Books**, **Articles and newsletters**, **Videos** (hand-picked videos, playlists and
-  channel topics), **Shop items**, **Podcast episodes** (add an episode and a Podcast page
-  and footer link appear by themselves).
-- **Settings:** **Site settings** (the site's name and tagline, your email, the newsletter,
-  the shop, Amazon links, visitor counts, social media links, daily video updates and
-  Google), **Policy pages**, and **Redirects (old addresses)**.
+- **Books**, **Reviews** (quotes and reviews of your books, videos, shop items or anything
+  else), **Articles and newsletters**, **Videos** (hand-picked videos, playlists and channel
+  topics), **Shop items**, **Podcast episodes** (add an episode and a Podcast page and footer
+  link appear by themselves).
+- **Settings:** **Site settings** (the site's name and tagline, your email, the contact form,
+  the newsletter, the shop, Amazon links, visitor counts, daily video updates and Google),
+  **Policy pages**, and **Redirects (old addresses)**.
 
 **Change a page:** open it under **Pages**. Each page is a list of **sections** from top to
 bottom. Each section shows its number and heading, with a gray tag saying what kind it is.
@@ -61,8 +66,10 @@ it. Each page in the editor has a **Live at** link under its first box that open
   answers, Timeline, Number highlights, Row of buttons, Divider or empty space.
 - **Pictures:** Big picture, Picture gallery (2, 3 or 4 across, with captions; visitors can
   click to see a picture full size), Columns with pictures, Cards with icons, Logo strip.
-- **Books and shop:** Featured book, All books, Reviews and kind words (typed in, or the review
-  quotes of one of your books), Shop items, Coming soon list.
+- **Books and shop:** Featured book, All books, Reviews and quotes (from your **Reviews** list,
+  typed into the section, or the review quotes of one of your books), Shop items (one item
+  big and the rest as cards, all as cards, a list, or only the featured item; all items or
+  one category), Coming soon list.
 - **Videos and audio:** Videos (your newest or hand-picked), One YouTube video (paste its
   link), Podcast episodes, and **Map, podcast player or other site's box**: paste the embed
   code a site gives you (Google Maps, Spotify, a sign-up form...). Visitors see a short note
@@ -71,6 +78,10 @@ it. Each page in the editor has a **Live at** link under its first box that open
   a date (book launch, premiere...).
 - **Staying in touch:** Latest articles, Newsletter sign-up box, List of past newsletters,
   Contact cards and message form, Social media buttons, QR codes.
+- **Code from another service (store buttons, sign-up forms):** paste the code a store,
+  payment service or newsletter service gives you (a Buy button, a cart, a sign-up form) and
+  it shows right on the page. Unlike **Map, podcast player or other site's box**, it shows
+  straight away, with no **Show it** button. Use only code from a service you trust.
 
 **Style options:** at the bottom of most sections:
 
@@ -105,11 +116,35 @@ upload with the same name as an existing picture asks whether to keep both or re
   **Header, footer and announcement bar**.
 - **Change a label you can't find on a page** (for example "Get the newsletter" or "Buy on
   Amazon"): **Design**, **Words around the site**.
+- **Tabs or a drop-down menu:** **Design**, **Header, footer and announcement bar**,
+  **Header**, **Menu style**:
+  - **Tabs across the top, a Menu button on phones (the original)**;
+  - **Always a Menu button that drops the menu down**;
+  - **Always tabs across the top** (on phones they scroll sideways).
+
+  **Look of the tabs** picks an underline, pills or boxes for the page you're on. **Save**.
 - **Reorder or change the menu:** **Design**, **Menu**, drag the lines, change the words,
-  **Save**.
+  **Save**. To put several links under one menu item (say, each book under **Books**), open
+  that item and add them under **Links under it**: the item then opens a small list. Its own
+  page, if it has one, comes first in that list. **Hide this menu item** takes it out for now.
+- **Social media links:** **Design**, **Social media links**. **Add item** adds one: pick the
+  site under **Which site** (it sets the icon; **Another link** fits any other site), type
+  its **Name**, and paste the address of your page there under **Link** (for email, just the
+  address). Drag the lines to change the order; the trash can removes one; **Hide this link**
+  hides it for now. **Save**. They show in the footer and in any **Social media buttons**
+  section. To show them in the header too, turn on **Show the social media
+  buttons in the header** under **Header, footer and announcement bar**, **Header**.
+- **Add a review or quote:** **Reviews**, **Add item**. Type what they said, who said it and
+  where it's from (an Amazon review, a YouTube comment...), pick the stars if any, and pick
+  **What it's about**: a book, a video, the channel, a shop item or something else. **Save**.
+  A review of a book shows on that book's page by itself, and a review of a shop item on the
+  item's page. To show reviews on any other page, add a **Reviews and quotes** section and
+  choose which: all of them, only one kind, only one book's, or only the ones you marked
+  **Featured**. Use only real reviews, in the person's own words.
 - **Add a book:** **Books**, **New book**, fill it in (upload the cover under **Front cover**),
   then **Create entry**. To show it on the home page, turn on **Featured book** for it and turn
-  it off for the old one.
+  it off for the old one. **More buttons** adds buttons next to **Buy on Amazon**, like **Buy a
+  signed copy** or another store; **Free sample to download** takes a PDF of a sample chapter.
 - **Change a book cover or description:** **Books**, click **Edit** next to the book.
 - **Feature a different video:** **Videos**, **Hand-picked videos**. The first one shows big;
   drag a video to the top to make it the big one. **Add item** adds a video: paste the 11
@@ -117,12 +152,25 @@ upload with the same name as an existing picture asks whether to keep both or re
 - **Write an article or post a newsletter issue:** **Articles and newsletters**, **New
   article**. For a newsletter issue, choose **Newsletter issue** under **Kind**. The site's
   news feed (`www.tepsterstips.com/feed.xml`, for feed readers) updates by itself.
-- **Add a shop item:** **Shop items**, **New shop item**.
+- **Add a shop item:** **Shop items**, **New shop item**. Fill in the name, price, photo and
+  category, and add a **Buy buttons** line for each place to buy it, with the link that store
+  or payment service gives you for this item (see **How the shop works** below). For a sale,
+  type the old price under **Old price, crossed out**. **Sold out** keeps the item on the site
+  with a Sold out label and no Buy button. **More photos** adds pictures visitors can click
+  through. Items show once the shop is open.
 - **Pick the picture shown when a page is shared** in messages and on social media: open the
   page and fill in **Picture shown when this page is shared**. Wide pictures work best (1200
   by 630). Books use their cover.
-- **Change your email address, newsletter, contact form or social media links:** **Settings**,
-  **Site settings**, change the box, **Save**. Leave a box empty to hide that feature.
+- **Change your email address or newsletter:** **Settings**, **Site settings**, change the
+  box, **Save**. Leave a box empty to hide that feature.
+- **Contact form (messages emailed to you):** **Settings**, **Site settings**, **Contact**: turn
+  on **Show the message form on the Contact page**, type the address under **Email address that
+  receives the messages**, and **Save**. Then send a test message from the Contact page:
+  FormSubmit, the free service that delivers the messages, emails that address once asking you
+  to confirm it. After you confirm, messages arrive by email, and replying answers the sender.
+  To change the address, change the box and save, then confirm the new address the same way.
+  Setup step 10 has the details. People see the **Message sent** page after sending; change
+  its words under **Pages**.
 - **Open or close the shop:** **Site settings**, **Shop**, **Shop is open**, **Save**. Fill in
   **Policy pages**, **Shipping, returns and refunds** before you open it.
 - **Update a policy page:** **Settings**, **Policy pages**, pick the page, change the text,
@@ -133,6 +181,31 @@ upload with the same name as an existing picture asks whether to keep both or re
 - **Send an old address to a new page** (say you renamed a page, or printed an address on a
   flyer): **Settings**, **Redirects (old addresses)**, **New redirect**, type the old address
   (like `/old-page/`) and where it should go, **Create entry**.
+
+**Turn anything on or off:** every part of the site has a switch, so you can try something
+and take it away again without deleting it.
+
+- **A page:** open it under **Pages** (or **Settings**, **Policy pages**) and turn off **Show
+  this page on the site**. Its menu and footer links disappear, and its address sends visitors
+  to the home page. Keep the privacy policy on while the site collects emails or messages.
+- **A section:** **Hide this section**. **A book** or **shop item:** **Show this book on the
+  site** or **Show on the site**.
+- **A menu item, social media link, review, button or card:** its own **Hide** switch.
+- **In Site settings:** **Show my email address on the site**, **Show the message form on the
+  Contact page**, **Newsletter on** (off also takes away the Newsletter page and every sign-up
+  box), **Shop is open**, and **Count visitors**.
+- **In Header, footer and announcement bar:** the announcement bar, the search button, the
+  text size button, the button on the right, the social media buttons, and in the footer the
+  logo, the page links, the policy links, the copyright line and the back-to-top link.
+
+**How the shop works:** the website shows your items: photos, prices, descriptions and **Buy**
+buttons. It doesn't take payments itself. Each **Buy** button is a link to a store or payment
+service, which takes the payment and emails you the order. Any service that gives you a link
+for an item works: for example Stripe Payment Links, Square, PayPal, Gumroad, Payhip, Etsy,
+Shopify, Fourthwall or Ko-fi. An item can have several buttons (say, **Buy now** with Stripe
+and **Buy on Etsy**). If a service gives you code instead of a link (a ready-made Buy button
+or cart), add a **Code from another service** section to a page and paste it there. Fees and
+sales tax differ by service: see setup step 14.
 
 **Good to know about Site settings:** it saves the site's main settings file, `_config.yml`.
 The first save there removes the `#` notes from that file (the form's own descriptions explain
@@ -327,7 +400,8 @@ like help writing the words, or for something the editor doesn't cover.
 ### Add a product to the shop
 
 > Add a product. Name: ___. Price: ___. Category: ___. Short description: ___. Longer
-> description: ___. Photo uploaded as `assets/images/products/___.jpg`. Payment link: ___.
+> description: ___. Photo uploaded as `assets/images/products/___.jpg`. Buy buttons (words and
+> link for each): ___.
 > It appears in my video: [link] (optional). Here is my template:
 > [paste `_products/example-product.md`]. Give me the new file for `_products/`.
 

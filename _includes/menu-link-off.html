@@ -1,0 +1,9 @@
+{%- comment -%} Sets link_off to true when include.url points to a switched-off page (needs off-pages.html first). {%- endcomment -%}
+{%- assign link_off = false -%}
+{%- assign lo_url = include.url | default: "" | strip -%}
+{%- if lo_url != "" -%}
+  {%- assign lo_last = lo_url | slice: -1 -%}
+  {%- assign lo_key = "|" | append: lo_url | append: "|" -%}
+  {%- assign lo_key2 = "|" | append: lo_url | append: "/|" -%}
+  {%- if off_urls contains lo_key -%}{%- assign link_off = true -%}{%- elsif lo_last != "/" and off_urls contains lo_key2 -%}{%- assign link_off = true -%}{%- endif -%}
+{%- endif -%}

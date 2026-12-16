@@ -1,0 +1,11 @@
+{%- comment -%}
+  Lists the addresses of pages that are switched off ("Show this page on the
+  site" off in the editor, or the Newsletter page while the newsletter is off),
+  so menus and footers can leave their links out. Sets off_urls: "|/a/|/b/|".
+{%- endcomment -%}
+{%- assign off_urls = "|" -%}
+{%- for pg in site.pages -%}
+  {%- if pg.show_page == false or pg.needs == "newsletter" and site.newsletter.enabled == false -%}
+    {%- assign off_urls = off_urls | append: pg.url | append: "|" -%}
+  {%- endif -%}
+{%- endfor -%}

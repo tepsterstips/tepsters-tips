@@ -227,12 +227,12 @@ html[data-contrast="high"] .btn-on-dark { border-color: #fff; }
 .brand-tag { font-size: .8rem; color: var(--amber-text); font-weight: 600; letter-spacing: .02em; }
 .site-nav { display: flex; align-items: center; gap: 1.25rem; }
 .site-nav ul { list-style: none; display: flex; gap: .15rem; margin: 0; padding: 0; }
-.site-nav ul a {
+.site-nav .menu-list a {
   display: block; padding: .5rem .7rem; border-radius: 8px;
   color: var(--ink); text-decoration: none; font-weight: 550;
 }
-.site-nav ul a:hover { background: var(--bg-soft); color: var(--ink); }
-.site-nav ul a[aria-current="page"] { color: var(--amber-text); box-shadow: inset 0 -3px 0 var(--amber); border-radius: 8px 8px 0 0; }
+.site-nav .menu-list a:hover { background: var(--bg-soft); color: var(--ink); }
+.site-nav .menu-list a[aria-current="page"] { color: var(--amber-text); box-shadow: inset 0 -3px 0 var(--amber); border-radius: 8px 8px 0 0; }
 .nav-tools { display: flex; align-items: center; gap: .4rem; }
 .icon-btn {
   display: inline-flex; align-items: center; justify-content: center;
@@ -253,46 +253,143 @@ html[data-contrast="high"] .btn-on-dark { border-color: #fff; }
 .nav-toggle-bars::before { top: -6px; }
 .nav-toggle-bars::after { top: 6px; }
 
-/* The menu folds into a Menu button when the header's content is narrower than
-   66rem. It is a container query in rem, so it also folds when text is enlarged,
-   by the browser's text size or by the site's own text-size control. */
+/* Links that open a small list (menu items with links under them). */
+.menu-list > li { position: relative; }
+.sub-toggle {
+  display: inline-flex; align-items: center; gap: .3rem; padding: .5rem .7rem; border: 0; border-radius: 8px;
+  background: none; color: var(--ink); font: inherit; font-weight: 550; cursor: pointer;
+}
+.sub-toggle:hover { background: var(--bg-soft); }
+.sub-toggle .icon { width: 1em; height: 1em; transition: transform .15s; }
+.sub-toggle[aria-expanded="true"] .icon { transform: rotate(180deg); }
+.sub-toggle[data-here] { color: var(--amber-text); box-shadow: inset 0 -3px 0 var(--amber); border-radius: 8px 8px 0 0; }
+.site-nav .sub-menu {
+  display: none; position: absolute; top: 100%; left: 0; min-width: 13rem; z-index: 30;
+  flex-direction: column; gap: 0; padding: .4rem; background: #fff;
+  border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow);
+}
+.site-nav .sub-menu.is-open { display: flex; }
+.site-nav .sub-menu a { padding: .55rem .75rem; white-space: nowrap; }
+.site-nav .sub-menu a[aria-current="page"] { box-shadow: inset 3px 0 0 var(--amber); border-radius: 0 8px 8px 0; }
+.nav-tools .social-links { margin: 0 .25rem 0 0; gap: 0; flex-wrap: nowrap; }
+.nav-tools .social-links a { width: 36px; height: 36px; border-color: transparent; color: var(--ink); }
+.nav-tools .social-links a:hover { border-color: var(--line); }
+.nav-tools .social-links .icon { width: 19px; height: 19px; }
+.nav-tools .btn { white-space: nowrap; }
+.social-links-named a { width: auto; padding: .4rem .95rem; border-radius: 999px; font-weight: 600; }
+
+/* Menu style (Header and footer > Menu style):
+   menu-auto     = tabs across the top when there is room, a Menu button when narrow (the original)
+   menu-dropdown = always a Menu button that drops the menu down
+   menu-tabs     = always tabs across the top; on narrow screens they sit on their own row and scroll sideways
+   Tab look (tabs-underline, tabs-pills, tabs-boxes) only applies while the menu shows as tabs. */
+.menu-tabs.tabs-pills .menu-list > li > a, .menu-tabs.tabs-pills .sub-toggle { border-radius: 999px; }
+.menu-tabs.tabs-pills .menu-list > li > a[aria-current="page"], .menu-tabs.tabs-pills .sub-toggle[data-here] { background: var(--navy-800); color: #fff; box-shadow: none; border-radius: 999px; }
+.menu-tabs.tabs-boxes .menu-list { gap: .35rem; }
+.menu-tabs.tabs-boxes .menu-list > li > a, .menu-tabs.tabs-boxes .sub-toggle { border: 1px solid var(--line); border-radius: 8px; background: var(--bg-soft); }
+.menu-tabs.tabs-boxes .menu-list > li > a:hover, .menu-tabs.tabs-boxes .sub-toggle:hover { border-color: var(--navy-800); }
+.menu-tabs.tabs-boxes .menu-list > li > a[aria-current="page"], .menu-tabs.tabs-boxes .sub-toggle[data-here] { background: #fff; border-color: var(--navy-800); box-shadow: inset 0 -3px 0 var(--amber); border-radius: 8px; }
+@container header-inner (width > 66rem) {
+  .menu-auto.tabs-pills .menu-list > li > a, .menu-auto.tabs-pills .sub-toggle { border-radius: 999px; }
+  .menu-auto.tabs-pills .menu-list > li > a[aria-current="page"], .menu-auto.tabs-pills .sub-toggle[data-here] { background: var(--navy-800); color: #fff; box-shadow: none; border-radius: 999px; }
+  .menu-auto.tabs-boxes .menu-list { gap: .35rem; }
+  .menu-auto.tabs-boxes .menu-list > li > a, .menu-auto.tabs-boxes .sub-toggle { border: 1px solid var(--line); border-radius: 8px; background: var(--bg-soft); }
+  .menu-auto.tabs-boxes .menu-list > li > a:hover, .menu-auto.tabs-boxes .sub-toggle:hover { border-color: var(--navy-800); }
+  .menu-auto.tabs-boxes .menu-list > li > a[aria-current="page"], .menu-auto.tabs-boxes .sub-toggle[data-here] { background: #fff; border-color: var(--navy-800); box-shadow: inset 0 -3px 0 var(--amber); border-radius: 8px; }
+}
+
+/* The Menu button. In the original style the menu folds into it when the
+   header's content is narrower than 66rem. It is a container query in rem, so
+   it also folds when text is enlarged, by the browser's text size or by the
+   site's own text-size control. */
+.menu-dropdown .nav-toggle { display: inline-flex; }
+.menu-dropdown .site-nav {
+  display: none; position: absolute; left: 0; right: 0; top: 100%;
+  background: #fff; border-bottom: 1px solid var(--line); box-shadow: var(--shadow);
+  flex-direction: column; align-items: stretch; gap: 0; padding: .5rem clamp(1.1rem, 4vw, 2rem) 1.25rem;
+  max-height: calc(100vh - 76px); max-height: calc(100dvh - 76px); overflow-y: auto;
+}
+.menu-dropdown .site-nav.is-open { display: flex; }
+.menu-dropdown .menu-list { flex-direction: column; }
+.menu-dropdown .site-nav .menu-list a, .menu-dropdown .sub-toggle { padding: .85rem .5rem; border-bottom: 1px solid var(--line); border-radius: 0; font-size: 1.1rem; }
+.menu-dropdown .sub-toggle { width: 100%; justify-content: space-between; }
+.menu-dropdown .site-nav .menu-list a[aria-current="page"], .menu-dropdown .sub-toggle[data-here] { box-shadow: inset 4px 0 0 var(--amber); padding-left: 1rem; border-radius: 0; }
+.menu-dropdown .site-nav .sub-menu { position: static; min-width: 0; padding: 0 0 0 1rem; border: 0; border-radius: 0; box-shadow: none; }
+.menu-dropdown .site-nav .sub-menu a { white-space: normal; }
+.menu-dropdown .nav-tools { padding-top: 1rem; flex-wrap: wrap; row-gap: .5rem; }
+.menu-dropdown .nav-tools .social-links { flex: 1 1 100%; flex-wrap: wrap; }
 @container header-inner (max-width: 66rem) {
-  .nav-toggle { display: inline-flex; }
-  .site-nav {
+  .menu-auto .nav-toggle { display: inline-flex; }
+  .menu-auto .site-nav {
     display: none; position: absolute; left: 0; right: 0; top: 100%;
     background: #fff; border-bottom: 1px solid var(--line); box-shadow: var(--shadow);
     flex-direction: column; align-items: stretch; gap: 0; padding: .5rem clamp(1.1rem, 4vw, 2rem) 1.25rem;
+    max-height: calc(100vh - 76px); max-height: calc(100dvh - 76px); overflow-y: auto;
   }
-  .site-nav.is-open { display: flex; }
-  .site-nav ul { flex-direction: column; }
-  .site-nav ul a { padding: .85rem .5rem; border-bottom: 1px solid var(--line); border-radius: 0; font-size: 1.1rem; }
-  .site-nav ul a[aria-current="page"] { box-shadow: inset 4px 0 0 var(--amber); padding-left: 1rem; border-radius: 0; }
-  .nav-tools { padding-top: 1rem; }
+  .menu-auto .site-nav.is-open { display: flex; }
+  .menu-auto .menu-list { flex-direction: column; }
+  .menu-auto .site-nav .menu-list a, .menu-auto .sub-toggle { padding: .85rem .5rem; border-bottom: 1px solid var(--line); border-radius: 0; font-size: 1.1rem; }
+  .menu-auto .sub-toggle { width: 100%; justify-content: space-between; }
+  .menu-auto .site-nav .menu-list a[aria-current="page"], .menu-auto .sub-toggle[data-here] { box-shadow: inset 4px 0 0 var(--amber); padding-left: 1rem; border-radius: 0; }
+  .menu-auto .site-nav .sub-menu { position: static; min-width: 0; padding: 0 0 0 1rem; border: 0; border-radius: 0; box-shadow: none; }
+  .menu-auto .site-nav .sub-menu a { white-space: normal; }
+  .menu-auto .nav-tools { padding-top: 1rem; flex-wrap: wrap; row-gap: .5rem; }
+  .menu-auto .nav-tools .social-links { flex: 1 1 100%; flex-wrap: wrap; }
+}
+@supports not (container-type: inline-size) {
+  @media (max-width: 70em) {
+    .menu-auto .nav-toggle { display: inline-flex; }
+    .menu-auto .site-nav {
+      display: none; position: absolute; left: 0; right: 0; top: 100%;
+      background: #fff; border-bottom: 1px solid var(--line); box-shadow: var(--shadow);
+      flex-direction: column; align-items: stretch; gap: 0; padding: .5rem clamp(1.1rem, 4vw, 2rem) 1.25rem;
+      max-height: calc(100vh - 76px); max-height: calc(100dvh - 76px); overflow-y: auto;
+    }
+    .menu-auto .site-nav.is-open { display: flex; }
+    .menu-auto .menu-list { flex-direction: column; }
+    .menu-auto .site-nav .menu-list a, .menu-auto .sub-toggle { padding: .85rem .5rem; border-bottom: 1px solid var(--line); border-radius: 0; font-size: 1.1rem; }
+    .menu-auto .sub-toggle { width: 100%; justify-content: space-between; }
+    .menu-auto .site-nav .menu-list a[aria-current="page"], .menu-auto .sub-toggle[data-here] { box-shadow: inset 4px 0 0 var(--amber); padding-left: 1rem; border-radius: 0; }
+    .menu-auto .site-nav .sub-menu { position: static; min-width: 0; padding: 0 0 0 1rem; border: 0; border-radius: 0; box-shadow: none; }
+    .menu-auto .site-nav .sub-menu a { white-space: normal; }
+    .menu-auto .nav-tools { padding-top: 1rem; flex-wrap: wrap; row-gap: .5rem; }
+    .menu-auto .nav-tools .social-links { flex: 1 1 100%; flex-wrap: wrap; }
+  }
+}
+
+/* Always-tabs style on narrow screens: name and buttons on the first row, the
+   tabs on a row of their own that scrolls sideways. */
+.menu-tabs .header-inner { flex-wrap: wrap; column-gap: 1rem; row-gap: 0; }
+@container header-inner (max-width: 66rem) {
+  .menu-tabs .site-nav { display: contents; }
+  .menu-tabs .nav-tools { order: 2; margin-block: .5rem; flex-wrap: wrap; justify-content: flex-end; row-gap: .25rem; }
+  .menu-tabs .nav-tools .social-links { flex-wrap: wrap; }
+}
+@container header-inner (max-width: 40rem) {
+  .menu-tabs .nav-tools .header-social { display: none; }
+  .menu-tabs .menu-list {
+    order: 3; flex: 1 1 100%; overflow-x: auto; scrollbar-width: thin;
+    padding: .15rem .1rem .6rem; margin-top: -.25rem;
+  }
+  .menu-tabs .menu-list > li { position: static; flex: none; }
+  .menu-tabs .menu-list a, .menu-tabs .sub-toggle { white-space: nowrap; }
+  .menu-tabs .site-nav .sub-menu { left: clamp(1.1rem, 4vw, 2rem); right: auto; top: calc(100% - .25rem); max-width: calc(100% - 2.2rem); }
+}
+@container header-inner (max-width: 30rem) {
+  .menu-tabs .nav-tools .btn > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .menu-tabs .nav-tools .btn { padding-inline: .7rem; }
+  .menu-tabs .nav-tools .icon-btn, .menu-tabs .nav-tools .social-links a { width: 40px; height: 40px; }
 }
 /* Very large text on a very narrow screen: drop the round badge so the name and
    the Menu button still fit side by side. */
 @container header-inner (max-width: 17.5rem) {
   .brand-badge { display: none; }
 }
-@supports not (container-type: inline-size) {
-  @media (max-width: 70em) {
-    .nav-toggle { display: inline-flex; }
-    .site-nav {
-      display: none; position: absolute; left: 0; right: 0; top: 100%;
-      background: #fff; border-bottom: 1px solid var(--line); box-shadow: var(--shadow);
-      flex-direction: column; align-items: stretch; gap: 0; padding: .5rem clamp(1.1rem, 4vw, 2rem) 1.25rem;
-    }
-    .site-nav.is-open { display: flex; }
-    .site-nav ul { flex-direction: column; }
-    .site-nav ul a { padding: .85rem .5rem; border-bottom: 1px solid var(--line); border-radius: 0; font-size: 1.1rem; }
-    .site-nav ul a[aria-current="page"] { box-shadow: inset 4px 0 0 var(--amber); padding-left: 1rem; border-radius: 0; }
-    .nav-tools { padding-top: 1rem; }
-  }
-}
 @media (max-width: 26.25em) {
   .brand-tag { display: none; }
   .brand-name { font-size: 1.15rem; }
-  .nav-toggle-label { display: none; }
+  /* Hidden from view but still read out, so the button keeps its name. */
+  .nav-toggle-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 
 /* Display options panel */
@@ -507,6 +604,27 @@ html[data-contrast="high"] .orbit { display: none; }
 .product-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.5rem; }
 .product-card a { text-decoration: none; color: inherit; display: grid; gap: .6rem; }
 .product-card img { border-radius: var(--radius); box-shadow: var(--shadow); aspect-ratio: 1; object-fit: cover; }
+.product-card { display: grid; gap: .75rem; align-content: start; }
+.product-card-text { display: grid; gap: .35rem; }
+.product-price-small { font-family: inherit; font-size: 1rem; font-weight: 600; }
+.was-price { color: var(--ink-soft); font-weight: 400; margin-right: .2rem; }
+.sold-out-tag { display: inline-block; margin-left: .4rem; padding: .1rem .55rem; border-radius: 999px; background: var(--bg-soft); border: 1px solid var(--line); color: var(--ink-soft); font: 600 .8rem var(--font-body); vertical-align: middle; }
+.product-summary { color: var(--ink-soft); font-size: .95rem; }
+.is-sold-out img { opacity: .6; }
+.product-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.product-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.product-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 55em) { .product-cols-3, .product-cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 30em) { .product-cols-2, .product-cols-3, .product-cols-4 { grid-template-columns: minmax(0, 1fr); } }
+.product-list { display: grid; gap: 1rem; }
+.product-list .product-card { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1rem; padding: 1rem; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
+.product-list .product-card > a { grid-template-columns: 96px minmax(0, 1fr); align-items: center; gap: 1rem; }
+.product-list .product-card img { width: 96px; box-shadow: none; }
+@media (max-width: 35em) { .product-list .product-card { grid-template-columns: minmax(0, 1fr); } }
+.product-thumbs { list-style: none; display: flex; flex-wrap: wrap; gap: .6rem; padding: 0; margin: 1rem 0 0; }
+.product-thumbs a { display: block; border-radius: 10px; border: 2px solid transparent; }
+.product-thumbs a[aria-current="true"] { border-color: var(--navy-800); }
+.product-thumbs img { width: 72px; height: 72px; object-fit: cover; border-radius: 8px; }
 @media (max-width: 47.5em) { .product-grid { grid-template-columns: 1fr; } }
 
 /* ---------- About ---------- */
@@ -630,7 +748,9 @@ html[data-contrast="high"] .newsletter { background: #000; }
 .footer-bottom p { margin: 0; }
 .back-to-top { display: inline-flex; gap: .4rem; align-items: center; font-weight: 600; text-decoration: none; }
 html[data-contrast="high"] .site-footer { background: #000; color: #fff; }
-@media (max-width: 47.5em) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-brand { grid-column: 1 / -1; } }
+.footer-cols-2 { grid-template-columns: 1.4fr 1fr; }
+.footer-cols-1 { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 47.5em) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-cols-1 { grid-template-columns: minmax(0, 1fr); } .footer-brand { grid-column: 1 / -1; } }
 @media (max-width: 22em) { .footer-grid { grid-template-columns: minmax(0, 1fr); } }
 
 .social-links { list-style: none; display: flex; flex-wrap: wrap; gap: .6rem; padding: 0; margin: 1rem 0; }
@@ -789,10 +909,10 @@ html[data-contrast="high"] .announce { background: #000; color: #fff; }
 }
 .bg-picture { background-size: cover; background-position: center; }
 .bg-dark .stat-num, .bg-picture .stat-num { color: var(--amber); }
-.bg-dark .btn-primary, .bg-picture .btn-primary { background: var(--amber); color: var(--navy-950); }
-.bg-dark .btn-primary:hover, .bg-picture .btn-primary:hover { background: var(--amber-hover); color: var(--navy-950); }
-.bg-dark .btn-ghost, .bg-picture .btn-ghost { color: #fff; border-color: rgba(255, 255, 255, .55); }
-.bg-dark .btn-ghost:hover, .bg-picture .btn-ghost:hover { border-color: #fff; color: #fff; }
+.bg-dark .btn-primary, .bg-picture .btn-primary, .cta.space .btn-primary { background: var(--amber); color: var(--navy-950); }
+.bg-dark .btn-primary:hover, .bg-picture .btn-primary:hover, .cta.space .btn-primary:hover { background: var(--amber-hover); color: var(--navy-950); }
+.bg-dark .btn-ghost, .bg-picture .btn-ghost, .cta.space .btn-ghost { color: #fff; border-color: rgba(255, 255, 255, .55); }
+.bg-dark .btn-ghost:hover, .bg-picture .btn-ghost:hover, .cta.space .btn-ghost:hover { border-color: #fff; color: #fff; }
 .bg-dark :focus-visible, .bg-picture :focus-visible { outline-color: var(--amber); }
 .bg-dark :is(.topic, .book-card, .qr-card, .coming, .contact-card, .faq-item, .quote-card, .event-card, .col-card.boxed),
 .bg-picture :is(.topic, .book-card, .qr-card, .coming, .contact-card, .faq-item, .quote-card, .event-card, .col-card.boxed) {
@@ -851,6 +971,10 @@ main:has(> :last-child:is(.bg-dark, .bg-gray, .cta)) + .site-footer { margin-top
 .quote-stars .icon { width: 1.15rem; height: 1.15rem; }
 .quote-person { display: flex; align-items: center; gap: .75rem; margin-top: auto; }
 .quote-person img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+.quote-link { display: block; font-size: .9rem; margin-top: .15rem; }
+.quote-grid.quotes-big { grid-template-columns: minmax(0, 1fr); max-width: 48rem; margin-inline: auto; }
+.quotes-big .quote-card { padding: clamp(1.4rem, 4vw, 2.2rem); }
+.quotes-big .quote-card blockquote p { font-family: var(--font-head); font-size: clamp(1.15rem, 1rem + .6vw, 1.45rem); line-height: 1.45; }
 .quote-name { display: block; font-weight: 650; color: var(--ink); }
 .quote-detail { display: block; font-size: .9rem; color: var(--ink-soft); }
 
@@ -876,6 +1000,7 @@ main:has(> :last-child:is(.bg-dark, .bg-gray, .cta)) + .site-footer { margin-top
 
 /* ---------- Call to action ---------- */
 .cta { padding-block: clamp(3rem, 8vw, 5.5rem); }
+.cta.section-tight-top { padding-top: 1rem; }
 .cta h2 { font-size: clamp(1.8rem, 1.3rem + 1.8vw, 2.7rem); }
 .cta .lead { margin-bottom: 1.6rem; }
 .cta .prose { max-width: 46rem; }

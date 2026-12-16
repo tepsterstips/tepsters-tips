@@ -53,6 +53,21 @@
     });
   }
 
+  /* ---- Shop item photos: a small photo shows in the big spot when clicked ---- */
+  var mainPic = document.querySelector('[data-product-main]');
+  if (mainPic) {
+    document.querySelectorAll('[data-product-thumb]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var img = a.querySelector('img');
+        mainPic.src = a.getAttribute('href');
+        if (img) mainPic.alt = img.alt;
+        document.querySelectorAll('[data-product-thumb]').forEach(function (b) { b.removeAttribute('aria-current'); });
+        a.setAttribute('aria-current', 'true');
+      });
+    });
+  }
+
   /* ---- Display options: text size and contrast ---- */
   var panel = document.getElementById('display-panel');
   var opener = document.querySelector('[data-display-toggle]');

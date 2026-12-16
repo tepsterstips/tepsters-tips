@@ -1,3 +1,24 @@
+{%- comment -%}
+  A page switched off in the editor ("Show this page on the site" off, or the
+  Newsletter page while the newsletter is off) forwards visitors to the home page.
+{%- endcomment -%}
+{%- if page.show_page == false or page.needs == "newsletter" and site.newsletter.enabled == false -%}
+{%- assign off_home = '/' | absolute_url -%}
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en-US' }}">
+<head>
+  <meta charset="utf-8">
+  <title>{{ site.title }}</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="{{ off_home }}">
+  <meta http-equiv="refresh" content="0; url={{ off_home }}">
+  <script>location.replace({{ off_home | jsonify }});</script>
+</head>
+<body>
+  <p><a href="{{ off_home }}">{{ site.title }}</a></p>
+</body>
+</html>
+{%- else -%}
 <!DOCTYPE html>
 {%- comment -%} Theme settings (Pages CMS > Theme) become attributes the stylesheet reads. {%- endcomment -%}
 {%- assign theme = site.data.theme -%}
@@ -93,3 +114,4 @@
   {% include analytics.html %}
 </body>
 </html>
+{%- endif -%}

@@ -1,4 +1,5 @@
 ---
+published: true
 # ---- Book details (see owner-guide/HOW-TO-UPDATE.md, "Add a new book") ----
 title: "20 Things I Wish Someone Had Told Me"
 subtitle: "Lessons About Life, Love, Loss, and Finding Your Way"

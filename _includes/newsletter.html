@@ -3,6 +3,7 @@
   an invitation to subscribe on YouTube. Settings: newsletter in _config.yml.
   Words: the section's own (if filled in), else "Words around the site".
 {%- endcomment -%}
+{%- if site.newsletter.enabled != false -%}
 {%- assign nw = site.data.words.newsletter -%}
 {%- assign ns = include.sec -%}
 {%- assign nl_eyebrow = ns.eyebrow | default: nw.eyebrow | default: "Newsletter" -%}
@@ -35,3 +36,4 @@
     {%- endif %}
   </div>
 </section>
+{%- endif -%}

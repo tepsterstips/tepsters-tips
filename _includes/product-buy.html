@@ -1,0 +1,23 @@
+{%- comment -%}
+  A shop item's Buy buttons: one per store link (Buy buttons in the editor),
+  or the older single "Payment link". include.p = the item; include.compact =
+  only the first button, small (for cards).
+{%- endcomment -%}
+{%- assign pb = include.p -%}
+{%- assign pb_links = "" | split: "" -%}
+{%- for bl in pb.buy_links %}{% if bl.hide != true and bl.url and bl.url != "" %}{% assign pb_links = pb_links | push: bl %}{% endif %}{% endfor -%}
+{%- assign pb_slug = pb.slug | default: pb.title | slugify -%}
+{%- if pb_links.size > 0 or pb.buy_url and pb.buy_url != "" %}
+<div class="btn-row buy-row">
+  {%- if pb_links.size > 0 %}
+  {%- for bl in pb_links %}
+  {%- if include.compact and forloop.index > 1 %}{% break %}{% endif %}
+  {%- if forloop.first %}{% assign bl_style = bl.style | default: "primary" %}{% else %}{% assign bl_style = bl.style | default: "secondary" %}{% endif %}
+  {%- assign bl_icon = bl.icon | default: "cart" %}
+  <a class="btn btn-{{ bl_style }}{% if include.compact %} btn-small{% elsif forloop.first %} btn-large{% endif %}" href="{% include sections/link.html url=bl.url %}" rel="noopener" data-track="buy-{{ pb_slug }}-{{ forloop.index }}">{% if bl_icon != "none" %}{% include icon.html name=bl_icon %}{% endif %}<span>{{ bl.label | default: site.data.words.shop.buy_button | default: "Buy now" }}</span></a>
+  {%- endfor %}
+  {%- else %}
+  <a class="btn btn-primary{% if include.compact %} btn-small{% else %} btn-large{% endif %}" href="{{ pb.buy_url }}" rel="noopener" data-track="buy-{{ pb_slug }}">{% include icon.html name="cart" %}<span>{{ pb.buy_label | default: site.data.words.shop.buy_button | default: "Buy now" }}</span></a>
+  {%- endif %}
+</div>
+{%- endif %}

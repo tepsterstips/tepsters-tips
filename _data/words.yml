@@ -22,6 +22,9 @@ contact:
     - Something else
   message_label: Message
   button: Send message
+  form_intro: ""
+  agree_note: By sending, you agree to the [privacy].
+  privacy_link_words: privacy policy
   coming_soon: A contact form and email address are coming soon. Until then, the best way to reach [author] is a comment on any [channel] video.
 books:
   buy_on_amazon: Buy on Amazon
@@ -44,6 +47,20 @@ shop:
   featured_label: Featured
   see_details: See details
   from_the_video: "From the video:"
+  buy_button: Buy now
+  sold_out: Sold out
+  sold_out_note: Sold out for now. Check back soon.
+  was_words: Was
+  now_words: now
+  more_photos: More photos
+  shop_word: Shop
+reviews:
+  read_full: Read the full review
+  watch_video: Watch the video
+  book_heading: What readers say
+  product_heading: What people say
+gallery:
+  open_picture: Open picture [number]
 videos:
   watch_on_youtube: Watch on YouTube
   latest_shorts: Latest Shorts

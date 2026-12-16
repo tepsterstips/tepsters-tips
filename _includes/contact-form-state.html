@@ -1,0 +1,23 @@
+{%- comment -%}
+  Works out whether the contact form is on and where it sends (Site settings > Contact).
+  Sets cf_on (true/false), cf_action (the form's address) and cf_service
+  ("formsubmit" or "other"). FormSubmit is used unless another service's
+  address is filled in.
+{%- endcomment -%}
+{%- assign cf_on = false -%}
+{%- assign cf_action = "" -%}
+{%- assign cf_service = "" -%}
+{%- assign cf_custom = site.contact.form_action | default: "" | strip -%}
+{%- assign cf_target = site.contact.form_code | default: "" | strip | remove: " " -%}
+{%- if cf_target == "" -%}
+  {%- assign cf_target = site.contact.form_email | default: "" | strip | remove: " " -%}
+  {%- unless cf_target contains "@" -%}{%- assign cf_target = "" -%}{%- endunless -%}
+{%- endif -%}
+{%- if site.contact.form_on == true or site.contact.form_on == nil and cf_custom != "" -%}
+  {%- assign cf_custom_start = cf_custom | slice: 0, 8 -%}
+  {%- if cf_custom != "" and cf_custom_start == "https://" -%}
+    {%- assign cf_on = true -%}{%- assign cf_action = cf_custom -%}{%- assign cf_service = "other" -%}
+  {%- elsif cf_target != "" -%}
+    {%- assign cf_on = true -%}{%- assign cf_action = "https://formsubmit.co/" | append: cf_target -%}{%- assign cf_service = "formsubmit" -%}
+  {%- endif -%}
+{%- endif -%}

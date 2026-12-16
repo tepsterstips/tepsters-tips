@@ -2,6 +2,7 @@
 title: Accessibility
 description: Accessibility of the Tepsters Tips website.
 permalink: /accessibility/
+show_page: true
 updated: 2026-12-15
 ---
 I want this site to be easy for everyone to read and use, on a computer, tablet or phone.

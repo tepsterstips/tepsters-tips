@@ -2,6 +2,7 @@
 title: Terms of use
 description: Terms for using the Tepsters Tips website.
 permalink: /terms/
+show_page: true
 updated: 2026-12-15
 template_note: "A plain-language template, not legal advice. Consider having it reviewed, especially the Shop section before the shop opens."
 ---

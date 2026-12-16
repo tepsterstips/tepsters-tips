@@ -104,6 +104,20 @@ components:
         - { value: search, label: Magnifying glass }
         - { value: quote, label: Quotation marks }
         - { value: external, label: Arrow out of a box (another site) }
+        - { value: headphones, label: Headphones (audiobook) }
+        - { value: store, label: Shop front }
+        - { value: gift, label: Gift }
+        - { value: calendar, label: Calendar }
+        - { value: podcast, label: Podcast }
+        - { value: link, label: Link }
+        - { value: phone, label: Phone }
+        - { value: coffee, label: Coffee cup }
+        - { value: instagram, label: Instagram }
+        - { value: facebook, label: Facebook }
+        - { value: tiktok, label: TikTok }
+        - { value: patreon, label: Patreon }
+        - { value: spotify, label: Spotify }
+        - { value: goodreads, label: Goodreads }
   buttons:
     type: object
     label: Buttons
@@ -138,6 +152,11 @@ components:
     type: image
     label: Picture shown when this page is shared (optional)
     description: For links shared in messages and on social media. Wide pictures work best (1200 by 630). Leave empty to use the site's usual picture.
+  page_fields_show:
+    type: boolean
+    label: Show this page on the site
+    description: "Turn off to take the page off the site without deleting it: its menu and footer links disappear and its address goes to the home page. Keep the privacy policy on while the site collects emails or messages."
+    default: true
   page_fields_sitemap:
     type: boolean
     label: Let Google list this page
@@ -513,26 +532,58 @@ components:
           - { name: space_below, component: space_below }
           - { name: hide, component: hide }
       - name: testimonials
-        label: Reviews and kind words
+        label: Reviews and quotes
         fields:
           - { name: eyebrow, component: eyebrow }
           - { name: heading, component: heading, default: What readers say }
           - { name: intro, component: intro }
           - { name: link_label, component: link_label }
           - { name: link_url, component: link_url }
+          - name: source
+            type: select
+            label: Which reviews
+            default: list
+            options:
+              values:
+                - { value: list, label: From my Reviews list (Reviews in the menu on the left) }
+                - { value: typed, label: The ones typed into this section (below) }
+                - { value: book_quotes, label: "A book's review quotes (saved with the book in Books)" }
+          - name: about
+            type: select
+            label: "From the Reviews list: only reviews about"
+            default: all
+            options:
+              values:
+                - { value: all, label: Anything }
+                - { value: book, label: Books }
+                - { value: video, label: Videos }
+                - { value: channel, label: The channel }
+                - { value: product, label: Shop items }
+                - { value: other, label: Something else }
           - name: book
             type: reference
-            label: Or show a book's review quotes
-            description: Pick a book to show the Review quotes saved with it in Books. Leave empty to show the reviews typed below.
+            label: Only this book (optional)
+            description: "For the Reviews list, shows only reviews of this book. For \"A book's review quotes\", the book whose quotes to show."
             options: { collection: books, value: "{path}", label: "{title}", search: title }
+          - { name: only_featured, type: boolean, label: "Only reviews marked \"Featured\" in the Reviews list", default: false }
+          - { name: count, type: number, label: How many to show at most (empty for all), options: { min: 1, max: 100 } }
+          - name: look
+            type: select
+            label: Look
+            default: cards
+            options:
+              values:
+                - { value: cards, label: Cards side by side }
+                - { value: big, label: Big quotes one under another }
           - name: items
             type: object
-            label: Reviews
+            label: Reviews typed here
             list: { collapsible: { collapsed: true, summary: "{fields.name}" } }
             fields:
               - { name: quote, type: text, label: What they said (without quotation marks), required: true }
               - { name: name, type: string, label: Who said it }
               - { name: detail, type: string, label: A few words about them (optional), description: "e.g. Amazon review, or Reader in Ohio" }
+              - { name: link, type: string, label: Link to the full review (optional) }
               - name: stars
                 type: select
                 label: Stars
@@ -546,6 +597,7 @@ components:
                     - { value: "2", label: 2 stars }
                     - { value: "1", label: 1 star }
               - { name: picture, type: image, label: Small round photo (optional) }
+              - { name: hide, type: boolean, label: Hide this review, default: false }
           - { name: background, component: background }
           - { name: space_above, component: space_above }
           - { name: space_below, component: space_below }
@@ -553,8 +605,35 @@ components:
       - name: shop_products
         label: Shop items (only when the shop is open)
         fields:
-          - { name: heading, component: heading }
+          - { name: eyebrow, component: eyebrow }
+          - { name: heading, component: heading, description: "Leave empty for \"Everything in the shop\"." }
+          - { name: intro, component: intro }
+          - name: layout
+            type: select
+            label: Layout
+            default: featured_and_grid
+            options:
+              values:
+                - { value: featured_and_grid, label: "One featured item big, then all items as cards (the original)" }
+                - { value: grid, label: All items as cards }
+                - { value: list, label: "A list, one item per row" }
+                - { value: featured_only, label: Only the featured item }
+          - { name: category, type: string, label: Only items in this category (optional), description: "Type a category exactly as on the items, e.g. Merch. Leave empty for all items." }
           - { name: only_video_products, type: boolean, label: Only items featured in videos, default: false }
+          - name: columns
+            type: select
+            label: Cards across
+            default: auto
+            options:
+              values:
+                - { value: auto, label: As many as fit }
+                - { value: "2", label: "2" }
+                - { value: "3", label: "3" }
+                - { value: "4", label: "4" }
+          - { name: count, type: number, label: How many to show at most (empty for all), options: { min: 1, max: 200 } }
+          - { name: show_summary, type: boolean, label: Show each item's one-sentence description, default: false }
+          - { name: show_buttons, type: boolean, label: Show each item's Buy button on its card, default: false }
+          - { name: hide_sold_out, type: boolean, label: Leave out sold-out items, default: false }
           - { name: hide, component: hide }
       - name: coming_soon
         label: Coming soon list
@@ -603,7 +682,7 @@ components:
           - { name: count, type: number, label: How many newest videos, default: 3, options: { min: 1, max: 12 } }
           - { name: show_playlists, type: boolean, label: Add your playlists beside the big video (big-video layout only), default: false }
           - { name: show_shorts, type: boolean, label: List your newest Shorts under the grid (grid layout only), default: false }
-          - { name: shorts_heading, type: string, label: Heading over the Shorts, default: Latest Shorts }
+          - { name: shorts_heading, type: string, label: Heading over the Shorts, description: "Leave empty to use the words from Words around the site > Videos." }
           - { name: shorts_count, type: number, label: How many Shorts, default: 4, options: { min: 1, max: 12 } }
           - { name: background, component: background }
           - { name: space_above, component: space_above }
@@ -690,6 +769,19 @@ components:
           - { name: space_above, component: space_above }
           - { name: space_below, component: space_below }
           - { name: hide, component: hide }
+      - name: custom_code
+        label: Code from another service (store buttons, sign-up forms)
+        description: "For code a store or other service gives you to paste into a website, e.g. a Shopify Buy Button, a PayPal button or a sign-up form. It goes on the page as it is, so paste only code from a service you trust."
+        fields:
+          - { name: eyebrow, component: eyebrow }
+          - { name: heading, component: heading }
+          - { name: intro, component: intro }
+          - { name: code, type: text, label: The code, description: "Paste the whole code, from the first < to the last >." }
+          - { name: align, component: align }
+          - { name: background, component: background }
+          - { name: space_above, component: space_above }
+          - { name: space_below, component: space_below }
+          - { name: hide, component: hide }
       - name: countdown
         label: Countdown to a date (book launch, premiere...)
         fields:
@@ -726,6 +818,7 @@ components:
           - { name: hide, component: hide }
       - name: newsletter
         label: Newsletter sign-up box
+        description: "Hidden by itself when the newsletter is switched off in Site settings > Newsletter."
         fields:
           - { name: eyebrow, type: string, label: Small label (optional), description: Leave these three empty to use the words from Words around the site. }
           - { name: heading, type: string, label: Heading (optional) }
@@ -744,15 +837,21 @@ components:
           - name: cards
             type: object
             label: Cards
-            description: The Email card and the message form appear by themselves once they are set up in Site settings.
+            description: "The Email card and the message form appear by themselves once they are switched on in Site settings > Contact."
             list: true
             fields:
               - { name: icon, component: icon }
               - { name: title, type: string, label: Title }
               - { name: text, type: rich-text, label: Text }
+              - { name: hide, type: boolean, label: Hide this card, default: false }
+          - { name: hide_email_card, type: boolean, label: Hide the Email card here, default: false }
+          - { name: hide_form, type: boolean, label: Hide the message form here, default: false }
+          - { name: hide_topic, type: boolean, label: "Leave out the \"What is it about?\" list in the form", default: false }
+          - { name: hide_coming_soon, type: boolean, label: Hide the coming-soon note (shown while there is no email or form), default: false }
           - { name: hide, component: hide }
       - name: social_links
         label: Social media buttons
+        description: "Shows the links from Social media links (in the menu on the left)."
         fields:
           - { name: eyebrow, component: eyebrow }
           - { name: hide, component: hide }
@@ -855,16 +954,19 @@ content:
           - { name: title, component: page_fields_title, description: "Live at [www.tepsterstips.com/videos/](https://www.tepsterstips.com/videos/)" }
           - { name: description, component: page_fields_description }
           - { name: image, component: page_fields_image }
+          - { name: show_page, component: page_fields_show }
           - { name: sitemap, component: page_fields_sitemap }
           - { name: sections, component: sections }
-      - { name: books-page, label: Books, icon: Book02, description: "Live at [www.tepsterstips.com/books/](https://www.tepsterstips.com/books/)", type: file, path: books.html, fields: [ { name: title, component: page_fields_title, description: "Live at [www.tepsterstips.com/books/](https://www.tepsterstips.com/books/)" }, { name: description, component: page_fields_description }, { name: image, component: page_fields_image }, { name: sitemap, component: page_fields_sitemap }, { name: sections, component: sections } ] }
-      - { name: shop-page, label: Shop, icon: ShoppingBag01, description: "Live at [www.tepsterstips.com/shop/](https://www.tepsterstips.com/shop/)", type: file, path: shop.html, fields: [ { name: title, component: page_fields_title, description: "Live at [www.tepsterstips.com/shop/](https://www.tepsterstips.com/shop/)" }, { name: description, component: page_fields_description }, { name: image, component: page_fields_image }, { name: sitemap, component: page_fields_sitemap }, { name: sections, component: sections } ] }
-      - { name: about-page, label: About, icon: UserCircle, description: "Live at [www.tepsterstips.com/about/](https://www.tepsterstips.com/about/)", type: file, path: about.html, fields: [ { name: title, component: page_fields_title, description: "Live at [www.tepsterstips.com/about/](https://www.tepsterstips.com/about/)" }, { name: description, component: page_fields_description }, { name: image, component: page_fields_image }, { name: sitemap, component: page_fields_sitemap }, { name: sections, component: sections } ] }
-      - { name: work-page, label: Work with me, icon: Briefcase01, description: "Live at [www.tepsterstips.com/work-with-me/](https://www.tepsterstips.com/work-with-me/)", type: file, path: work-with-me.html, fields: [ { name: title, component: page_fields_title, description: "Live at [www.tepsterstips.com/work-with-me/](https://www.tepsterstips.com/work-with-me/)" }, { name: description, component: page_fields_description }, { name: image, component: page_fields_image }, { name: sitemap, component: page_fields_sitemap }, { name: sections, component: sections } ] }
-      - { name: contact-page, label: Contact, icon: Mail01, description: "Live at [www.tepsterstips.com/contact/](https://www.tepsterstips.com/contact/)", type: file, path: contact.html, fields: [ { name: title, component: page_fields_title, description: "Live at [www.tepsterstips.com/contact/](https://www.tepsterstips.com/contact/)" }, { name: description, component: page_fields_description }, { name: image, component: page_fields_image }, { name: sitemap, component: page_fields_sitemap }, { name: sections, component: sections } ] }
-      - { name: newsletter-page, label: Newsletter, icon: Megaphone01, description: "Live at [www.tepsterstips.com/newsletter/](https://www.tepsterstips.com/newsletter/)", type: file, path: newsletter.html, fields: [ { name: title, component: page_fields_title, description: "Live at [www.tepsterstips.com/newsletter/](https://www.tepsterstips.com/newsletter/)" }, { name: description, component: page_fields_description }, { name: image, component: page_fields_image }, { name: sitemap, component: page_fields_sitemap }, { name: sections, component: sections } ] }
-      - { name: articles-page, label: Articles page, icon: News01, description: "Live at [www.tepsterstips.com/articles/](https://www.tepsterstips.com/articles/) once there is an article. Write articles under Articles and newsletters.", type: file, path: articles.html, fields: [ { name: title, component: page_fields_title, description: "Live at [www.tepsterstips.com/articles/](https://www.tepsterstips.com/articles/) once there is an article. Write articles under Articles and newsletters." }, { name: description, component: page_fields_description }, { name: image, component: page_fields_image }, { name: sitemap, component: page_fields_sitemap }, { name: sections, component: sections } ] }
-      - { name: podcast-page, label: Podcast page, icon: Mic01, description: "Live at [www.tepsterstips.com/podcast/](https://www.tepsterstips.com/podcast/) . Add episodes under Podcast episodes.", type: file, path: podcast.html, fields: [ { name: title, component: page_fields_title, description: "Live at [www.tepsterstips.com/podcast/](https://www.tepsterstips.com/podcast/) . Add episodes under Podcast episodes." }, { name: description, component: page_fields_description }, { name: image, component: page_fields_image }, { name: sitemap, component: page_fields_sitemap }, { name: sections, component: sections } ] }
+      - { name: books-page, label: Books, icon: Book02, description: "Live at [www.tepsterstips.com/books/](https://www.tepsterstips.com/books/)", type: file, path: books.html, fields: [ { name: title, component: page_fields_title, description: "Live at [www.tepsterstips.com/books/](https://www.tepsterstips.com/books/)" }, { name: description, component: page_fields_description }, { name: image, component: page_fields_image }, { name: show_page, component: page_fields_show }, { name: sitemap, component: page_fields_sitemap }, { name: sections, component: sections } ] }
+      - { name: shop-page, label: Shop, icon: ShoppingBag01, description: "Live at [www.tepsterstips.com/shop/](https://www.tepsterstips.com/shop/)", type: file, path: shop.html, fields: [ { name: title, component: page_fields_title, description: "Live at [www.tepsterstips.com/shop/](https://www.tepsterstips.com/shop/)" }, { name: description, component: page_fields_description }, { name: image, component: page_fields_image }, { name: show_page, component: page_fields_show }, { name: sitemap, component: page_fields_sitemap }, { name: sections, component: sections } ] }
+      - { name: about-page, label: About, icon: UserCircle, description: "Live at [www.tepsterstips.com/about/](https://www.tepsterstips.com/about/)", type: file, path: about.html, fields: [ { name: title, component: page_fields_title, description: "Live at [www.tepsterstips.com/about/](https://www.tepsterstips.com/about/)" }, { name: description, component: page_fields_description }, { name: image, component: page_fields_image }, { name: show_page, component: page_fields_show }, { name: sitemap, component: page_fields_sitemap }, { name: sections, component: sections } ] }
+      - { name: work-page, label: Work with me, icon: Briefcase01, description: "Live at [www.tepsterstips.com/work-with-me/](https://www.tepsterstips.com/work-with-me/)", type: file, path: work-with-me.html, fields: [ { name: title, component: page_fields_title, description: "Live at [www.tepsterstips.com/work-with-me/](https://www.tepsterstips.com/work-with-me/)" }, { name: description, component: page_fields_description }, { name: image, component: page_fields_image }, { name: show_page, component: page_fields_show }, { name: sitemap, component: page_fields_sitemap }, { name: sections, component: sections } ] }
+      - { name: contact-page, label: Contact, icon: Mail01, description: "Live at [www.tepsterstips.com/contact/](https://www.tepsterstips.com/contact/)", type: file, path: contact.html, fields: [ { name: title, component: page_fields_title, description: "Live at [www.tepsterstips.com/contact/](https://www.tepsterstips.com/contact/)" }, { name: description, component: page_fields_description }, { name: image, component: page_fields_image }, { name: show_page, component: page_fields_show }, { name: sitemap, component: page_fields_sitemap }, { name: sections, component: sections } ] }
+      - { name: newsletter-page, label: Newsletter, icon: Megaphone01, description: "Live at [www.tepsterstips.com/newsletter/](https://www.tepsterstips.com/newsletter/)", type: file, path: newsletter.html, fields: [ { name: title, component: page_fields_title, description: "Live at [www.tepsterstips.com/newsletter/](https://www.tepsterstips.com/newsletter/)" }, { name: description, component: page_fields_description }, { name: image, component: page_fields_image }, { name: show_page, component: page_fields_show }, { name: sitemap, component: page_fields_sitemap }, { name: sections, component: sections } ] }
+      - { name: articles-page, label: Articles page, icon: News01, description: "Live at [www.tepsterstips.com/articles/](https://www.tepsterstips.com/articles/) once there is an article. Write articles under Articles and newsletters.", type: file, path: articles.html, fields: [ { name: title, component: page_fields_title, description: "Live at [www.tepsterstips.com/articles/](https://www.tepsterstips.com/articles/) once there is an article. Write articles under Articles and newsletters." }, { name: description, component: page_fields_description }, { name: image, component: page_fields_image }, { name: show_page, component: page_fields_show }, { name: sitemap, component: page_fields_sitemap }, { name: sections, component: sections } ] }
+      - { name: podcast-page, label: Podcast page, icon: Mic01, description: "Live at [www.tepsterstips.com/podcast/](https://www.tepsterstips.com/podcast/) . Add episodes under Podcast episodes.", type: file, path: podcast.html, fields: [ { name: title, component: page_fields_title, description: "Live at [www.tepsterstips.com/podcast/](https://www.tepsterstips.com/podcast/) . Add episodes under Podcast episodes." }, { name: description, component: page_fields_description }, { name: image, component: page_fields_image }, { name: show_page, component: page_fields_show }, { name: sitemap, component: page_fields_sitemap }, { name: sections, component: sections } ] }
+      - { name: thanks-page, label: Message sent (after the contact form), icon: Mail01, type: file, path: contact-thanks.html, fields: [ { name: title, component: page_fields_title, description: "Shown after someone sends a message with the contact form. Live at [www.tepsterstips.com/contact/thanks/](https://www.tepsterstips.com/contact/thanks/)" }, { name: description, component: page_fields_description }, { name: sections, component: sections } ] }
+      - { name: search-page, label: Search page, icon: Search01, type: file, path: search.html, fields: [ { name: title, component: page_fields_title, description: "Live at [www.tepsterstips.com/search/](https://www.tepsterstips.com/search/) . Its words are in Words around the site > Search page." }, { name: show_page, component: page_fields_show } ] }
       - name: not-found-page
         label: Page not found (404)
         icon: Alert02
@@ -1062,7 +1164,26 @@ content:
               - { name: show_search, type: boolean, label: Show the search button, default: true }
               - { name: show_display_options, type: boolean, label: Show the text size and contrast button, default: true }
               - { name: show_articles_link, type: boolean, label: Add Articles to the menu once there are articles, default: true }
-              - { name: menu_button_words, type: string, label: Words on the menu button on phones, default: Menu }
+              - name: menu_style
+                type: select
+                label: Menu style
+                default: auto
+                options:
+                  values:
+                    - { value: auto, label: "Tabs across the top, a Menu button on phones (the original)" }
+                    - { value: dropdown, label: Always a Menu button that drops the menu down }
+                    - { value: tabs, label: "Always tabs across the top (on phones they scroll sideways)" }
+              - name: tab_look
+                type: select
+                label: Look of the tabs
+                default: underline
+                options:
+                  values:
+                    - { value: underline, label: Words with a line under the page you're on (the original) }
+                    - { value: pills, label: Rounded tabs (the page you're on is filled in) }
+                    - { value: boxes, label: Boxed tabs }
+              - { name: menu_button_words, type: string, label: Words on the Menu button, default: Menu }
+              - { name: show_social_links, type: boolean, label: Show the social media buttons in the header, default: false }
               - name: button
                 type: object
                 label: Button on the right
@@ -1085,9 +1206,12 @@ content:
             type: object
             label: Footer (the bottom of every page)
             fields:
+              - { name: show_logo, type: boolean, label: Show the logo and site name, default: true }
               - { name: line, type: string, label: Short line under the logo, default: Never stop asking questions. }
               - { name: show_social_links, type: boolean, label: Show the social media buttons, default: true }
+              - { name: social_names, type: boolean, label: Show the names next to the social media buttons, default: false }
               - { name: show_email, type: boolean, label: Show the email address (when set in Site settings), default: true }
+              - { name: show_explore_links, type: boolean, label: Show the column of page links, default: true }
               - { name: explore_heading, type: string, label: Heading over the page links, default: Explore }
               - name: extra_links
                 type: object
@@ -1096,12 +1220,16 @@ content:
                 fields:
                   - { name: title, type: string, label: Words, required: true }
                   - { name: url, type: string, label: Where it goes, required: true, description: "A page on this site starts with /, another site with https://" }
+                  - { name: hide, type: boolean, label: Hide this link, default: false }
               - { name: show_newsletter_link, type: boolean, label: Add the Newsletter page link, default: true }
               - { name: show_articles_link, type: boolean, label: Add the Articles link (once there are articles), default: true }
               - { name: show_podcast_link, type: boolean, label: Add the Podcast link (once there are episodes), default: true }
               - { name: show_search_link, type: boolean, label: Add the Search link, default: true }
+              - { name: show_fine_print_links, type: boolean, label: Show the column of policy links, default: true, description: A policy page switched off on its own page is left out by itself. }
               - { name: fine_print_heading, type: string, label: Heading over the policy links, default: The fine print }
+              - { name: show_copyright, type: boolean, label: Show the copyright line, default: true }
               - { name: copyright, type: string, label: Copyright line (optional), description: "Leave empty for \"© [year] [name]. All rights reserved.\" [year] shows this year and [name] your name." }
+              - { name: show_back_to_top, type: boolean, label: Show the back-to-top link, default: true }
               - { name: back_to_top, type: string, label: Words of the back-to-top link, default: Back to top }
 
       - name: menu
@@ -1109,13 +1237,78 @@ content:
         icon: Menu01
         type: file
         path: _data/menu.yml
+        description: "Drag to change the order. A menu item can open a small list of links: add them under Links under it. Choose tabs or a Menu button in Header and footer > Header > Menu style. Links to pages you switched off are left out by themselves."
         list:
           collapsible:
             collapsed: false
             summary: "{fields.title} ({fields.url})"
         fields:
           - { name: title, type: string, label: Words in the menu, required: true }
-          - { name: url, type: string, label: Where it goes, required: true, description: "A page on this site, e.g. /about/ . A page you made under More pages uses its name in small letters with dashes: a page named Speaking Events is /speaking-events/ ." }
+          - { name: url, type: string, label: Where it goes, description: "A page on this site, e.g. /about/ . A page you made under More pages uses its name in small letters with dashes: a page named Speaking Events is /speaking-events/ . Another site starts with https://" }
+          - { name: hide, type: boolean, label: Hide this menu item, default: false }
+          - name: children
+            type: object
+            label: Links under it (optional)
+            description: "With links here, this menu item opens a small list of them. Its own page, if it has one, comes first in the list."
+            list: { collapsible: { collapsed: true, summary: "{fields.title}" } }
+            fields:
+              - { name: title, type: string, label: Words, required: true }
+              - { name: url, type: string, label: Where it goes, required: true, description: "A page on this site starts with /, another site with https://" }
+              - { name: hide, type: boolean, label: Hide this link, default: false }
+
+      - name: social-links
+        label: Social media links
+        icon: Share01
+        description: "Your social media buttons: in the footer, on the About page, in the Social media buttons section, and in the header if you switch that on in Header and footer. Drag to change the order."
+        type: file
+        path: _data/social_links.yml
+        list:
+          collapsible:
+            collapsed: false
+            summary: "{fields.name} ({fields.url})"
+        fields:
+          - name: icon
+            type: select
+            label: Which site (sets the icon)
+            required: true
+            default: link
+            options:
+              values:
+                - { value: youtube, label: YouTube }
+                - { value: instagram, label: Instagram }
+                - { value: facebook, label: Facebook }
+                - { value: tiktok, label: TikTok }
+                - { value: x, label: X (Twitter) }
+                - { value: threads, label: Threads }
+                - { value: bluesky, label: Bluesky }
+                - { value: mastodon, label: Mastodon }
+                - { value: linkedin, label: LinkedIn }
+                - { value: pinterest, label: Pinterest }
+                - { value: reddit, label: Reddit }
+                - { value: discord, label: Discord }
+                - { value: twitch, label: Twitch }
+                - { value: snapchat, label: Snapchat }
+                - { value: whatsapp, label: WhatsApp }
+                - { value: telegram, label: Telegram }
+                - { value: vimeo, label: Vimeo }
+                - { value: spotify, label: Spotify }
+                - { value: podcast, label: Podcast (Apple Podcasts or other) }
+                - { value: headphones, label: Audiobook (Audible or other) }
+                - { value: patreon, label: Patreon }
+                - { value: coffee, label: Ko-fi or Buy Me a Coffee }
+                - { value: substack, label: Substack }
+                - { value: medium, label: Medium }
+                - { value: goodreads, label: Goodreads }
+                - { value: amazon, label: Amazon }
+                - { value: store, label: "A store (Etsy, Shopify or other)" }
+                - { value: rss, label: RSS feed }
+                - { value: mail, label: Email }
+                - { value: phone, label: Phone }
+                - { value: globe, label: A website }
+                - { value: link, label: Another link }
+          - { name: name, type: string, label: Name, required: true, description: "Shown next to the button where names are shown, and read out by screen readers. e.g. Instagram" }
+          - { name: url, type: string, label: Link, required: true, description: "The full address of your page there, starting with https:// . For email, just the address." }
+          - { name: hide, type: boolean, label: Hide this link, default: false }
 
       - name: words
         label: Words around the site
@@ -1150,6 +1343,9 @@ content:
               - { name: topics, type: string, list: true, label: Topics to choose from }
               - { name: message_label, type: string, label: Label of the message box }
               - { name: button, type: string, label: Words on the send button }
+              - { name: form_intro, type: text, label: Words above the form (optional) }
+              - { name: agree_note, type: string, label: Line under the send button, description: "[privacy] shows a link to the privacy policy." }
+              - { name: privacy_link_words, type: string, label: Words of that privacy policy link }
               - { name: coming_soon, type: text, label: Note shown until an email address or form is set up, description: "[author] shows your first name, [channel] links to your channel." }
           - name: books
             type: object
@@ -1178,6 +1374,26 @@ content:
               - { name: featured_label, type: string, label: Small label over the featured item }
               - { name: see_details, type: string, label: Button to an item's page }
               - { name: from_the_video, type: string, label: Words before the video title on item cards }
+              - { name: buy_button, type: string, label: Buy button words when an item's button has none }
+              - { name: sold_out, type: string, label: Sold out label }
+              - { name: sold_out_note, type: string, label: Shown instead of the Buy buttons when an item is sold out }
+              - { name: was_words, type: string, label: "Read out before a crossed-out old price (for screen readers)" }
+              - { name: now_words, type: string, label: "Read out before the new price (for screen readers)" }
+              - { name: more_photos, type: string, label: "Name of the row of small photos (for screen readers)" }
+              - { name: shop_word, type: string, label: The word Shop in small labels }
+          - name: reviews
+            type: object
+            label: Reviews
+            fields:
+              - { name: read_full, type: string, label: Link to the full review }
+              - { name: watch_video, type: string, label: Link to the video a review is about }
+              - { name: book_heading, type: string, label: Heading over a book's reviews on its page }
+              - { name: product_heading, type: string, label: Heading over a shop item's reviews on its page }
+          - name: gallery
+            type: object
+            label: Picture galleries
+            fields:
+              - { name: open_picture, type: string, label: "Read out for a picture link with no description (for screen readers)", description: "[number] shows the picture's number." }
           - name: videos
             type: object
             label: Videos
@@ -1240,6 +1456,7 @@ content:
     view: { fields: [title, released], primary: title, sort: [order] }
     create: { label: New book }
     fields:
+      - { name: published, type: boolean, label: Show this book on the site, default: true, description: Turn off to take the book off the site without deleting it. }
       - { name: title, type: string, label: Title, required: true }
       - { name: subtitle, type: string, label: Subtitle }
       - { name: author, type: string, label: Author }
@@ -1251,7 +1468,28 @@ content:
       - { name: kindle_unlimited, type: boolean, label: Free with Kindle Unlimited }
       - { name: amazon_url, type: string, label: Amazon link }
       - { name: audiobook_url, type: string, label: Audiobook link }
-      - { name: sample_url, type: string, label: Free sample link }
+      - name: more_buttons
+        type: object
+        label: More buttons (signed copies, other stores, audiobook stores)
+        description: "Each one adds a button next to Buy on Amazon on the book's page, e.g. Buy a signed copy, Apple Books or Audible."
+        list: { collapsible: { collapsed: true, summary: "{fields.label}" } }
+        fields:
+          - { name: label, type: string, label: Words on the button, required: true }
+          - { name: url, type: string, label: Where it goes, required: true, description: "The store's page for the book, or a payment link (e.g. from Stripe, Square or PayPal)." }
+          - name: style
+            type: select
+            label: Color
+            default: secondary
+            options:
+              values:
+                - { value: secondary, label: White with a dark border }
+                - { value: primary, label: Dark (the theme's dark color) }
+                - { value: amazon, label: Highlight (gold in the original colors) }
+                - { value: ghost, label: Plain with a light border }
+          - { name: icon, component: icon }
+          - { name: hide, type: boolean, label: Hide this button, default: false }
+      - { name: sample_file, type: file, label: Free sample to download (optional), description: "Upload a PDF of a sample chapter. It shows a Read a free sample button." }
+      - { name: sample_url, type: string, label: Or a link to a free sample, description: "Used when no file is uploaded above, e.g. the book's Look inside page." }
       - { name: cover, type: image, label: Front cover }
       - { name: cover_alt, type: text, label: Describe the front cover }
       - { name: image, type: image, label: Picture shown when the page is shared (usually the front cover) }
@@ -1268,9 +1506,10 @@ content:
         fields:
           - { name: text, type: text, label: Quote }
           - { name: source, type: string, label: Who said it }
+      - { name: gallery_heading, type: string, label: Heading over the pictures from the book (optional), description: "e.g. Maps and pictures from the book" }
       - name: gallery
         type: object
-        label: Pictures from the book
+        label: "Pictures from the book (maps, drawings, photos)"
         list: true
         fields:
           - { name: src, type: image, label: Picture }
@@ -1278,6 +1517,57 @@ content:
           - { name: caption, type: string, label: Caption }
       - { name: related_videos, type: string, list: true, label: Related YouTube video ids, description: The 11 letters after v= in the video's link. }
       - { name: body, type: rich-text, label: Full description }
+
+  - name: reviews
+    label: Reviews
+    icon: Star
+    description: "Reviews and kind words about your books, videos, channel or shop items. Each book's and shop item's page shows its own by itself. To show them on other pages, add a \"Reviews and quotes\" section. Only add real reviews, with the reviewer's words as they wrote them."
+    type: file
+    path: _data/reviews.yml
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{fields.name}: {fields.quote}"
+    fields:
+      - { name: quote, type: text, label: What they said (without quotation marks), required: true }
+      - { name: name, type: string, label: Who said it }
+      - { name: detail, type: string, label: Where it's from (optional), description: "e.g. Amazon review, Goodreads, YouTube comment, Reader in Ohio" }
+      - name: stars
+        type: select
+        label: Stars
+        default: "0"
+        options:
+          values:
+            - { value: "0", label: No stars }
+            - { value: "5", label: 5 stars }
+            - { value: "4", label: 4 stars }
+            - { value: "3", label: 3 stars }
+            - { value: "2", label: 2 stars }
+            - { value: "1", label: 1 star }
+      - name: about
+        type: select
+        label: What it's about
+        default: book
+        options:
+          values:
+            - { value: book, label: A book }
+            - { value: video, label: A video }
+            - { value: channel, label: The channel }
+            - { value: product, label: A shop item }
+            - { value: other, label: Something else }
+      - name: book
+        type: reference
+        label: Which book (if it's about a book)
+        options: { collection: books, value: "{path}", label: "{title}", search: title }
+      - name: product
+        type: reference
+        label: Which shop item (if it's about one)
+        options: { collection: products, value: "{path}", label: "{title}", search: title }
+      - { name: video, type: string, label: The video's link (if it's about a video) }
+      - { name: link, type: string, label: Link to the full review (optional) }
+      - { name: picture, type: image, label: Small round photo (optional) }
+      - { name: featured, type: boolean, label: Featured, default: false, description: "A Reviews and quotes section can show only featured reviews." }
+      - { name: hide, type: boolean, label: Hide this review, default: false }
 
   - name: articles
     icon: News01
@@ -1351,16 +1641,45 @@ content:
     fields:
       - { name: published, type: boolean, label: Show on the site, default: true }
       - { name: title, type: string, label: Name, required: true }
-      - { name: order, type: number, label: Order }
-      - { name: featured, type: boolean, label: Featured }
-      - { name: category, type: string, label: Category }
+      - { name: order, type: number, label: Order (lower numbers show first) }
+      - { name: featured, type: boolean, label: Featured (shown big at the top of the shop), default: false }
+      - { name: category, type: string, label: Category, description: "e.g. Merch, Prints, Bookmarks, Audiobooks, Signed books, Gear from the videos. A Shop items section can show one category." }
       - { name: price, type: string, label: Price, description: e.g. $24 }
+      - { name: was_price, type: string, label: "Old price, crossed out (optional)", description: For a sale. Leave empty otherwise. }
+      - { name: sold_out, type: boolean, label: Sold out, default: false, description: Keeps the item on the site with a Sold out label and no Buy button. }
       - { name: summary, type: text, label: One sentence for the cards }
       - { name: image, type: image, label: Photo }
       - { name: image_alt, type: string, label: Describe the photo }
-      - { name: buy_url, type: string, label: Payment link }
-      - { name: buy_label, type: string, label: Words on the buy button, default: Buy now }
-      - { name: video, type: string, label: YouTube id of the video it appears in }
+      - name: pictures
+        type: object
+        label: More photos (optional)
+        list: { collapsible: { collapsed: true, summary: "{fields.alt}" } }
+        fields:
+          - { name: picture, type: image, label: Photo, required: true }
+          - { name: alt, type: string, label: Describe the photo }
+      - name: buy_links
+        type: object
+        label: Buy buttons
+        description: "One button per place to buy it. Paste the link the store or payment service gives you for this item: a payment link from Stripe, Square or PayPal, or the item's page on Etsy, Shopify, Gumroad, Amazon or another store. The checkout happens on their site."
+        list: { collapsible: { collapsed: true, summary: "{fields.label}" } }
+        fields:
+          - { name: label, type: string, label: Words on the button, required: true, description: "e.g. Buy now, Buy on Etsy, Buy a signed copy" }
+          - { name: url, type: string, label: Link, required: true, description: Starts with https:// }
+          - name: style
+            type: select
+            label: Color
+            default: primary
+            options:
+              values:
+                - { value: primary, label: Dark (the theme's dark color) }
+                - { value: secondary, label: White with a dark border }
+                - { value: amazon, label: Highlight (gold in the original colors) }
+                - { value: ghost, label: Plain with a light border }
+          - { name: icon, component: icon, default: cart }
+          - { name: hide, type: boolean, label: Hide this button, default: false }
+      - { name: buy_note, type: string, label: Note under the Buy buttons (optional), description: "e.g. Tell me who to sign it to in the order notes." }
+      - { name: hide_shipping_note, type: boolean, label: Leave out the shipping line under the Buy buttons, default: false, description: "The line comes from Words around the site > Shop. Turn this on for downloads such as audiobooks." }
+      - { name: video, type: string, label: The video it appears in (optional), description: The video's YouTube link or its 11-letter id. }
       - { name: video_title, type: string, label: That video's title }
       - { name: body, type: rich-text, label: Full description }
 
@@ -1399,13 +1718,20 @@ content:
             type: object
             label: Contact
             fields:
-              - { name: email, type: string, label: Email address shown on the site, description: "e.g. hello@tepsterstips.com . Leave empty to hide it." }
-              - { name: form_action, type: string, label: Contact form address, description: "From a form service such as Formspree, e.g. https://formspree.io/f/abcdwxyz . Leave empty to hide the form." }
+              - { name: show_email, type: boolean, label: Show my email address on the site, default: true, description: On the Contact page and in the footer. }
+              - { name: email, type: string, label: Email address shown on the site, description: "e.g. hello@tepsterstips.com" }
+              - { name: form_on, type: boolean, label: Show the message form on the Contact page, default: false, description: "Messages people send are emailed to the address below." }
+              - { name: form_email, type: string, label: Email address that receives the messages, description: "It can be different from the one shown on the site. The first message anyone sends makes FormSubmit (the free service that delivers them) email this address once, asking you to confirm it. Messages arrive after that." }
+              - { name: form_code, type: string, label: "Code from FormSubmit to hide that address (optional)", description: "After you confirm, FormSubmit's email gives a code of random letters and numbers. Paste it here and the address no longer appears in the page's code." }
+              - { name: form_subject, type: string, label: Subject line of those emails, default: New message from the website }
+              - { name: form_spam_check, type: boolean, label: "Ask senders to tick \"I'm not a robot\" (fewer spam messages)", default: true }
+              - { name: form_action, type: string, label: "Use a different form service instead (advanced, usually empty)", description: "The form address another service gives you, starting with https:// (e.g. Formspree). Leave empty to use FormSubmit." }
           - name: newsletter
             type: object
             label: Newsletter
             description: Fill in ONE of the two addresses. Leave both empty and the sign-up boxes invite people to subscribe on YouTube instead.
             fields:
+              - { name: enabled, type: boolean, label: Newsletter on, default: true, description: "Off: the sign-up boxes, the Newsletter page and its links disappear." }
               - { name: signup_url, type: string, label: Link to the newsletter's sign-up page }
               - { name: form_action, type: string, label: Sign-up form address, description: "The action=\"...\" address from the service's embedded form." }
               - { name: email_field, type: string, label: Name of the form's email box, description: Usually email. }
@@ -1413,7 +1739,7 @@ content:
             type: object
             label: Shop
             fields:
-              - { name: enabled, type: boolean, label: Shop is open, description: "Off: the Shop page shows the books and says more is coming. On: shop items are shown with their Buy buttons, plus the shop policies link. Fill in Policy pages > Shipping, returns and refunds first." }
+              - { name: enabled, type: boolean, label: Shop is open, description: "Off: the Shop page shows the books and says more is coming. On: shop items (Shop items in the menu on the left) are shown with their Buy buttons, plus the shop policies link. Fill in Policy pages > Shipping, returns and refunds first." }
               - { name: ships_to, type: string, label: Ships to, description: e.g. the United States and Canada }
           - name: amazon
             type: object
@@ -1434,43 +1760,18 @@ content:
             type: object
             label: Visitor counts
             fields:
+              - { name: enabled, type: boolean, label: Count visitors, default: true, description: "Needs the GoatCounter code below. Off stops counting without deleting the code." }
               - { name: goatcounter, type: string, label: GoatCounter code, description: "e.g. tepsterstips for tepsterstips.goatcounter.com . Leave empty for no visitor counting." }
-          - name: social_links
-            type: object
-            label: Social media links (footer and About page)
-            list:
-              collapsible:
-                collapsed: false
-                summary: "{fields.name}"
-            fields:
-              - { name: name, type: string, label: Name, required: true, description: e.g. Instagram }
-              - name: icon
-                type: select
-                label: Icon
-                required: true
-                options:
-                  values:
-                    - { value: youtube, label: YouTube }
-                    - { value: instagram, label: Instagram }
-                    - { value: facebook, label: Facebook }
-                    - { value: x, label: X (Twitter) }
-                    - { value: tiktok, label: TikTok }
-                    - { value: linkedin, label: LinkedIn }
-                    - { value: threads, label: Threads }
-                    - { value: amazon, label: Amazon }
-                    - { value: mail, label: Email }
-                    - { value: globe, label: Website }
-              - { name: url, type: string, label: Link, required: true }
       - name: policy-pages
         label: Policy pages
         type: group
         items:
-          - { name: privacy-page, label: "Privacy policy", type: file, path: privacy.md, fields: [ { name: title, type: string, label: Page title, required: true }, { name: template_note, type: text, label: "Reminder box at the top (empty it once you have checked the page)", description: "While this box has words, a yellow box with them shows at the top of the page for everyone to see." }, { name: description, type: string, label: Short description for Google }, { name: updated, type: date, label: Last updated (shown on the page) }, { name: body, type: text, label: Page text, description: "Markdown: ## starts a heading, - starts a list line, **bold**. Leave lines with {% and %} as they are: they show or hide parts by themselves." } ] }
-          - { name: terms-page, label: "Terms of use", type: file, path: terms.md, fields: [ { name: title, type: string, label: Page title, required: true }, { name: template_note, type: text, label: "Reminder box at the top (empty it once you have checked the page)", description: "While this box has words, a yellow box with them shows at the top of the page for everyone to see." }, { name: description, type: string, label: Short description for Google }, { name: updated, type: date, label: Last updated (shown on the page) }, { name: body, type: text, label: Page text, description: "Markdown: ## starts a heading, - starts a list line, **bold**. Leave lines with {% and %} as they are: they show or hide parts by themselves." } ] }
-          - { name: cookies-page, label: "Cookie notice", type: file, path: cookies.md, fields: [ { name: title, type: string, label: Page title, required: true }, { name: template_note, type: text, label: "Reminder box at the top (empty it once you have checked the page)", description: "While this box has words, a yellow box with them shows at the top of the page for everyone to see." }, { name: description, type: string, label: Short description for Google }, { name: updated, type: date, label: Last updated (shown on the page) }, { name: body, type: text, label: Page text, description: "Markdown: ## starts a heading, - starts a list line, **bold**. Leave lines with {% and %} as they are: they show or hide parts by themselves." } ] }
-          - { name: accessibility-page, label: "Accessibility", type: file, path: accessibility.md, fields: [ { name: title, type: string, label: Page title, required: true }, { name: template_note, type: text, label: "Reminder box at the top (empty it once you have checked the page)", description: "While this box has words, a yellow box with them shows at the top of the page for everyone to see." }, { name: description, type: string, label: Short description for Google }, { name: updated, type: date, label: Last updated (shown on the page) }, { name: body, type: text, label: Page text, description: "Markdown: ## starts a heading, - starts a list line, **bold**. Leave lines with {% and %} as they are: they show or hide parts by themselves." } ] }
-          - { name: affiliate-disclosure-page, label: "Affiliate disclosure", type: file, path: affiliate-disclosure.md, fields: [ { name: title, type: string, label: Page title, required: true }, { name: template_note, type: text, label: "Reminder box at the top (empty it once you have checked the page)", description: "While this box has words, a yellow box with them shows at the top of the page for everyone to see." }, { name: description, type: string, label: Short description for Google }, { name: updated, type: date, label: Last updated (shown on the page) }, { name: body, type: text, label: Page text, description: "Markdown: ## starts a heading, - starts a list line, **bold**. Leave lines with {% and %} as they are: they show or hide parts by themselves." } ] }
-          - { name: shop-policies-page, label: "Shipping, returns and refunds", type: file, path: shop-policies.md, fields: [ { name: title, type: string, label: Page title, required: true }, { name: template_note, type: text, label: "Reminder box at the top (empty it once you have checked the page)", description: "While this box has words, a yellow box with them shows at the top of the page for everyone to see." }, { name: description, type: string, label: Short description for Google }, { name: updated, type: date, label: Last updated (shown on the page) }, { name: body, type: text, label: Page text, description: "Markdown: ## starts a heading, - starts a list line, **bold**. Leave lines with {% and %} as they are: they show or hide parts by themselves." } ] }
+          - { name: privacy-page, label: "Privacy policy", type: file, path: privacy.md, fields: [ { name: title, type: string, label: Page title, required: true }, { name: template_note, type: text, label: "Reminder box at the top (empty it once you have checked the page)", description: "While this box has words, a yellow box with them shows at the top of the page for everyone to see." }, { name: description, type: string, label: Short description for Google }, { name: show_page, component: page_fields_show }, { name: updated, type: date, label: Last updated (shown on the page) }, { name: body, type: text, label: Page text, description: "Markdown: ## starts a heading, - starts a list line, **bold**. Leave lines with {% and %} as they are: they show or hide parts by themselves." } ] }
+          - { name: terms-page, label: "Terms of use", type: file, path: terms.md, fields: [ { name: title, type: string, label: Page title, required: true }, { name: template_note, type: text, label: "Reminder box at the top (empty it once you have checked the page)", description: "While this box has words, a yellow box with them shows at the top of the page for everyone to see." }, { name: description, type: string, label: Short description for Google }, { name: show_page, component: page_fields_show }, { name: updated, type: date, label: Last updated (shown on the page) }, { name: body, type: text, label: Page text, description: "Markdown: ## starts a heading, - starts a list line, **bold**. Leave lines with {% and %} as they are: they show or hide parts by themselves." } ] }
+          - { name: cookies-page, label: "Cookie notice", type: file, path: cookies.md, fields: [ { name: title, type: string, label: Page title, required: true }, { name: template_note, type: text, label: "Reminder box at the top (empty it once you have checked the page)", description: "While this box has words, a yellow box with them shows at the top of the page for everyone to see." }, { name: description, type: string, label: Short description for Google }, { name: show_page, component: page_fields_show }, { name: updated, type: date, label: Last updated (shown on the page) }, { name: body, type: text, label: Page text, description: "Markdown: ## starts a heading, - starts a list line, **bold**. Leave lines with {% and %} as they are: they show or hide parts by themselves." } ] }
+          - { name: accessibility-page, label: "Accessibility", type: file, path: accessibility.md, fields: [ { name: title, type: string, label: Page title, required: true }, { name: template_note, type: text, label: "Reminder box at the top (empty it once you have checked the page)", description: "While this box has words, a yellow box with them shows at the top of the page for everyone to see." }, { name: description, type: string, label: Short description for Google }, { name: show_page, component: page_fields_show }, { name: updated, type: date, label: Last updated (shown on the page) }, { name: body, type: text, label: Page text, description: "Markdown: ## starts a heading, - starts a list line, **bold**. Leave lines with {% and %} as they are: they show or hide parts by themselves." } ] }
+          - { name: affiliate-disclosure-page, label: "Affiliate disclosure", type: file, path: affiliate-disclosure.md, fields: [ { name: title, type: string, label: Page title, required: true }, { name: template_note, type: text, label: "Reminder box at the top (empty it once you have checked the page)", description: "While this box has words, a yellow box with them shows at the top of the page for everyone to see." }, { name: description, type: string, label: Short description for Google }, { name: show_page, component: page_fields_show }, { name: updated, type: date, label: Last updated (shown on the page) }, { name: body, type: text, label: Page text, description: "Markdown: ## starts a heading, - starts a list line, **bold**. Leave lines with {% and %} as they are: they show or hide parts by themselves." } ] }
+          - { name: shop-policies-page, label: "Shipping, returns and refunds", type: file, path: shop-policies.md, fields: [ { name: title, type: string, label: Page title, required: true }, { name: template_note, type: text, label: "Reminder box at the top (empty it once you have checked the page)", description: "While this box has words, a yellow box with them shows at the top of the page for everyone to see." }, { name: description, type: string, label: Short description for Google }, { name: show_page, component: page_fields_show }, { name: updated, type: date, label: Last updated (shown on the page) }, { name: body, type: text, label: Page text, description: "Markdown: ## starts a heading, - starts a list line, **bold**. Leave lines with {% and %} as they are: they show or hide parts by themselves." } ] }
       - name: redirects
         label: Redirects (old addresses)
         icon: Route01

@@ -49,15 +49,32 @@ youtube:
 
 # --- Contact ---------------------------------------------------------
 contact:
+  # true = show the email address below on the site (Contact page, footer).
+  show_email: true
   # The public email address shown on the site. Still to be decided.
   # Example: hello@tepsterstips.com
   email: ""
-  # Address a contact form sends to (from a form service such as Formspree).
-  # Example: https://formspree.io/f/abcdwxyz . Leave "" to hide the form.
+  # true = show the message form on the Contact page. Messages are emailed to
+  # form_email by FormSubmit (formsubmit.co, free). The first message sent
+  # makes FormSubmit email that address once, asking to confirm it.
+  form_on: false
+  form_email: ""
+  # Optional: the code FormSubmit emails after confirming. It replaces the
+  # address in the page's code, so the address is not visible there.
+  form_code: ""
+  # Subject line of the emails.
+  form_subject: New message from the website
+  # true = FormSubmit shows a quick "I'm not a robot" check after sending.
+  form_spam_check: true
+  # Advanced: another form service's address (e.g. https://formspree.io/f/...).
+  # When filled in, it is used instead of FormSubmit.
   form_action: ""
 
 # --- Newsletter ------------------------------------------------------
 newsletter:
+  # false = no newsletter anywhere: the sign-up boxes, the Newsletter page and
+  # its links all disappear.
+  enabled: true
   # Fill ONE of these after choosing a newsletter service (see
   # SETUP-CHECKLIST.md, step 8). Leave both "" and the site shows a
   # "Subscribe on YouTube" invitation instead.
@@ -71,6 +88,8 @@ newsletter:
 
 # --- Visitor counts (privacy-friendly, no cookies) --------------------
 analytics:
+  # false = no visitor counting, even when the code below is filled in.
+  enabled: true
   # GoatCounter site code, e.g. "tepsterstips" for tepsterstips.goatcounter.com.
   # Leave "" for no visitor counting at all.
   goatcounter: ""
@@ -92,13 +111,9 @@ amazon:
   # Tom's Amazon Author Page link (author.amazon.com or amazon.com/author/...).
   author_page_url: ""
 
-# --- Social links (shown in the footer and on the About page) ---------
-# Add more lines in the same shape to show more icons. Supported icons:
-# youtube, instagram, facebook, x, tiktok, linkedin, threads, email, amazon.
-social_links:
-  - name: YouTube
-    icon: youtube
-    url: https://www.youtube.com/@tepsterstips
+# --- Social links ------------------------------------------------------
+# The social media links now live in _data/social_links.yml (edit them in
+# Pages CMS under "Social media links").
 
 # --- Menu across the top ----------------------------------------------
 # The menu now lives in _data/menu.yml (edit it in Pages CMS under "Menu").

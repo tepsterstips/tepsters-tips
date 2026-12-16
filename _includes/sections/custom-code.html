@@ -1,0 +1,18 @@
+{%- comment -%}
+  Code from another service, put on the page as it is: a store's Buy button
+  (Shopify, PayPal, Square...), a sign-up form, a booking widget. Only the
+  site's editors can add it. The privacy and cookie pages mention it by themselves.
+{%- endcomment -%}
+{%- assign cx = include.sec -%}
+{%- assign cx_code = cx.code | default: "" | strip -%}
+{%- if cx_code != "" %}
+<section class="section{{ include.bg }}{{ include.top }}"{% if cx.heading and cx.heading != "" %} aria-labelledby="{{ include.sid }}"{% endif %}>
+  <div class="wrap">
+    {% include sections/head.html sec=cx sid=include.sid %}
+    {% include sections/intro.html text=cx.intro %}
+    <div class="custom-code">
+{{ cx_code }}
+    </div>
+  </div>
+</section>
+{%- endif %}

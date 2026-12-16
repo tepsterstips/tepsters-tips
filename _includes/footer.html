@@ -1,9 +1,16 @@
 {%- assign hf = site.data.header_footer -%}
 {%- assign ft = hf.footer -%}
 {%- assign logo_src = hf.logo.picture | default: "/assets/images/logo-badge.png" -%}
+{%- if off_urls == nil %}{% include off-pages.html %}{% endif -%}
+{%- assign ft_email = "" -%}
+{%- if site.contact.show_email != false and site.contact.email and site.contact.email != "" and ft.show_email != false %}{% assign ft_email = site.contact.email %}{% endif -%}
+{%- assign ft_cols = 1 -%}
+{%- unless ft.show_explore_links == false %}{% assign ft_cols = ft_cols | plus: 1 %}{% endunless -%}
+{%- unless ft.show_fine_print_links == false %}{% assign ft_cols = ft_cols | plus: 1 %}{% endunless -%}
 <footer class="site-footer">
-  <div class="wrap footer-grid">
+  <div class="wrap footer-grid footer-cols-{{ ft_cols }}">
     <div class="footer-brand">
+      {%- unless ft.show_logo == false %}
       <a class="brand brand-footer" href="{{ '/' | relative_url }}">
         <img class="brand-badge{% if hf.logo.shape == 'as_is' %} logo-as-is{% endif %}" src="{{ logo_src | relative_url }}" alt="" width="48" height="48" loading="lazy">
         <span class="brand-text">
@@ -11,63 +18,93 @@
           <span class="brand-tag">{{ site.tagline }}</span>
         </span>
       </a>
+      {%- endunless %}
       {%- assign ft_line = ft.line | default: "" -%}
       {%- if ft == nil %}{% assign ft_line = "Never stop asking questions." %}{% endif %}
       {%- if ft_line != "" %}
       <p class="footer-line">{{ ft_line }}</p>
       {%- endif %}
       {%- unless ft.show_social_links == false %}
-      {% include social-links.html %}
+      {%- if ft.social_names == true %}{% include social-links.html names=true %}{% else %}{% include social-links.html %}{% endif %}
       {%- endunless %}
-      {%- if site.contact.email and site.contact.email != "" and ft.show_email != false %}
-      <p class="footer-email">{% include icon.html name="mail" %}<a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></p>
+      {%- if ft_email != "" %}
+      <p class="footer-email">{% include icon.html name="mail" %}<a href="mailto:{{ ft_email }}">{{ ft_email }}</a></p>
       {%- endif %}
     </div>
 
+    {%- unless ft.show_explore_links == false %}
     <nav class="footer-col" aria-label="{{ ft.explore_heading | default: 'Explore' }}">
       <h2 class="footer-heading">{{ ft.explore_heading | default: "Explore" }}</h2>
       <ul>
         {%- assign menu_items = site.data.menu | default: site.navigation %}
         {%- for item in menu_items %}
-        <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
+        {%- if item.hide != true %}
+        {%- include menu-link-off.html url=item.url %}
+        {%- if item.url and item.url != "" and link_off == false %}
+        <li><a href="{% include sections/link.html url=item.url %}">{{ item.title }}</a></li>
+        {%- endif %}
+        {%- for kid in item.children %}
+        {%- include menu-link-off.html url=kid.url %}
+        {%- if kid.hide != true and kid.url and kid.url != "" and link_off == false %}
+        <li><a href="{% include sections/link.html url=kid.url %}">{{ kid.title }}</a></li>
+        {%- endif %}
+        {%- endfor %}
+        {%- endif %}
         {%- endfor %}
         {%- for item in ft.extra_links %}
+        {%- if item.hide != true %}
         <li><a href="{% include sections/link.html url=item.url %}">{{ item.title }}</a></li>
+        {%- endif %}
         {%- endfor %}
-        {%- unless ft.show_newsletter_link == false %}
+        {%- include menu-link-off.html url="/newsletter/" %}
+        {%- unless ft.show_newsletter_link == false or link_off %}
         <li><a href="{{ '/newsletter/' | relative_url }}">Newsletter</a></li>
         {%- endunless %}
-        {%- if site.posts.size > 0 and ft.show_articles_link != false %}<li><a href="{{ '/articles/' | relative_url }}">Articles</a></li>{% endif %}
-        {%- if site.data.podcast.size > 0 and ft.show_podcast_link != false %}<li><a href="{{ '/podcast/' | relative_url }}">Podcast</a></li>{% endif %}
-        {%- unless ft.show_search_link == false %}
+        {%- include menu-link-off.html url="/articles/" %}
+        {%- if site.posts.size > 0 and ft.show_articles_link != false and link_off == false %}<li><a href="{{ '/articles/' | relative_url }}">Articles</a></li>{% endif %}
+        {%- include menu-link-off.html url="/podcast/" %}
+        {%- if site.data.podcast.size > 0 and ft.show_podcast_link != false and link_off == false %}<li><a href="{{ '/podcast/' | relative_url }}">Podcast</a></li>{% endif %}
+        {%- include menu-link-off.html url="/search/" %}
+        {%- unless ft.show_search_link == false or link_off %}
         <li><a href="{{ '/search/' | relative_url }}">Search</a></li>
         {%- endunless %}
       </ul>
     </nav>
+    {%- endunless %}
 
+    {%- unless ft.show_fine_print_links == false %}
     <nav class="footer-col" aria-label="Policies">
       <h2 class="footer-heading">{{ ft.fine_print_heading | default: "The fine print" }}</h2>
       <ul>
-        <li><a href="{{ '/privacy/' | relative_url }}">Privacy policy</a></li>
-        <li><a href="{{ '/cookies/' | relative_url }}">Cookie notice</a></li>
-        <li><a href="{{ '/terms/' | relative_url }}">Terms of use</a></li>
-        <li><a href="{{ '/affiliate-disclosure/' | relative_url }}">Affiliate disclosure</a></li>
-        {%- if site.shop.enabled %}<li><a href="{{ '/shop-policies/' | relative_url }}">Shipping &amp; returns</a></li>{% endif %}
-        <li><a href="{{ '/accessibility/' | relative_url }}">Accessibility</a></li>
+        {%- assign fp_links = "/privacy/|Privacy policy,/cookies/|Cookie notice,/terms/|Terms of use,/affiliate-disclosure/|Affiliate disclosure,/shop-policies/|Shipping &amp; returns,/accessibility/|Accessibility" | split: "," %}
+        {%- for fp in fp_links %}
+        {%- assign fp_parts = fp | split: "|" %}
+        {%- assign fp_url = fp_parts[0] %}
+        {%- include menu-link-off.html url=fp_url %}
+        {%- if fp_url == "/shop-policies/" and site.shop.enabled != true %}{% assign link_off = true %}{% endif %}
+        {%- unless link_off %}
+        <li><a href="{{ fp_url | relative_url }}">{{ fp_parts[1] }}</a></li>
+        {%- endunless %}
+        {%- endfor %}
       </ul>
     </nav>
+    {%- endunless %}
   </div>
 
   <div class="wrap footer-bottom">
     {%- assign ft_year = site.time | date: '%Y' -%}
+    {%- unless ft.show_copyright == false %}
     {%- if ft.copyright and ft.copyright != "" %}
     <p>{{ ft.copyright | replace: "[year]", ft_year | replace: "[name]", site.author_name }}</p>
     {%- else %}
     <p>&copy; {{ ft_year }} {{ site.author_name }}. All rights reserved.</p>
     {%- endif %}
+    {%- endunless %}
     {%- if site.amazon.associates %}
     <p class="footer-disclosure">{{ site.data.words.amazon_disclosure | default: "As an Amazon Associate I earn from qualifying purchases." }}</p>
     {%- endif %}
+    {%- unless ft.show_back_to_top == false %}
     <a class="back-to-top" href="#top">{% include icon.html name="up" %}<span>{{ ft.back_to_top | default: "Back to top" }}</span></a>
+    {%- endunless %}
   </div>
 </footer>

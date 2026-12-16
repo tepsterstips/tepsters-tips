@@ -2,6 +2,7 @@
 title: Affiliate disclosure
 description: How Tepsters Tips earns money from links, books and sponsorships.
 permalink: /affiliate-disclosure/
+show_page: true
 updated: 2026-12-15
 ---
 I want you to always know when I might earn money from something on this site or the channel.

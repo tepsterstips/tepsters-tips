@@ -1,0 +1,20 @@
+{%- comment -%}
+  Tidies a time typed in the editor. Jekyll reads an unquoted 19:00 as a number
+  of minutes (1140); this turns it back into 19:00. Sets time_out.
+  pad=true gives two-digit hours (07:30), for the countdown.
+{%- endcomment -%}
+{%- assign tt_raw = include.value | append: "" | strip -%}
+{%- assign tt_rest = tt_raw | remove: "0" | remove: "1" | remove: "2" | remove: "3" | remove: "4" | remove: "5" | remove: "6" | remove: "7" | remove: "8" | remove: "9" | remove: "." -%}
+{%- if tt_raw != "" and tt_rest == "" -%}
+  {%- assign tt_min = tt_raw | plus: 0 | floor -%}
+  {%- assign tt_h = tt_min | divided_by: 60 | modulo: 24 -%}
+  {%- assign tt_m = tt_min | modulo: 60 | prepend: "0" | slice: -2, 2 -%}
+  {%- if include.pad %}{% assign tt_h = tt_h | prepend: "0" | slice: -2, 2 %}{% endif -%}
+  {%- assign time_out = tt_h | append: ":" | append: tt_m -%}
+{%- else -%}
+  {%- assign time_out = tt_raw -%}
+  {%- if include.pad and tt_raw contains ":" -%}
+    {%- assign tt_parts = tt_raw | split: ":" -%}
+    {%- assign time_out = tt_parts[0] | strip | prepend: "0" | slice: -2, 2 | append: ":" | append: tt_parts[1] -%}
+  {%- endif -%}
+{%- endif -%}

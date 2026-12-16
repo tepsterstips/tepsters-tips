@@ -2,25 +2,64 @@
 layout: default
 ---
 {%- assign p = page -%}
+{%- assign sw = site.data.words.shop -%}
+{%- assign p_pics = "" | split: "" -%}
+{%- for pic in p.pictures %}{% if pic.picture and pic.picture != "" %}{% assign p_pics = p_pics | push: pic %}{% endif %}{% endfor -%}
 <article class="wrap product-page">
   <div class="product-grid">
     <div class="product-media">
-      <img src="{{ p.image | relative_url }}" alt="{{ p.image_alt }}" width="600" height="600">
+      {%- if p.image and p.image != "" %}
+      <img src="{{ p.image | relative_url }}" alt="{{ p.image_alt }}" width="600" height="600" data-product-main>
+      {%- endif %}
+      {%- if p_pics.size > 0 %}
+      <ul class="product-thumbs" aria-label="{{ sw.more_photos | default: 'More photos' }}">
+        {%- if p.image and p.image != "" %}
+        <li><a href="{{ p.image | relative_url }}" data-product-thumb aria-current="true"><img src="{{ p.image | relative_url }}" alt="{{ p.image_alt | default: p.title }}" loading="lazy" width="80" height="80"></a></li>
+        {%- endif %}
+        {%- for pic in p_pics %}
+        <li><a href="{{ pic.picture | relative_url }}" data-product-thumb><img src="{{ pic.picture | relative_url }}" alt="{{ pic.alt | default: p.title }}" loading="lazy" width="80" height="80"></a></li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
     </div>
     <div class="product-text">
-      <p class="eyebrow"><a href="{{ '/shop/' | relative_url }}">Shop</a>{% if p.category %} &middot; {{ p.category }}{% endif %}</p>
+      <p class="eyebrow"><a href="{{ '/shop/' | relative_url }}">{{ sw.shop_word | default: "Shop" }}</a>{% if p.category and p.category != "" %} &middot; {{ p.category }}{% endif %}</p>
       <h1>{{ p.title }}</h1>
-      <p class="product-price">{{ p.price }}</p>
+      {% include product-price.html p=p %}
       <div class="prose">{{ content }}</div>
-      {%- if site.shop.enabled and p.buy_url and p.buy_url != "" %}
-      <a class="btn btn-primary btn-large" href="{{ p.buy_url }}" rel="noopener" data-track="buy-{{ p.slug }}">{% include icon.html name="cart" %}<span>{{ p.buy_label | default: "Buy now" }}</span></a>
-      <p class="buy-note">{{ site.data.words.shop.buy_note | default: "Free shipping to [ships_to]. Secure checkout." | replace: "[ships_to]", site.shop.ships_to }}</p>
-      {%- else %}
-      <p class="buy-note">{{ site.data.words.shop.coming_soon | default: "Coming soon." }}</p>
+      {%- if site.shop.enabled and p.sold_out != true %}
+      {%- capture p_buy %}{% include product-buy.html p=p %}{% endcapture %}
+      {%- if p_buy contains "<a" %}
+      {{ p_buy }}
+      {%- if p.buy_note and p.buy_note != "" %}
+      <p class="buy-note">{{ p.buy_note }}</p>
       {%- endif %}
-      {%- if p.video %}
-      <p class="product-video">{% include icon.html name="youtube" %} {{ site.data.words.shop.featured_in | default: "Featured in" }} <a href="https://www.youtube.com/watch?v={{ p.video }}" rel="noopener" data-track="youtube-video-{{ p.video }}">{{ p.video_title | default: "this video" }}</a></p>
+      {%- if p.hide_shipping_note != true %}
+      <p class="buy-note">{{ sw.buy_note | default: "Free shipping to [ships_to]. Secure checkout." | replace: "[ships_to]", site.shop.ships_to }}</p>
+      {%- endif %}
+      {%- else %}
+      <p class="buy-note">{{ sw.coming_soon | default: "Coming soon." }}</p>
+      {%- endif %}
+      {%- elsif site.shop.enabled and p.sold_out %}
+      <p class="buy-note">{{ sw.sold_out_note | default: "Sold out for now. Check back soon." }}</p>
+      {%- else %}
+      <p class="buy-note">{{ sw.coming_soon | default: "Coming soon." }}</p>
+      {%- endif %}
+      {%- if p.video and p.video != "" %}
+      {%- capture p_vid %}{% include sections/youtube-id.html value=p.video %}{% endcapture %}{% assign p_vid = p_vid | strip %}
+      <p class="product-video">{% include icon.html name="youtube" %} {{ sw.featured_in | default: "Featured in" }} <a href="https://www.youtube.com/watch?v={{ p_vid }}" rel="noopener" data-track="youtube-video-{{ p_vid }}">{{ p.video_title | default: "this video" }}</a></p>
       {%- endif %}
     </div>
   </div>
+  {%- assign p_reviews = site.data.reviews | where: "product", p.path | where_exp: "r", "r.hide != true" -%}
+  {%- if p_reviews.size > 0 %}
+  <section class="section pt-0" aria-labelledby="product-reviews">
+    <h2 id="product-reviews" class="section-title">{{ site.data.words.reviews.product_heading | default: "What people say" }}</h2>
+    <ul class="quote-grid">
+      {%- for q in p_reviews %}
+      {% include review-card.html q=q %}
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
 </article>

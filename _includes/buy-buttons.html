@@ -9,8 +9,15 @@
   <a class="btn btn-secondary" href="{{ b.audiobook_url }}" rel="noopener" data-track="audiobook-{{ slug }}">{{ bbw.audiobook | default: "Get the audiobook" }}</a>
   {%- endif %}
   {%- unless include.compact %}
-  {%- if b.sample_url and b.sample_url != "" %}
-  <a class="btn btn-ghost" href="{{ b.sample_url | relative_url }}" data-track="sample-{{ slug }}">{{ bbw.free_sample | default: "Read a free sample" }}</a>
+  {%- for mb in b.more_buttons %}
+  {%- if mb.hide != true and mb.url and mb.url != "" %}
+  {%- assign mb_icon = mb.icon | default: "none" %}
+  <a class="btn btn-{{ mb.style | default: 'secondary' }}" href="{% include sections/link.html url=mb.url %}" rel="noopener" data-track="book-button-{{ slug }}-{{ forloop.index }}">{% if mb_icon != "none" %}{% include icon.html name=mb_icon %}{% endif %}<span>{{ mb.label }}</span></a>
+  {%- endif %}
+  {%- endfor %}
+  {%- assign sample_link = b.sample_file | default: b.sample_url | default: "" %}
+  {%- if sample_link != "" %}
+  <a class="btn btn-ghost" href="{% include sections/link.html url=sample_link %}" data-track="sample-{{ slug }}">{{ bbw.free_sample | default: "Read a free sample" }}</a>
   {%- endif %}
   {%- endunless %}
 </div>

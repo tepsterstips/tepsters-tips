@@ -3,6 +3,7 @@ layout: default
 ---
 {%- assign b = page -%}
 {%- assign bw = site.data.words.books -%}
+{%- assign book_watch_title = site.data.words.videos.watch_on_youtube | default: "Watch on YouTube" -%}
 <article class="book-page">
   <header class="book-hero">
     <div class="wrap book-hero-grid">
@@ -53,7 +54,10 @@ layout: default
   </div>
 
   {%- if b.gallery.size > 0 %}
-  <section class="wrap book-gallery" aria-label="From the book">
+  {%- if b.gallery_heading and b.gallery_heading != "" %}
+  <h2 class="wrap section-title book-gallery-heading">{{ b.gallery_heading }}</h2>
+  {%- endif %}
+  <section class="wrap book-gallery" aria-label="{{ b.gallery_heading | default: 'From the book' }}">
     {%- for g in b.gallery %}
     <figure>
       <img src="{{ g.src | relative_url }}" alt="{{ g.alt }}" loading="lazy">
@@ -71,6 +75,18 @@ layout: default
   </section>
   {%- endif %}
 
+  {%- assign b_reviews = site.data.reviews | where: "book", b.path | where_exp: "r", "r.hide != true" -%}
+  {%- if b_reviews.size > 0 %}
+  <section class="wrap section" aria-labelledby="book-reviews">
+    <h2 id="book-reviews" class="section-title">{{ site.data.words.reviews.book_heading | default: "What readers say" }}</h2>
+    <ul class="quote-grid">
+      {%- for q in b_reviews %}
+      {% include review-card.html q=q %}
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+
   {%- if b.related_videos.size > 0 %}
   <section class="wrap section" aria-labelledby="book-videos">
     <h2 id="book-videos" class="section-title">{{ bw.watch_heading | default: "Watch on the channel" }}</h2>
@@ -79,7 +95,7 @@ layout: default
         {%- capture vid_id %}{% include sections/youtube-id.html value=vid %}{% endcapture %}{% assign vid_id = vid_id | strip -%}
         {%- assign found = site.data.latest_videos | where: "id", vid_id | first -%}
         {%- unless found %}{%- assign found = site.data.featured_videos | where: "id", vid_id | first -%}{% endunless -%}
-        {%- if found %}{% include video-card.html video=found %}{% elsif vid_id != "" %}{% include video-card.html video=nil id=vid_id title=site.data.words.videos.watch_on_youtube %}{% endif %}
+        {%- if found %}{% include video-card.html video=found %}{% elsif vid_id != "" %}{% include video-card.html video=nil id=vid_id title=book_watch_title %}{% endif %}
       {%- endfor %}
     </div>
   </section>

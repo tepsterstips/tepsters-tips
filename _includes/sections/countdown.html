@@ -1,7 +1,8 @@
 {%- comment -%} Counts down to a date and time (for a book launch, a premiere...). {%- endcomment -%}
 {%- assign cd = include.sec -%}
 {%- if cd.date and cd.date != "" %}
-{%- assign cd_time = cd.time | default: "00:00" | strip -%}
+{%- include time-text.html value=cd.time pad=true -%}
+{%- assign cd_time = time_out | default: "00:00" -%}
 {%- assign cd_when = cd.date | date: "%Y-%m-%d" | append: "T" | append: cd_time -%}
 <section class="section{{ include.bg }}{{ include.top }}"{% if cd.heading and cd.heading != "" %} aria-labelledby="{{ include.sid }}"{% endif %} data-countdown="{{ cd_when }}">
   <div class="wrap">

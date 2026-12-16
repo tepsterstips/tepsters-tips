@@ -4,7 +4,7 @@
 {%- endcomment -%}
 {%- assign ev = include.sec -%}
 {%- assign ev_today = site.time | date: "%Y-%m-%d" -%}
-{%- assign ev_items = ev.items | sort: "date" -%}
+{%- assign ev_items = ev.items | sort_natural: "date" -%}
 {%- assign ev_shown = 0 -%}
 <section class="section{{ include.bg }}{{ include.top }}"{% if ev.heading and ev.heading != "" %} aria-labelledby="{{ include.sid }}"{% endif %} data-events{% if ev.show_past %} data-show-past{% endif %}>
   <div class="wrap">
@@ -12,15 +12,16 @@
     {% include sections/intro.html text=ev.intro %}
     <ul class="event-list">
       {%- for e in ev_items %}
-      {%- assign e_day = e.date | date: "%Y-%m-%d" -%}
+      {%- assign e_day = e.date | date: "%Y-%m-%d" | default: "" -%}
       {%- assign e_last = e.end_date | default: e.date | date: "%Y-%m-%d" -%}
-      {%- if e_day != "" and e_last >= ev_today or ev.show_past %}
+      {%- if e_day != "" and e_last >= ev_today or e_day != "" and ev.show_past %}
       {%- assign ev_shown = ev_shown | plus: 1 %}
       <li class="event-card" data-event-end="{{ e_last }}">
         <span class="event-date"><span class="event-month">{{ e.date | date: "%b" }}</span><span class="event-day">{{ e.date | date: "%-d" }}</span><span class="event-year">{{ e.date | date: "%Y" }}</span></span>
         <div>
           <h3>{{ e.title }}</h3>
-          {%- capture e_meta %}{% if e.time and e.time != "" %}{{ e.time }}{% endif %}{% if e.place and e.place != "" %}{% if e.time and e.time != "" %} &middot; {% endif %}{{ e.place }}{% endif %}{% endcapture %}
+          {%- include time-text.html value=e.time %}
+          {%- capture e_meta %}{% if time_out != "" %}{{ time_out }}{% endif %}{% if e.place and e.place != "" %}{% if time_out != "" %} &middot; {% endif %}{{ e.place }}{% endif %}{% endcapture %}
           {%- assign e_meta = e_meta | strip %}
           {%- if e_meta != "" %}<p class="event-meta">{{ e_meta }}</p>{% endif %}
           {%- if e.text and e.text != "" %}<div class="event-text">{{ e.text | markdownify }}</div>{% endif %}

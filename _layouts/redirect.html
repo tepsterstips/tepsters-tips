@@ -3,8 +3,10 @@
   A forwarding page: an old address that sends visitors to a new one
   (Pages CMS > Redirects).
 {%- endcomment -%}
-{%- assign to_first = page.to | slice: 0 -%}
-{%- if to_first == "/" %}{% assign to_url = page.to | absolute_url %}{% else %}{% assign to_url = page.to %}{% endif -%}
+{%- assign to_raw = page.to | default: "" | strip -%}
+{%- if to_raw == "" or to_raw == page.url or to_raw == page.permalink %}{% assign to_raw = "/" %}{% endif -%}
+{%- assign to_first = to_raw | slice: 0 -%}
+{%- if to_first == "/" %}{% assign to_url = to_raw | absolute_url %}{% else %}{% assign to_url = to_raw %}{% endif -%}
 <html lang="{{ site.lang | default: 'en-US' }}">
 <head>
   <meta charset="utf-8">

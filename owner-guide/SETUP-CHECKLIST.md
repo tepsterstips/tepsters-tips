@@ -113,8 +113,10 @@ settings** and type the address under **Contact**, **Email address shown on the 
 
 ## 8. Newsletter (30 minutes)
 
-Pick a service with a free starter plan, for example **Buttondown**, **MailerLite** or **Kit**.
-Then, in the click editor, open **Site settings**, go to **Newsletter**, and either:
+Pick a service with a free starter plan. As of December 2026: **Buttondown** is free for the
+first 100 subscribers, **Kit** up to 10,000 subscribers, and **MailerLite** up to 250 subscribers
+and 2,500 emails a month (check the current terms when you sign up). Then, in the click editor,
+open **Site settings**, go to **Newsletter**, and either:
 
 - paste the link to its **hosted sign-up page** into **Link to the newsletter's sign-up page**,
   **or**
@@ -124,7 +126,10 @@ Then, in the click editor, open **Site settings**, go to **Newsletter**, and eit
 
 Click **Save**.
 
-The sign-up boxes across the site switch on by themselves. US law (CAN-SPAM) requires a postal
+The sign-up boxes across the site switch on by themselves. If the service gives you only a
+code to paste (an "embed" form), you can instead add a **Code from another service** section
+to a page and paste the code there. **Newsletter on**, in the same place, turns every sign-up
+box and the Newsletter page off or on. US law (CAN-SPAM) requires a postal
 address in marketing emails; a P.O. box is fine.
 
 When you send an issue, you can also post it on the site so it shows in the archive: in the
@@ -138,19 +143,35 @@ morning automatically: in the click editor, open **Site settings**, go to **YouT
 **Update the latest videos every morning**, and click **Save**. From the next morning, GitHub
 checks YouTube and updates the list when there's a new video. Turn it off the same way.
 
-## 10. Contact form (15 minutes)
+## 10. Contact form (10 minutes)
 
-Pick a form service with a free plan (for example **Formspree**). Create a form that sends to
-your new email address, copy its form address (looks like `https://formspree.io/f/abcdwxyz`),
-and paste it into **Site settings**, **Contact**, **Contact form address**, then **Save**. The form
-appears on the Contact page.
+The Contact page can have a message form that emails you what people write. The messages are
+delivered by **FormSubmit**, a free service with no account to create.
+
+1. In the click editor, open **Site settings**, **Contact**. Turn on **Show the message form on
+   the Contact page**, type the address that should receive the messages under **Email address
+   that receives the messages** (it can be different from the one shown on the site), and click
+   **Save**.
+2. After 2 minutes, open the Contact page on the site and send yourself a test message.
+3. FormSubmit emails that address once, asking you to confirm it. Click the button in that
+   email. From then on, messages arrive by email, and replying to one answers the person who
+   sent it. People see your **Message sent** page after sending.
+4. Optional: after you confirm, FormSubmit gives you a code of random letters and numbers.
+   Paste it into **Code from FormSubmit to hide that address** and **Save**, so the address no
+   longer appears in the page's code.
+
+**Ask senders to tick "I'm not a robot"** is on at first, to cut down on spam; turn it off if
+you'd rather people skip that step. To use a different form service (for example Formspree),
+paste the form address it gives you into **Use a different form service instead**. To stop
+the form, turn off **Show the message form on the Contact page**.
 
 ## 11. Visitor counts (10 minutes, optional)
 
 Sign up at **goatcounter.com** (privacy-friendly, no cookies; check that its plans fit a site that
 sells books). Choose a code such as `tepsterstips`, then put it in **Site settings**, **Visitor
 counts**, **GoatCounter code**, and **Save**. You'll see visits, popular pages, and clicks to YouTube and Amazon on your
-GoatCounter dashboard.
+GoatCounter dashboard. **Count visitors** in the same place turns counting off without deleting
+the code.
 
 ## 12. Amazon Author Page (15 minutes)
 
@@ -170,18 +191,40 @@ GoatCounter dashboard.
 
 ## 14. Open the shop (when you're ready)
 
-1. **Payments:** create a **Stripe** account as an individual. Create each product and a
-   **Payment Link** for it (no monthly fee; Stripe takes a fee per sale). Turn on address
-   collection for physical items, limited to the US and Canada.
+The site shows your items and their **Buy** buttons; a store or payment service takes the
+payment and tells you about the order. Each **Buy** button is the link that service gives you
+for the item, and an item can have several (see **How the shop works** in HOW-TO-UPDATE.md).
+
+1. **Pick where people pay.** Fees as of December 2026; check the current terms before you
+   sign up:
+   - **Stripe Payment Links:** no monthly fee; 2.9% + 30¢ per sale; no code needed. Create an
+     account as an individual, then each product and a **Payment Link** for it. For physical
+     items, turn on address collection, limited to the US and Canada.
+   - **Square Payment Links:** no monthly fee; 3.3% + 30¢ per sale. Also offers ready-made Buy
+     buttons.
+   - **Gumroad:** no monthly fee; 10% + 50¢ per sale. It is the seller of record, so it
+     handles sales tax. Good for downloads such as audiobooks.
+   - **Payhip:** a free plan with a 5% fee per sale; it collects and pays US and Canadian
+     sales tax.
+   - **Fourthwall:** no monthly fee; it is the seller of record and delivers downloads.
+   - **Shopify:** a full online store, from $39 a month (Basic); its **Buy Button** can put
+     items on other sites.
+   - **Etsy, PayPal, Ko-fi** and others work the same way: paste the item's link.
+
+   If a service gives you code instead of a link, add a **Code from another service** section
+   to the Shop page and paste it there.
 2. **Sales tax:** Oregon has no state sales tax, but selling to other states or to Canada can
-   create tax obligations once sales pass certain levels. **Stripe Tax** can calculate it
-   automatically for a per-sale fee. Ask a tax professional what applies to you.
-3. **Merch and prints:** a print-on-demand company (for example Printful or Printify) can make
-   and ship items as they're ordered, so you hold no stock.
+   create tax obligations once sales pass certain levels. With Stripe, **Stripe Tax** can
+   calculate it automatically (0.5% of each sale on its basic plan). Ask a tax professional
+   what applies to you.
+3. **Merch and prints:** a print-on-demand company (for example Printful, which has no monthly
+   fee: you pay for each item as it's made) can make and ship items as they're ordered, so
+   you hold no stock.
 4. **Audiobooks:** if you publish through ACX (Audible), choose **non-exclusive** distribution if
    you want to sell audiobooks yourself. Exclusive distribution doesn't allow it.
 5. **Ebooks:** while they're in KDP Select (Kindle Unlimited), don't sell the ebook editions here.
-6. Add products in the click editor (**Shop items**, **New shop item**). Then open **Settings**,
+6. Add products in the click editor (**Shop items**, **New shop item**), with a **Buy
+   buttons** line for each place to buy. Then open **Settings**,
    **Policy pages**, **Shipping, returns and refunds**, fill in everything in [square
    brackets], empty the **Reminder box at the top**, and **Save**. Finally, in **Site
    settings**, **Shop**, turn on **Shop is open** and **Save**.
