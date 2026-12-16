@@ -408,10 +408,13 @@ content:
     label: Menu (top and bottom of every page)
     type: file
     path: _data/menu.yml
-    list: true
+    list:
+      collapsible:
+        collapsed: false
+        summary: "{fields.title} ({fields.url})"
     fields:
       - { name: title, type: string, label: Words in the menu, required: true }
-      - { name: url, type: string, label: Where it goes, required: true, description: "A page on this site, e.g. /about/ . A new page made under More pages is /its-file-name/ ." }
+      - { name: url, type: string, label: Where it goes, required: true, description: "A page on this site, e.g. /about/ . A page you made under More pages uses its name in small letters with dashes: a page named Speaking Events is /speaking-events/ ." }
 
   - name: books
     label: Books
@@ -483,26 +486,35 @@ content:
         label: Hand-picked videos (the first one shows big)
         type: file
         path: _data/featured_videos.yml
-        list: true
+        list:
+          collapsible:
+            collapsed: false
+            summary: "{fields.title}"
         fields:
           - { name: id, type: string, label: YouTube video id, required: true, description: The 11 letters after v= in the video's link. }
           - { name: title, type: string, label: Title, required: true }
-          - { name: thumbnail, type: string, label: Picture link, description: "https://i.ytimg.com/vi/VIDEO-ID/maxresdefault.jpg (use hqdefault.jpg if the picture is gray)" }
+          - { name: thumbnail, type: string, label: Picture link (optional), description: "Leave empty to use YouTube's own picture. For a sharper one: https://i.ytimg.com/vi/VIDEO-ID/maxresdefault.jpg (use hqdefault.jpg if the picture is gray)" }
       - name: playlists
         label: Playlists
         type: file
         path: _data/playlists.yml
-        list: true
+        list:
+          collapsible:
+            collapsed: false
+            summary: "{fields.title}"
         fields:
           - { name: id, type: string, label: Playlist id, required: true, description: The part after list= in the playlist's link. }
           - { name: title, type: string, label: Title, required: true }
           - { name: description, type: text, label: Description }
-          - { name: thumbnail, type: string, label: Picture link }
+          - { name: thumbnail, type: string, label: Picture link, required: true, description: "The picture of one video in the playlist: https://i.ytimg.com/vi/VIDEO-ID/hqdefault.jpg (VIDEO-ID is the 11 letters after v= in that video's link)" }
       - name: channel-topics
         label: Channel topics
         type: file
         path: _data/channel_topics.yml
-        list: true
+        list:
+          collapsible:
+            collapsed: false
+            summary: "{fields.title}"
         fields:
           - { name: title, type: string, label: Title, required: true }
           - { name: text, type: text, label: Text }

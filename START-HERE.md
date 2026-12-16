@@ -29,8 +29,8 @@ several years ahead. The site is public, so Google and other search engines can 
    lists the drafts and a few questions only you can answer.
 2. **Set up your accounts** with [owner-guide/SETUP-CHECKLIST.md](owner-guide/SETUP-CHECKLIST.md).
    It goes step by step: your GitHub account, your Porkbun account (where your web address
-   lives), moving the site and the address into your accounts, your email, the newsletter, and
-   so on. Do them in order; each step says how long it takes, and each has a ready-made AI
+   lives), joining the shared group that owns the site, opening the click editor, moving the
+   address into your Porkbun account, your email, the newsletter, and so on. Do them in order; each step says how long it takes, and each has a ready-made AI
    prompt if you get stuck.
 3. **Learn the update routine** in [owner-guide/HOW-TO-UPDATE.md](owner-guide/HOW-TO-UPDATE.md):
    mostly in the click editor (Pages CMS), plus how to work with an AI assistant for anything

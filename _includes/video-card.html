@@ -4,7 +4,7 @@
 {%- endcomment -%}
 {%- assign v = include.video -%}
 {%- if include.size == "big" -%}{%- assign thumb = v.thumbnail_large | default: v.thumbnail -%}{%- else -%}{%- assign thumb = v.thumbnail -%}{%- endif -%}
-{%- unless thumb -%}{%- assign thumb = "https://i.ytimg.com/vi/" | append: v.id | append: "/hqdefault.jpg" -%}{%- endunless -%}
+{%- if thumb == nil or thumb == "" -%}{%- assign thumb = "https://i.ytimg.com/vi/" | append: v.id | append: "/hqdefault.jpg" -%}{%- endif -%}
 {%- if v.playlist -%}{%- assign href = "https://www.youtube.com/playlist?list=" | append: v.id -%}{%- elsif v.url -%}{%- assign href = v.url -%}{%- else -%}{%- assign href = "https://www.youtube.com/watch?v=" | append: v.id -%}{%- endif -%}
 <article class="video-card{% if include.size == 'big' %} video-card-big{% endif %}">
   <a class="video-link" href="{{ href }}" rel="noopener" data-track="youtube-video-{{ v.id }}">

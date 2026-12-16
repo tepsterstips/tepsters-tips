@@ -33,7 +33,7 @@ Before creating new accounts, protect the email that controls them.
 
 The free plan is all you need.
 
-## 3. Join the group that owns the site, and switch on the editor (10 minutes)
+## 3. Join the group that owns the site, and open the editor (10 minutes)
 
 The site lives in a free GitHub **organization** called **tepsterstips** (a shared account that
 several people can own). You and the person who built the site are both owners, so either of
@@ -44,17 +44,19 @@ you can manage it and neither needs the other's permission.
 2. You can now edit every file of the site at **github.com/tepsterstips/tepsters-tips** and
    change its settings.
 
-**Then switch on the click editor, Pages CMS (5 minutes).**
+**Then open the click editor, Pages CMS (2 minutes).**
 
 Pages CMS is a free editor where you change the site by clicking: words, pictures, sections,
-the menu, books, videos, colors and fonts. It only needs switching on once, by an owner of the
-**tepsterstips** organization. If it's already on, skip to the last point.
+the menu, books, videos, colors and fonts. It's already switched on for your site; you only
+sign in.
 
-1. Go to **app.pagescms.org** and click **Sign in with GitHub**. Allow it when GitHub asks.
-2. When it asks to install the Pages CMS app, choose the **tepsterstips** organization and
-   **Only select repositories**, then **tepsters-tips**, and click **Install**.
-3. Open **tepsterstips / tepsters-tips**. You'll see **Pages**, **Theme**, **Menu**, **Books**
+1. Go to **app.pagescms.org** and click **Sign in with GitHub**. The first time, GitHub asks
+   whether Pages CMS may use your account: click the green **Authorize** button.
+2. Open **tepsterstips / tepsters-tips**. You'll see **Pages**, **Theme**, **Menu**, **Books**
    and more in the left menu. HOW-TO-UPDATE.md explains each one.
+
+If **tepsters-tips** isn't in the list, you haven't joined the group yet: do point 1 above,
+then reload the page.
 
 ## 4. Your web address: tepsterstips.com (nothing to buy)
 

@@ -11,8 +11,8 @@ Everything is done in your web browser. No software to install. There are two wa
 
 **Open it:** go to **app.pagescms.org**, click **Sign in with GitHub**, and open
 **tepsterstips / tepsters-tips**. It only opens for GitHub accounts that are owners or editors
-of the site, so a visitor to the website can't get in. (The first time, it needs to be switched
-on once; see step 3 of SETUP-CHECKLIST.md.)
+of the site, so a visitor to the website can't get in. (It's already switched on. If you can't
+see the site there, do step 3 of SETUP-CHECKLIST.md first.)
 
 **What's in the left menu:**
 
@@ -24,35 +24,60 @@ on once; see step 3 of SETUP-CHECKLIST.md.)
   channel topics), **Shop items**.
 
 **Change a page:** open it under **Pages**. Each page is a list of **sections** from top to
-bottom (a banner, a featured book, videos, text, cards, a picture and so on).
+bottom (a banner, a featured book, videos, text, cards, a picture and so on). Each section shows
+its number and heading, with a gray tag saying what kind it is.
 
 - Click a section to open it and change its words, pictures, buttons or background.
 - **Add a section:** click **Add item** at the bottom of the list. A new, empty numbered
-  section appears; click it and choose the kind from the list (banner, text, quote, picture
-  and so on), then fill it in.
-- **Move a section:** drag it up or down by its handle.
-- **Delete a section:** use its delete button. To take it off the page for now without losing
-  it, turn on **Hide this section** instead.
-- Click **Save**. The site updates in 1-2 minutes; reload it (Ctrl+F5) to see the change.
+  section appears; click it, pick a kind under **Choose a content block** (Text, Quote, Big
+  picture, Cards with icons and so on), then fill it in.
+- **Move a section:** drag it up or down by the dotted handle on its left.
+- **Delete a section:** click its **trash can** icon. To take it off the page for now without
+  losing it, turn on **Hide this section** instead. (The small **x** beside the gray tag empties
+  the section so you can pick a different kind; you won't often need it.)
+- Click **Save** at the top right. The site updates in 1-2 minutes. Reload the page to see the
+  change: **Ctrl+F5** on Windows, **Cmd+Shift+R** on a Mac.
 
-**Make a new page:** **Pages**, **More pages (make your own)**, **New page**. Give it a name,
-add sections and click **Create entry**. Its address is `/its-file-name/` (for a page named "Speaking", that's
-`www.tepsterstips.com/speaking/`). To put it in the menu, open **Menu** and add a line with the
-page's name and that address.
+**Make a new page:** **Pages**, **More pages (make your own)**, **New page**. Fill in **Page
+name**, add sections (start with **Page title**, so the page has a heading at the top), and
+click **Create entry**. The page's address is its name in small letters with dashes: a page
+named "Speaking Events" is `www.tepsterstips.com/speaking-events/`. To put it in the menu, open
+**Menu**, click **Add item**, and fill in the words and that address. To rename, copy or delete
+a page you made, use the **⋮** button next to it in the **More pages** list.
 
-**Pictures:** in any picture box click to choose one, or upload a new one from your computer.
-Photos look best around 1200-1600 pixels wide. Always fill in the box that describes the
-picture, for people who can't see it.
+**Pictures:** every picture box has two buttons: **Select** picks a picture already on the
+site, **Upload** adds a new one from your computer. Photos look best around 1200-1600 pixels
+wide. Always fill in the box that describes the picture, for people who can't see it.
+
+**Common jobs:**
+
+- **Colors, fonts or text size:** **Theme**, pick from the lists, **Save**.
+- **Reorder or change the menu:** **Menu**, drag the lines, change the words, **Save**.
+- **Add a book:** **Books**, **New book**, fill it in (upload the cover under **Front cover**),
+  then **Create entry**. To show it on the home page, turn on **Featured book** for it and turn
+  it off for the old one.
+- **Change a book cover or description:** **Books**, click **Edit** next to the book.
+- **Feature a different video:** **Videos**, **Hand-picked videos**. The first one shows big;
+  drag a video to the top to make it the big one. **Add item** adds a video: paste the 11
+  letters after `v=` in its YouTube link, and its title.
+- **Write an article or post a newsletter issue:** **Articles and newsletters**, **New
+  article**. For a newsletter issue, choose **Newsletter issue** under **Kind**.
+- **Add a shop item:** **Shop items**, **New shop item**.
+
+**Not in the editor:** the site's email address, newsletter and contact-form links, visitor
+counts, Amazon links and opening the shop live in one settings file, `_config.yml`. Change
+those on github.com (next section); SETUP-CHECKLIST.md steps 7-14 say exactly what to put.
 
 **Changed your mind before saving?** The editor remembers unsaved changes in your browser and
 shows a **Draft** button next to **Save**. Click **Draft**, then **Discard**, to throw them
 away. Nothing reaches the website until you click **Save**.
 
-**Undo a mistake after saving:** every save is kept in the site's history. The clock button
-next to **Save** lists every save of the page you have open; click one to see on github.com
-exactly what changed (red was taken out, green was put in). To go back, open the file on
-github.com, click **History**, open the earlier version and copy it back (see "If something
-goes wrong" below), or ask your AI assistant to help.
+**Undo a mistake after saving:** for a small one, change it back in the editor and save again.
+Every save is also kept in the site's history: the clock button next to **Save** lists every
+save of the page you have open; click one to see on github.com exactly what changed (red was
+taken out, green was put in). To put a whole earlier version back, open the file on github.com,
+click **History**, open the earlier version and copy it back (see "If something goes wrong"
+below), or ask your AI assistant to help.
 
 **Good to know:** the editor rewrites the file it saves without the `#` notes some files have.
 That doesn't change how the site works.
@@ -67,7 +92,7 @@ That doesn't change how the site works.
 3. Click the **pencil icon** (Edit this file), select everything in the box (Ctrl+A), and paste
    the complete new version your assistant gave you.
 4. Click **Commit changes**, add a short note (for example "Add new book"), and confirm.
-5. Wait 1-2 minutes, then reload your site (Ctrl+F5). The **Actions** tab shows a green check
+5. Wait 1-2 minutes, then reload your site (Ctrl+F5, or Cmd+Shift+R on a Mac). The **Actions** tab shows a green check
    when the update is published.
 
 **To add a picture:** open the folder `assets/images`, click **Add file**, then **Upload files**,
@@ -115,8 +140,8 @@ prompt, fill in the blanks, and paste it into a new chat.
 
 ### Any setup step
 
-> I'm setting up accounts for my website. I'm not a programmer and I use a Windows computer
-> with ___ (Chrome, Edge...). Here is the step from my setup checklist: [paste the whole step
+> I'm setting up accounts for my website. I'm not a programmer and I use a ___ (Windows or
+> Mac) computer with ___ (Chrome, Edge, Safari...). Here is the step from my setup checklist: [paste the whole step
 > from SETUP-CHECKLIST.md]. Walk me through it one action at a time. After each action, wait
 > for me to say "done" or to describe what I see. Screens may have changed since you learned
 > about them, so if I describe something different, help me from what I see. Never ask me for
@@ -141,6 +166,16 @@ prompt, fill in the blanks, and paste it into a new chat.
 > click Join; (2) open github.com/tepsterstips/tepsters-tips and show me where the files are,
 > without changing anything yet. Never ask me for a password or code.
 
+### Open the click editor (checklist step 3)
+
+> My website is a Jekyll site on GitHub (repository `tepsterstips/tepsters-tips`, owned by a
+> GitHub organization I'm an owner of). It's set up to be edited with Pages CMS at
+> app.pagescms.org, and the Pages CMS app is already installed on the organization. Walk me
+> through one action at a time: (1) go to app.pagescms.org and click Sign in with GitHub, and
+> authorize it when GitHub asks; (2) open tepsterstips / tepsters-tips and show me the Pages
+> list, without saving anything yet. If the repository isn't listed, help me accept my
+> invitation to the `tepsterstips` organization first. Never ask me for a password or code.
+
 ### Create my Porkbun account (checklist step 5)
 
 > My web address, tepsterstips.com, is registered at Porkbun (a domain company) and paid
@@ -164,23 +199,14 @@ prompt, fill in the blanks, and paste it into a new chat.
 > website: tell me not to change or delete them. Never ask me for a password, code or card
 > number.
 
-### Switch on the click editor (checklist step 3)
-
-> My website is a Jekyll site on GitHub (repository `tepsterstips/tepsters-tips`, owned by a
-> GitHub organization I'm an owner of). I want to edit it with Pages CMS at app.pagescms.org.
-> Walk me through one action at a time: (1) go to app.pagescms.org and click Sign in with
-> GitHub; (2) when it asks, install the Pages CMS GitHub app on the `tepsterstips`
-> organization, for the `tepsters-tips` repository only; (3) open the repository in Pages CMS
-> and show me the Pages list, without saving anything yet. Never ask me for a password or code.
-
 ### Set up email at my web address (checklist step 7)
 
 > I own tepsterstips.com at Porkbun. I'd like an email address like hello@tepsterstips.com.
 > Compare these for me in plain words, with current prices if you know them (tell me to check
 > each company's pricing page): Porkbun's free email forwarding to my Gmail, Google Workspace,
 > Microsoft 365, Zoho Mail. Then, for the one I pick, walk me through it one action at a time,
-> including which DNS records to add in Porkbun. Don't change or delete the A, CNAME or
-> `_github-pages-challenge` records, which keep my website working. Never ask me for a
+> including which DNS records to add in Porkbun. Don't change or delete the A or CNAME
+> records, which keep my website working. Never ask me for a
 > password or code.
 
 ---
@@ -188,7 +214,9 @@ prompt, fill in the blanks, and paste it into a new chat.
 ## Ready-made prompts
 
 Copy a prompt, fill in the blanks, and paste it into ChatGPT, Gemini or another assistant
-**after** pasting `AI-INSTRUCTIONS.md`.
+**after** pasting `AI-INSTRUCTIONS.md`. For books, videos, articles, newsletter issues and shop
+items, the click editor is the easy way (see **Common jobs** above); use these prompts when you'd
+like help writing the words, or for something the editor doesn't cover.
 
 ### Start of every conversation
 
