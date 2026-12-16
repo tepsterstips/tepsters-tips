@@ -1,16 +1,19 @@
 ---
 layout: sections
-description: >-
-  Engineer, author and lifelong question-asker Tom Pearson explores science, human
-  history, health and hands-on DIY on Tepsters Tips, and writes books about the
-  lessons life teaches along the way.
 body_class: home
+description: >-
+  Engineer, author and lifelong question-asker Tom Pearson explores science,
+  human history, health and hands-on DIY on Tepsters Tips, and writes books
+  about the lessons life teaches along the way. 
 sections:
-  - type: big_header
-    eyebrow: Science Meets Curiosity
+  - eyebrow: Science Meets Curiosity
     title: Curious minds
     title_accent: welcome.
-    lead: "I'm Tom Pearson: engineer, author and lifelong question-asker. On Tepsters Tips I explore how the world works, from the first humans' journey out of Africa to tracking down what's really wrong with a car, and I write about the lessons life teaches along the way."
+    lead: >-
+      I'm Tom Pearson: engineer, author and lifelong question-asker. On Tepsters
+      Tips I explore how the world works, from the first humans' journey out of
+      Africa to tracking down what's really wrong with a car, and I write about
+      the lessons life teaches along the way.
     buttons:
       - label: Get the new book
         link: /books/20-things-i-wish-someone-had-told-me/
@@ -22,14 +25,18 @@ sections:
         icon: youtube
     side: latest_video
     video_label: Latest video
-  - type: featured_book
-    background: cream
-    eyebrow: The new book
+    hide: false
+    type: big_header
+  - eyebrow: The new book
+    show_release_date: false
     description: short
     link_label: Read more about the book
     show_quote: true
-  - type: videos
-    eyebrow: From the channel
+    background: cream
+    space_above: normal
+    hide: false
+    type: featured_book
+  - eyebrow: From the channel
     heading: More to watch
     link_label: All videos
     link_url: /videos/
@@ -37,21 +44,37 @@ sections:
     big_label: Hand-picked
     side_videos: latest
     count: 3
-  - type: books
-    background: cream
-    eyebrow: Books & shop
+    show_playlists: false
+    show_shorts: false
+    background: plain
+    space_above: normal
+    hide: false
+    type: videos
+  - eyebrow: Books & shop
     heading: Books by Tom
     link_label: Visit the shop
     link_url: /shop/
+    leave_out_featured: false
     show_shop_products: true
-    note_while_shop_closed: "Coming soon to the shop: Tepsters Tips merch, art prints and bookmarks, and audiobook editions."
-  - type: picture_and_text
-    picture: /assets/images/tom-pearson.jpg
+    note_while_shop_closed: >-
+      Coming soon to the shop: Tepsters Tips merch, art prints and bookmarks,
+      and audiobook editions.
+    show_amazon_note: false
+    background: cream
+    space_above: normal
+    hide: false
+    type: books
+  - picture: /assets/images/tom-pearson.jpg
     picture_alt: Tom Pearson smiling, wearing glasses and a navy fleece jacket.
     eyebrow: A bit about me
     heading: Hi, I'm Tom.
-    text: |-
-      I grew up on a farm in Indiana, taking apart motors, toasters, engines and water pumps to see how they worked. That curiosity became a 35-year career as a manufacturing and process engineer in the computer industry, at Intel and HP, helping turn complex technical ideas into real products, from personal computers to smart watches.
+    text: >-
+      I grew up on a farm in Indiana, taking apart motors, toasters, engines and
+      water pumps to see how they worked. That curiosity became a 35-year career
+      as a manufacturing and process engineer in the computer industry, at Intel
+      and HP, helping turn complex technical ideas into real products, from
+      personal computers to smart watches.
+
 
       These days I'm still asking how things work, and sharing what I find.
     stats:
@@ -66,7 +89,13 @@ sections:
         link: /about/
         style: secondary
         icon: arrow
-  - type: newsletter
-  - type: social_links
-    eyebrow: Find me on
+    background: plain
+    space_above: normal
+    hide: false
+    type: picture_and_text
+  - hide: false
+    type: newsletter
+  - eyebrow: Find me on
+    hide: false
+    type: social_links
 ---
