@@ -83,7 +83,6 @@ shop:
   #         through their payment links. Also shows the shop policies link.
   enabled: false
   ships_to: the United States and Canada
-  sells_from: Oregon, United States
 
 # --- Amazon ----------------------------------------------------------
 amazon:
@@ -140,6 +139,9 @@ collections:
   products:
     output: true
     permalink: /shop/:name/
+  # Old addresses that forward to new ones (Pages CMS > Redirects).
+  redirects:
+    output: true
 
 defaults:
   # image = the picture shown when a page is shared on social media or in messages
@@ -151,6 +153,8 @@ defaults:
     values: { layout: product }
   - scope: { path: "", type: posts }
     values: { layout: post }
+  - scope: { path: "", type: redirects }
+    values: { layout: redirect, sitemap: false }
   # New pages made in Pages CMS ("More pages") live in the pages folder and
   # get the address /their-file-name/ .
   - scope: { path: "pages" }

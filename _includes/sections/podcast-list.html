@@ -1,0 +1,19 @@
+{%- comment -%} Podcast episodes from "Podcast episodes" in the editor. {%- endcomment -%}
+{%- assign pl = include.sec -%}
+{%- assign pl_count = pl.count | default: 100 -%}
+{%- if site.data.podcast.size > 0 or pl.empty_text and pl.empty_text != "" %}
+<section class="section{{ include.bg }}{{ include.top }}"{% if pl.heading and pl.heading != "" %} aria-labelledby="{{ include.sid }}"{% endif %}>
+  <div class="wrap"><div class="search-wrap">
+    {% include sections/head.html sec=pl sid=include.sid %}
+    {%- if site.data.podcast.size > 0 %}
+    <ul class="post-list">
+      {%- for ep in site.data.podcast limit: pl_count %}
+      <li><h2><a href="{{ ep.url }}" rel="noopener" data-track="podcast-{{ forloop.index }}">{{ ep.title }}</a></h2><p class="post-date">{{ ep.date | date: "%B %-d, %Y" }}</p><p>{{ ep.description }}</p></li>
+      {%- endfor %}
+    </ul>
+    {%- else %}
+    <p>{{ pl.empty_text }}</p>
+    {%- endif %}
+  </div></div>
+</section>
+{%- endif %}

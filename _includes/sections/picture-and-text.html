@@ -1,8 +1,8 @@
 {%- assign pt = include.sec -%}
 <section class="section{{ include.bg }}{{ include.top }}" aria-labelledby="{{ include.sid }}">
-  <div class="wrap about-teaser">
+  <div class="wrap about-teaser{% if pt.picture_side == 'right' %} flip{% endif %}">
     {%- if pt.picture and pt.picture != "" %}
-    <img class="portrait" src="{{ pt.picture | relative_url }}" alt="{{ pt.picture_alt }}" loading="lazy">
+    <img class="portrait{% if pt.picture_shape == 'round' %} shape-round{% elsif pt.picture_shape == 'square' %} shape-square{% endif %}" src="{{ pt.picture | relative_url }}" alt="{{ pt.picture_alt }}" loading="lazy">
     {%- endif %}
     <div>
       {%- if pt.eyebrow and pt.eyebrow != "" %}
@@ -14,7 +14,7 @@
       <ul class="stats">
         {%- for st in pt.stats %}
         {%- if st.number == "auto" %}
-        <li><span class="stat-num">{{ site.books.size }}</span><span class="stat-label">{% if site.books.size == 1 %}book{% else %}books{% endif %} published</span></li>
+        <li><span class="stat-num">{{ site.books.size }}</span>{%- capture st_auto %}{% if site.books.size == 1 %}book{% else %}books{% endif %} published{% endcapture %}<span class="stat-label">{{ st.label | default: st_auto }}</span></li>
         {%- else %}
         <li><span class="stat-num">{{ st.number }}</span><span class="stat-label">{{ st.label }}</span></li>
         {%- endif %}

@@ -1,36 +1,52 @@
+{%- assign hf = site.data.header_footer -%}
+{%- assign ft = hf.footer -%}
+{%- assign logo_src = hf.logo.picture | default: "/assets/images/logo-badge.png" -%}
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div class="footer-brand">
       <a class="brand brand-footer" href="{{ '/' | relative_url }}">
-        <img class="brand-badge" src="{{ '/assets/images/logo-badge.png' | relative_url }}" alt="" width="48" height="48" loading="lazy">
+        <img class="brand-badge{% if hf.logo.shape == 'as_is' %} logo-as-is{% endif %}" src="{{ logo_src | relative_url }}" alt="" width="48" height="48" loading="lazy">
         <span class="brand-text">
           <span class="brand-name">{{ site.title }}</span>
           <span class="brand-tag">{{ site.tagline }}</span>
         </span>
       </a>
-      <p class="footer-line">Never stop asking questions.</p>
+      {%- assign ft_line = ft.line | default: "" -%}
+      {%- if ft == nil %}{% assign ft_line = "Never stop asking questions." %}{% endif %}
+      {%- if ft_line != "" %}
+      <p class="footer-line">{{ ft_line }}</p>
+      {%- endif %}
+      {%- unless ft.show_social_links == false %}
       {% include social-links.html %}
-      {%- if site.contact.email and site.contact.email != "" %}
+      {%- endunless %}
+      {%- if site.contact.email and site.contact.email != "" and ft.show_email != false %}
       <p class="footer-email">{% include icon.html name="mail" %}<a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></p>
       {%- endif %}
     </div>
 
-    <nav class="footer-col" aria-label="Explore">
-      <h2 class="footer-heading">Explore</h2>
+    <nav class="footer-col" aria-label="{{ ft.explore_heading | default: 'Explore' }}">
+      <h2 class="footer-heading">{{ ft.explore_heading | default: "Explore" }}</h2>
       <ul>
         {%- assign menu_items = site.data.menu | default: site.navigation %}
         {%- for item in menu_items %}
         <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
         {%- endfor %}
+        {%- for item in ft.extra_links %}
+        <li><a href="{% include sections/link.html url=item.url %}">{{ item.title }}</a></li>
+        {%- endfor %}
+        {%- unless ft.show_newsletter_link == false %}
         <li><a href="{{ '/newsletter/' | relative_url }}">Newsletter</a></li>
-        {%- if site.posts.size > 0 %}<li><a href="{{ '/articles/' | relative_url }}">Articles</a></li>{% endif %}
-        {%- if site.data.podcast.size > 0 %}<li><a href="{{ '/podcast/' | relative_url }}">Podcast</a></li>{% endif %}
+        {%- endunless %}
+        {%- if site.posts.size > 0 and ft.show_articles_link != false %}<li><a href="{{ '/articles/' | relative_url }}">Articles</a></li>{% endif %}
+        {%- if site.data.podcast.size > 0 and ft.show_podcast_link != false %}<li><a href="{{ '/podcast/' | relative_url }}">Podcast</a></li>{% endif %}
+        {%- unless ft.show_search_link == false %}
         <li><a href="{{ '/search/' | relative_url }}">Search</a></li>
+        {%- endunless %}
       </ul>
     </nav>
 
     <nav class="footer-col" aria-label="Policies">
-      <h2 class="footer-heading">The fine print</h2>
+      <h2 class="footer-heading">{{ ft.fine_print_heading | default: "The fine print" }}</h2>
       <ul>
         <li><a href="{{ '/privacy/' | relative_url }}">Privacy policy</a></li>
         <li><a href="{{ '/cookies/' | relative_url }}">Cookie notice</a></li>
@@ -43,10 +59,15 @@
   </div>
 
   <div class="wrap footer-bottom">
-    <p>&copy; {{ site.time | date: '%Y' }} {{ site.author_name }}. All rights reserved.</p>
-    {%- if site.amazon.associates %}
-    <p class="footer-disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
+    {%- assign ft_year = site.time | date: '%Y' -%}
+    {%- if ft.copyright and ft.copyright != "" %}
+    <p>{{ ft.copyright | replace: "[year]", ft_year | replace: "[name]", site.author_name }}</p>
+    {%- else %}
+    <p>&copy; {{ ft_year }} {{ site.author_name }}. All rights reserved.</p>
     {%- endif %}
-    <a class="back-to-top" href="#top">{% include icon.html name="up" %}<span>Back to top</span></a>
+    {%- if site.amazon.associates %}
+    <p class="footer-disclosure">{{ site.data.words.amazon_disclosure | default: "As an Amazon Associate I earn from qualifying purchases." }}</p>
+    {%- endif %}
+    <a class="back-to-top" href="#top">{% include icon.html name="up" %}<span>{{ ft.back_to_top | default: "Back to top" }}</span></a>
   </div>
 </footer>

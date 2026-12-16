@@ -1,0 +1,35 @@
+{%- comment -%}
+  Events and appearances, soonest first. Past events drop off by themselves:
+  when the site is rebuilt, and in the visitor's browser on the day after.
+{%- endcomment -%}
+{%- assign ev = include.sec -%}
+{%- assign ev_today = site.time | date: "%Y-%m-%d" -%}
+{%- assign ev_items = ev.items | sort: "date" -%}
+{%- assign ev_shown = 0 -%}
+<section class="section{{ include.bg }}{{ include.top }}"{% if ev.heading and ev.heading != "" %} aria-labelledby="{{ include.sid }}"{% endif %} data-events{% if ev.show_past %} data-show-past{% endif %}>
+  <div class="wrap">
+    {% include sections/head.html sec=ev sid=include.sid %}
+    {% include sections/intro.html text=ev.intro %}
+    <ul class="event-list">
+      {%- for e in ev_items %}
+      {%- assign e_day = e.date | date: "%Y-%m-%d" -%}
+      {%- assign e_last = e.end_date | default: e.date | date: "%Y-%m-%d" -%}
+      {%- if e_day != "" and e_last >= ev_today or ev.show_past %}
+      {%- assign ev_shown = ev_shown | plus: 1 %}
+      <li class="event-card" data-event-end="{{ e_last }}">
+        <span class="event-date"><span class="event-month">{{ e.date | date: "%b" }}</span><span class="event-day">{{ e.date | date: "%-d" }}</span><span class="event-year">{{ e.date | date: "%Y" }}</span></span>
+        <div>
+          <h3>{{ e.title }}</h3>
+          {%- capture e_meta %}{% if e.time and e.time != "" %}{{ e.time }}{% endif %}{% if e.place and e.place != "" %}{% if e.time and e.time != "" %} &middot; {% endif %}{{ e.place }}{% endif %}{% endcapture %}
+          {%- assign e_meta = e_meta | strip %}
+          {%- if e_meta != "" %}<p class="event-meta">{{ e_meta }}</p>{% endif %}
+          {%- if e.text and e.text != "" %}<div class="event-text">{{ e.text | markdownify }}</div>{% endif %}
+          {%- if e.link and e.link != "" %}<p class="spaced-top"><a class="btn btn-secondary btn-small" href="{% include sections/link.html url=e.link %}"{% assign el_first = e.link | slice: 0 %}{% if el_first != "/" %} rel="noopener"{% endif %}>{{ e.link_label | default: "Details" }}</a></p>{% endif %}
+        </div>
+      </li>
+      {%- endif %}
+      {%- endfor %}
+    </ul>
+    <p class="events-empty"{% if ev_shown > 0 %} hidden{% endif %}>{{ ev.empty_text | default: "No events are planned right now. Check back soon." }}</p>
+  </div>
+</section>

@@ -1,5 +1,5 @@
 {%- assign tx = include.sec -%}
-<section class="section{{ include.bg }}{{ include.top }}"{% if tx.heading and tx.heading != "" %} aria-labelledby="{{ include.sid }}"{% endif %}>
+<section class="section{{ include.bg }}{{ include.top }}{% if tx.width == 'wide' %} text-wide{% endif %}"{% if tx.heading and tx.heading != "" %} aria-labelledby="{{ include.sid }}"{% endif %}>
   <div class="wrap"><div class="prose">
     {%- if tx.eyebrow and tx.eyebrow != "" %}
     <p class="eyebrow">{{ tx.eyebrow }}</p>{% endif %}
@@ -10,7 +10,7 @@
     {%- if site.amazon.author_page_url and site.amazon.author_page_url != "" %}
     <p><a class="btn btn-secondary" href="{{ site.amazon.author_page_url }}" rel="noopener" data-track="amazon-author-page">{% include icon.html name="amazon" %}<span>{{ site.author_name }}'s Amazon Author Page</span></a></p>
     {%- endif %}
-    {%- if site.amazon.associates %}<p class="small-print">As an Amazon Associate I earn from qualifying purchases.</p>{% endif %}
+    {%- if site.amazon.associates %}<p class="small-print">{{ site.data.words.amazon_disclosure | default: "As an Amazon Associate I earn from qualifying purchases." }}</p>{% endif %}
     {%- endif %}
     {%- if tx.buttons.size > 0 %}
     {% include sections/buttons.html buttons=tx.buttons size="large" %}

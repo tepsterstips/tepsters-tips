@@ -1,0 +1,27 @@
+{%- comment -%} A grid of pictures. {%- endcomment -%}
+{%- assign gl = include.sec -%}
+{%- if gl.pictures.size > 0 %}
+{%- case gl.columns -%}{%- when "2" -%}{%- assign gl_cols = " gallery-2" -%}{%- when "4" -%}{%- assign gl_cols = " gallery-4" -%}{%- else -%}{%- assign gl_cols = "" -%}{%- endcase -%}
+{%- case gl.shape -%}{%- when "square" -%}{%- assign gl_shape = " gallery-square" -%}{%- when "wide" -%}{%- assign gl_shape = " gallery-wide" -%}{%- else -%}{%- assign gl_shape = "" -%}{%- endcase -%}
+<section class="section{{ include.bg }}{{ include.top }}"{% if gl.heading and gl.heading != "" %} aria-labelledby="{{ include.sid }}"{% endif %}>
+  <div class="wrap">
+    {% include sections/head.html sec=gl sid=include.sid %}
+    {% include sections/intro.html text=gl.intro %}
+    <ul class="gallery{{ gl_cols }}{{ gl_shape }}">
+      {%- for pic in gl.pictures %}
+      {%- if pic.picture and pic.picture != "" %}
+      <li>
+        <figure>
+          {%- assign pic_linked = false -%}{%- if pic.link and pic.link != "" %}{% assign pic_linked = true %}{% elsif gl.click_to_enlarge %}{% assign pic_linked = true %}{% endif -%}
+          {%- if pic.link and pic.link != "" %}<a href="{% include sections/link.html url=pic.link %}"{% assign pl_first = pic.link | slice: 0 %}{% if pl_first != "/" %} rel="noopener"{% endif %}>{% elsif gl.click_to_enlarge %}<a href="{{ pic.picture | relative_url }}">{% endif -%}
+          <img src="{{ pic.picture | relative_url }}" alt="{{ pic.alt }}" loading="lazy">
+          {%- if pic_linked %}</a>{% endif %}
+          {%- if pic.caption and pic.caption != "" %}<figcaption>{{ pic.caption }}</figcaption>{% endif %}
+        </figure>
+      </li>
+      {%- endif %}
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}

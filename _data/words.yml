@@ -1,0 +1,80 @@
+newsletter:
+  eyebrow: Newsletter
+  heading: Discover something new.
+  text: Occasional updates about new videos, books, interesting discoveries and upcoming projects. Simple, and never too often.
+  email_label: Email address
+  button: Subscribe
+  small_print: No spam. Unsubscribe any time.
+  link_button: Get the newsletter
+  not_ready_text: The email newsletter is on its way. Until then, the best way to hear about new videos and books is to subscribe on YouTube.
+  not_ready_button: Subscribe on YouTube
+contact:
+  email_title: Email
+  form_heading: Send a message
+  name_label: Your name
+  email_label: Your email
+  email_hint: Only used to reply to you.
+  topic_label: What is it about?
+  topics:
+    - A video
+    - A book
+    - Collaboration or sponsorship
+    - Something else
+  message_label: Message
+  button: Send message
+  coming_soon: A contact form and email address are coming soon. Until then, the best way to reach [author] is a comment on any [channel] video.
+books:
+  buy_on_amazon: Buy on Amazon
+  audiobook: Get the audiobook
+  free_sample: Read a free sample
+  kindle_unlimited: Free to read with Kindle Unlimited
+  about_heading: About the book
+  author_label: Author
+  published_label: Published
+  formats_label: Formats
+  genre_label: Genre
+  back_cover: Back cover
+  watch_heading: Watch on the channel
+  ready_heading: Ready to read [title]?
+amazon_disclosure: As an Amazon Associate I earn from qualifying purchases.
+shop:
+  buy_note: Free shipping to [ships_to]. Secure checkout.
+  coming_soon: Coming soon.
+  featured_in: Featured in
+  featured_label: Featured
+  see_details: See details
+  from_the_video: "From the video:"
+videos:
+  watch_on_youtube: Watch on YouTube
+  latest_shorts: Latest Shorts
+articles:
+  watch_the_video: Watch the video
+search:
+  eyebrow: Search
+  heading: Search the site
+  lead: Find books, videos and pages.
+  placeholder: Try “Audi” or “migration”
+  button: Search
+  hint: Type a word or two, like "Audi", "migration" or "lessons".
+  nothing_found: Nothing found for "[words]". Try a different word.
+  one_result: 1 result for "[words]".
+  many_results: '[count] results for "[words]".'
+  could_not_load: Search could not load. Please try again later.
+embed:
+  notice: This part of the page comes from [site]. It loads only if you choose to show it, and [site] may then set its own cookies.
+  button: Show it
+  open_link: Or open it on [site]
+countdown:
+  days: Days
+  hours: Hours
+  minutes: Minutes
+  seconds: Seconds
+display:
+  text_size: Text size
+  standard: Standard
+  large: Large
+  larger: Larger
+  contrast: Contrast
+  high: High
+  note: Your choice is remembered on this device.
+  done: Done

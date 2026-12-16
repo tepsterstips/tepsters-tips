@@ -1,5 +1,5 @@
 {%- assign cs = include.sec -%}
-{%- unless site.shop.enabled and cs.only_while_shop_closed %}
+{%- unless site.shop.enabled and cs.only_while_shop_closed != false %}
 <section class="section{{ include.bg }}{{ include.top }}" aria-labelledby="{{ include.sid }}">
   <div class="wrap">
     {% include sections/head.html sec=cs sid=include.sid %}

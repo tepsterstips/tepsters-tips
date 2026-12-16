@@ -1,0 +1,33 @@
+{%- comment -%}
+  Something from another site (a map, a podcast player, a sign-up form...).
+  Nothing loads from that site until the visitor clicks, so it sets no cookies
+  before then (the privacy and cookie pages mention this by themselves).
+  Accepts the service's embed code or just the address inside it.
+{%- endcomment -%}
+{%- assign em = include.sec -%}
+{%- assign em_raw = em.code | strip -%}
+{%- if em_raw contains 'src="' -%}{%- assign em_src = em_raw | split: 'src="' -%}{%- assign em_src = em_src[1] | split: '"' | first -%}
+{%- elsif em_raw contains "src='" -%}{%- assign em_src = em_raw | split: "src='" -%}{%- assign em_src = em_src[1] | split: "'" | first -%}
+{%- else -%}{%- assign em_src = em_raw | split: " " | first -%}{%- endif -%}
+{%- assign em_src = em_src | replace: "&amp;", "&" | strip -%}
+{%- assign em_start = em_src | slice: 0, 8 -%}
+{%- if em_start == "https://" %}
+{%- assign em_host = em_src | split: "/" -%}{%- assign em_host = em_host[2] | remove_first: "www." -%}
+{%- case em.height -%}{%- when "short" -%}{%- assign em_h = " embed-short" -%}{%- when "tall" -%}{%- assign em_h = " embed-tall" -%}{%- when "video" -%}{%- assign em_h = " embed-video" -%}{%- else -%}{%- assign em_h = "" -%}{%- endcase -%}
+{%- assign em_name = em.name | default: em_host -%}
+<section class="section{{ include.bg }}{{ include.top }}"{% if em.heading and em.heading != "" %} aria-labelledby="{{ include.sid }}"{% endif %}>
+  <div class="wrap">
+    {% include sections/head.html sec=em sid=include.sid %}
+    {% include sections/intro.html text=em.intro %}
+    <div class="embed-box">
+      <div class="embed-frame{{ em_h }}" data-embed-src="{{ em_src | escape }}" data-embed-title="{{ em.heading | default: em_name | escape }}">
+        <div class="embed-consent">
+          <p>{{ site.data.words.embed.notice | default: "This part of the page comes from [site]. It loads only if you choose to show it, and [site] may then set its own cookies." | replace: "[site]", em_name }}</p>
+          <button class="btn btn-primary" type="button" data-embed-load>{{ site.data.words.embed.button | default: "Show it" }}</button>
+          <a href="{{ em_src | escape }}" rel="noopener">{{ site.data.words.embed.open_link | default: "Or open it on [site]" | replace: "[site]", em_name }}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{%- endif %}

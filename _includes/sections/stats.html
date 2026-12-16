@@ -1,0 +1,20 @@
+{%- comment -%} Big numbers with a few words under each. "auto" counts your books. {%- endcomment -%}
+{%- assign st = include.sec -%}
+{%- if st.items.size > 0 %}
+<section class="section{{ include.bg }}{{ include.top }}"{% if st.heading and st.heading != "" %} aria-labelledby="{{ include.sid }}"{% endif %}>
+  <div class="wrap">
+    {% include sections/head.html sec=st sid=include.sid %}
+    {% include sections/intro.html text=st.intro %}
+    <ul class="stats stats-band">
+      {%- for it in st.items %}
+      {%- if it.number == "auto" %}
+      {%- capture it_auto %}{% if site.books.size == 1 %}book{% else %}books{% endif %} published{% endcapture %}
+      <li><span class="stat-num">{{ site.books.size }}</span><span class="stat-label">{{ it.label | default: it_auto }}</span></li>
+      {%- else %}
+      <li><span class="stat-num">{{ it.number }}</span><span class="stat-label">{{ it.label }}</span></li>
+      {%- endif %}
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}

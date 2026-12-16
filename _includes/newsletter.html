@@ -1,29 +1,37 @@
 {%- comment -%}
   Newsletter sign-up. Shows a form, a link, or (until a service is chosen)
   an invitation to subscribe on YouTube. Settings: newsletter in _config.yml.
+  Words: the section's own (if filled in), else "Words around the site".
 {%- endcomment -%}
+{%- assign nw = site.data.words.newsletter -%}
+{%- assign ns = include.sec -%}
+{%- assign nl_eyebrow = ns.eyebrow | default: nw.eyebrow | default: "Newsletter" -%}
+{%- assign nl_heading = ns.heading | default: nw.heading | default: "Discover something new." -%}
+{%- assign nl_text = ns.text | default: nw.text -%}
 <section class="newsletter{% if include.compact %} newsletter-compact{% endif %}" aria-labelledby="nl-{{ include.id | default: 'main' }}">
   <div class="newsletter-text">
-    <p class="eyebrow">Newsletter</p>
-    <h2 id="nl-{{ include.id | default: 'main' }}">Discover something new.</h2>
-    <p>Occasional updates about new videos, books, interesting discoveries and upcoming projects. Simple, and never too often.</p>
+    {%- if nl_eyebrow != "" %}
+    <p class="eyebrow">{{ nl_eyebrow }}</p>{% endif %}
+    <h2 id="nl-{{ include.id | default: 'main' }}">{{ nl_heading }}</h2>
+    {%- if nl_text and nl_text != "" %}
+    <p>{{ nl_text }}</p>{% endif %}
   </div>
   <div class="newsletter-action">
     {%- if site.newsletter.form_action and site.newsletter.form_action != "" %}
     <form class="nl-form" action="{{ site.newsletter.form_action }}" method="post" target="_blank" data-track-form="newsletter">
-      <label for="nl-email-{{ include.id | default: 'main' }}">Email address</label>
+      <label for="nl-email-{{ include.id | default: 'main' }}">{{ nw.email_label | default: "Email address" }}</label>
       <div class="nl-row">
         <input id="nl-email-{{ include.id | default: 'main' }}" type="email" name="{{ site.newsletter.email_field | default: 'email' }}" autocomplete="email" required>
-        <button class="btn btn-primary" type="submit">Subscribe</button>
+        <button class="btn btn-primary" type="submit">{{ nw.button | default: "Subscribe" }}</button>
       </div>
-      <p class="nl-small">No spam. Unsubscribe any time. See the <a href="{{ '/privacy/' | relative_url }}">privacy policy</a>.</p>
+      <p class="nl-small">{{ nw.small_print | default: "No spam. Unsubscribe any time." }} See the <a href="{{ '/privacy/' | relative_url }}">privacy policy</a>.</p>
     </form>
     {%- elsif site.newsletter.signup_url and site.newsletter.signup_url != "" %}
-    <a class="btn btn-primary btn-large" href="{{ site.newsletter.signup_url }}" rel="noopener" data-track="newsletter-signup">{% include icon.html name="mail" %}<span>Get the newsletter</span></a>
-    <p class="nl-small">No spam. Unsubscribe any time.</p>
+    <a class="btn btn-primary btn-large" href="{{ site.newsletter.signup_url }}" rel="noopener" data-track="newsletter-signup">{% include icon.html name="mail" %}<span>{{ nw.link_button | default: "Get the newsletter" }}</span></a>
+    <p class="nl-small">{{ nw.small_print | default: "No spam. Unsubscribe any time." }}</p>
     {%- else %}
-    <p class="nl-soon">The email newsletter is on its way. Until then, the best way to hear about new videos and books is to subscribe on YouTube.</p>
-    <a class="btn btn-subscribe btn-large" href="{{ site.youtube.subscribe_url }}" rel="noopener" data-track="subscribe-newsletter">{% include icon.html name="youtube" %}<span>Subscribe on YouTube</span></a>
+    <p class="nl-soon">{{ nw.not_ready_text | default: "The email newsletter is on its way. Until then, the best way to hear about new videos and books is to subscribe on YouTube." }}</p>
+    <a class="btn btn-subscribe btn-large" href="{{ site.youtube.subscribe_url }}" rel="noopener" data-track="subscribe-newsletter">{% include icon.html name="youtube" %}<span>{{ nw.not_ready_button | default: "Subscribe on YouTube" }}</span></a>
     {%- endif %}
   </div>
 </section>

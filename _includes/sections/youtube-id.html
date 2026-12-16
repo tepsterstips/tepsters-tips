@@ -1,0 +1,13 @@
+{%- comment -%}
+  Turns a YouTube link (watch?v=, youtu.be/, /shorts/, /live/, /embed/) or a bare
+  11-letter id into the id. Use: {% capture vid %}{% include sections/youtube-id.html value=x %}{% endcapture %}
+{%- endcomment -%}
+{%- assign yv = include.value | strip -%}
+{%- if yv contains "v=" -%}{%- assign yv = yv | split: "v=" | last | split: "&" | first -%}
+{%- elsif yv contains "youtu.be/" -%}{%- assign yv = yv | split: "youtu.be/" | last -%}
+{%- elsif yv contains "/shorts/" -%}{%- assign yv = yv | split: "/shorts/" | last -%}
+{%- elsif yv contains "/live/" -%}{%- assign yv = yv | split: "/live/" | last -%}
+{%- elsif yv contains "/embed/" -%}{%- assign yv = yv | split: "/embed/" | last -%}
+{%- endif -%}
+{%- assign yv = yv | split: "?" | first | split: "#" | first | split: "/" | first -%}
+{{- yv -}}

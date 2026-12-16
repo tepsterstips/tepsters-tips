@@ -5,18 +5,20 @@ permalink: /search/
 sitemap: false
 layout: bare
 ---
+{%- assign sw = site.data.words.search -%}
 <header class="page-hero">
   <div class="wrap">
-    <p class="eyebrow">Search</p>
-    <h1>Search the site</h1>
-    <p class="lead">Find books, videos and pages.</p>
+    <p class="eyebrow">{{ sw.eyebrow | default: "Search" }}</p>
+    <h1>{{ sw.heading | default: "Search the site" }}</h1>
+    {%- assign sw_lead = sw.lead | default: "Find books, videos and pages." %}
+    <p class="lead">{{ sw_lead }}</p>
   </div>
 </header>
 <div class="wrap"><div class="search-wrap">
-  <form id="search-form" class="search-box" role="search" data-index="{{ '/search.json' | relative_url }}" action="{{ '/search/' | relative_url }}">
+  <form id="search-form" class="search-box" role="search" data-index="{{ '/search.json' | relative_url }}" action="{{ '/search/' | relative_url }}" data-hint="{{ sw.hint | escape }}" data-none="{{ sw.nothing_found | escape }}" data-one="{{ sw.one_result | escape }}" data-many="{{ sw.many_results | escape }}" data-failed="{{ sw.could_not_load | escape }}">
     <label class="sr-only" for="search-input">Search for</label>
-    <input id="search-input" type="search" name="q" autocomplete="off" placeholder="Try &ldquo;Audi&rdquo; or &ldquo;migration&rdquo;">
-    <button class="btn btn-primary btn-large" type="submit">{% include icon.html name="search" %}<span>Search</span></button>
+    <input id="search-input" type="search" name="q" autocomplete="off" placeholder="{{ sw.placeholder | default: 'Try “Audi” or “migration”' | escape }}">
+    <button class="btn btn-primary btn-large" type="submit">{% include icon.html name="search" %}<span>{{ sw.button | default: "Search" }}</span></button>
   </form>
   <p id="search-status" class="search-status" role="status" aria-live="polite"></p>
   <ul id="search-results" class="search-results"></ul>

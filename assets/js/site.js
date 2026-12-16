@@ -83,6 +83,8 @@
     var list = document.getElementById('search-results');
     var status = document.getElementById('search-status');
     var index = null;
+    /* Words come from "Words around the site" in the editor (data-* on the form). */
+    function words(key, fallback) { return form.getAttribute('data-' + key) || fallback; }
     function esc(s) {
       return String(s).replace(/[&<>"']/g, function (c) {
         return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -91,7 +93,7 @@
     function run(q) {
       q = (q || '').trim().toLowerCase();
       list.innerHTML = '';
-      if (!q) { status.textContent = 'Type a word or two, like "Audi", "migration" or "lessons".'; return; }
+      if (!q) { status.textContent = words('hint', 'Type a word or two, like "Audi", "migration" or "lessons".'); return; }
       var words = q.split(/\s+/);
       var hits = index.filter(function (item) {
         var hay = (item.title + ' ' + item.text + ' ' + item.kind).toLowerCase();
@@ -103,8 +105,9 @@
         return at - bt;
       });
       status.textContent = hits.length === 0
-        ? 'Nothing found for "' + q + '". Try a different word.'
-        : hits.length + (hits.length === 1 ? ' result' : ' results') + ' for "' + q + '".';
+        ? words('none', 'Nothing found for "[words]". Try a different word.').split('[words]').join(q)
+        : words(hits.length === 1 ? 'one' : 'many', hits.length === 1 ? '1 result for "[words]".' : '[count] results for "[words]".')
+            .split('[words]').join(q).split('[count]').join(String(hits.length));
       list.innerHTML = hits.slice(0, 40).map(function (h) {
         var ext = /^https?:/.test(h.url);
         return '<li><span class="kind">' + esc(h.kind) + '</span><br><a href="' + esc(h.url) + '"' +
@@ -120,7 +123,7 @@
         input.value = q;
         run(q);
       })
-      .catch(function () { status.textContent = 'Search could not load. Please try again later.'; });
+      .catch(function () { status.textContent = words('failed', 'Search could not load. Please try again later.'); });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!index) return;
@@ -129,5 +132,83 @@
       run(q);
     });
     input.addEventListener('input', function () { if (index) run(input.value); });
+  }
+  /* ---- Announcement bar: the close button hides it on this device ---- */
+  var announce = document.getElementById('announce');
+  var announceClose = announce && announce.querySelector('[data-announce-close]');
+  if (announceClose) {
+    announceClose.addEventListener('click', function () {
+      announce.hidden = true;
+      try { localStorage.setItem('tt.announce', announce.getAttribute('data-announce-key') || ''); } catch (e) {}
+    });
+  }
+
+  /* ---- Events: past ones drop off on the visitor's own calendar day ---- */
+  function todayKey() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  document.querySelectorAll('[data-events]').forEach(function (sec) {
+    var today = todayKey();
+    var cards = sec.querySelectorAll('[data-event-end]');
+    var shown = 0;
+    cards.forEach(function (c) {
+      if (!sec.hasAttribute('data-show-past') && c.getAttribute('data-event-end') < today) c.hidden = true;
+      else shown++;
+    });
+    var empty = sec.querySelector('.events-empty');
+    if (empty) empty.hidden = shown > 0;
+  });
+
+  /* ---- Countdown to a date ---- */
+  document.querySelectorAll('[data-countdown]').forEach(function (sec) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{1,2}):(\d{2})/.exec(sec.getAttribute('data-countdown') || '');
+    if (!m) return;
+    var target = new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]).getTime();
+    var clock = sec.querySelector('[data-countdown-clock]');
+    var done = sec.querySelector('[data-countdown-done]');
+    var parts = {};
+    ['d', 'h', 'm', 's'].forEach(function (k) { parts[k] = sec.querySelector('[data-cd="' + k + '"]'); });
+    function tick() {
+      var left = Math.max(0, Math.floor((target - Date.now()) / 1000));
+      if (left === 0) { clock.hidden = true; done.hidden = false; return false; }
+      clock.hidden = false; done.hidden = true;
+      parts.d.textContent = Math.floor(left / 86400);
+      parts.h.textContent = Math.floor(left % 86400 / 3600);
+      parts.m.textContent = Math.floor(left % 3600 / 60);
+      parts.s.textContent = left % 60;
+      return true;
+    }
+    if (tick()) { var timer = setInterval(function () { if (!tick()) clearInterval(timer); }, 1000); }
+  });
+
+  /* ---- Embeds: load the other site only after the visitor clicks ---- */
+  document.querySelectorAll('[data-embed-load]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var box = btn.closest('[data-embed-src]');
+      var frame = document.createElement('iframe');
+      frame.src = box.getAttribute('data-embed-src');
+      frame.title = box.getAttribute('data-embed-title') || '';
+      frame.loading = 'lazy';
+      frame.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+      frame.setAttribute('allowfullscreen', '');
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      box.innerHTML = '';
+      box.appendChild(frame);
+      frame.focus();
+    });
+  });
+
+  /* ---- Gentle fade-in while scrolling (Theme > Fade in) ---- */
+  if (root.getAttribute('data-fade') === 'on' && 'IntersectionObserver' in window &&
+      !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('is-visible'); seen.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('main > section, main > div > section, main > .divider').forEach(function (el) {
+      if (el.getBoundingClientRect().top > window.innerHeight) { el.classList.add('fade-ready'); seen.observe(el); }
+    });
   }
 })();

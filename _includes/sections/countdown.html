@@ -1,0 +1,21 @@
+{%- comment -%} Counts down to a date and time (for a book launch, a premiere...). {%- endcomment -%}
+{%- assign cd = include.sec -%}
+{%- if cd.date and cd.date != "" %}
+{%- assign cd_time = cd.time | default: "00:00" | strip -%}
+{%- assign cd_when = cd.date | date: "%Y-%m-%d" | append: "T" | append: cd_time -%}
+<section class="section{{ include.bg }}{{ include.top }}"{% if cd.heading and cd.heading != "" %} aria-labelledby="{{ include.sid }}"{% endif %} data-countdown="{{ cd_when }}">
+  <div class="wrap">
+    {% include sections/head.html sec=cd sid=include.sid %}
+    {% include sections/intro.html text=cd.intro %}
+    <ul class="countdown" data-countdown-clock hidden>
+      <li><span class="count-num" data-cd="d">0</span><span class="count-label">{{ site.data.words.countdown.days | default: "Days" }}</span></li>
+      <li><span class="count-num" data-cd="h">0</span><span class="count-label">{{ site.data.words.countdown.hours | default: "Hours" }}</span></li>
+      <li><span class="count-num" data-cd="m">0</span><span class="count-label">{{ site.data.words.countdown.minutes | default: "Minutes" }}</span></li>
+      <li><span class="count-num" data-cd="s">0</span><span class="count-label">{{ site.data.words.countdown.seconds | default: "Seconds" }}</span></li>
+    </ul>
+    <p class="countdown-done" data-countdown-done hidden>{{ cd.done_text | default: "It's here!" }}</p>
+    <noscript><p class="countdown-done">{{ cd.date | date: "%B %-d, %Y" }}</p></noscript>
+    {% include sections/buttons.html buttons=cd.buttons size="large" %}
+  </div>
+</section>
+{%- endif %}

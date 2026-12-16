@@ -1,0 +1,30 @@
+{%- comment -%} A band that asks visitors to do one thing, with buttons. {%- endcomment -%}
+{%- assign ca = include.sec -%}
+{%- assign ca_style = "" -%}
+{%- case ca.background -%}
+{%- when "plain" -%}{%- assign ca_bg = "" -%}
+{%- when "cream" -%}{%- assign ca_bg = " cream" -%}
+{%- when "gray" -%}{%- assign ca_bg = " bg-gray" -%}
+{%- when "dark" -%}{%- assign ca_bg = " bg-dark" -%}
+{%- when "picture" -%}
+  {%- if ca.picture and ca.picture != "" -%}
+  {%- assign ca_bg = " bg-picture" -%}
+  {%- assign ca_pic = ca.picture | relative_url | replace: "'", "%27" | replace: '"', "%22" | replace: ")", "%29" -%}
+  {%- assign ca_style = ' style="background-image: linear-gradient(rgba(8, 12, 24, .62), rgba(8, 12, 24, .62)), url(' | append: "'" | append: ca_pic | append: "'" | append: ');"' -%}
+  {%- else -%}{%- assign ca_bg = " bg-dark" -%}{%- endif -%}
+{%- else -%}{%- assign ca_bg = " space" -%}
+{%- endcase -%}
+<section class="section cta{{ ca_bg }}{{ include.top }}"{{ ca_style }}{% if ca.heading and ca.heading != "" %} aria-labelledby="{{ include.sid }}"{% endif %}>
+  {%- if ca_bg == " space" %}<div class="orbit" aria-hidden="true"></div>{% endif %}
+  <div class="wrap">
+    <div class="prose">
+      {%- if ca.eyebrow and ca.eyebrow != "" %}
+      <p class="eyebrow">{{ ca.eyebrow }}</p>{% endif %}
+      {%- if ca.heading and ca.heading != "" %}
+      <h2 id="{{ include.sid }}">{{ ca.heading }}</h2>{% endif %}
+      {%- if ca.text and ca.text != "" %}
+      <p class="lead">{{ ca.text }}</p>{% endif %}
+    </div>
+    {% include sections/buttons.html buttons=ca.buttons size="large" %}
+  </div>
+</section>

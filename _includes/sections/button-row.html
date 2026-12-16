@@ -1,0 +1,10 @@
+{%- comment -%} Just a row of buttons. {%- endcomment -%}
+{%- assign br = include.sec -%}
+{%- if br.buttons.size > 0 %}
+{%- if br.size == "large" or br.size == "small" %}{% assign br_size = br.size %}{% else %}{% assign br_size = nil %}{% endif %}
+<section class="section{{ include.bg }}{{ include.top }}">
+  <div class="wrap">
+    {% include sections/buttons.html buttons=br.buttons size=br_size %}
+  </div>
+</section>
+{%- endif %}

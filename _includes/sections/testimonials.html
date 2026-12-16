@@ -1,0 +1,38 @@
+{%- comment -%}
+  Reviews and kind words. Typed in here, or taken from a book's review quotes.
+{%- endcomment -%}
+{%- assign tm = include.sec -%}
+{%- assign tm_items = tm.items -%}
+{%- assign tm_from_book = false -%}
+{%- if tm.book and tm.book != "" -%}
+  {%- assign tm_book = site.books | where: "path", tm.book | first -%}
+  {%- if tm_book and tm_book.quotes.size > 0 -%}{%- assign tm_items = tm_book.quotes -%}{%- assign tm_from_book = true -%}{%- endif -%}
+{%- endif -%}
+{%- if tm_items.size > 0 %}
+<section class="section{{ include.bg }}{{ include.top }}"{% if tm.heading and tm.heading != "" %} aria-labelledby="{{ include.sid }}"{% endif %}>
+  <div class="wrap">
+    {% include sections/head.html sec=tm sid=include.sid %}
+    {% include sections/intro.html text=tm.intro %}
+    <ul class="quote-grid">
+      {%- for q in tm_items %}
+      {%- if tm_from_book %}{% assign q_text = q.text %}{% assign q_name = q.source %}{% else %}{% assign q_text = q.quote %}{% assign q_name = q.name %}{% endif %}
+      <li>
+        <figure class="quote-card">
+          {%- assign q_stars = q.stars | plus: 0 -%}
+          {%- if q_stars > 0 %}
+          <span class="quote-stars" role="img" aria-label="{{ q_stars }} out of 5 stars">{% for n in (1..q_stars) %}{% include icon.html name="star" %}{% endfor %}</span>
+          {%- endif %}
+          <blockquote><p>&ldquo;{{ q_text }}&rdquo;</p></blockquote>
+          {%- if q_name and q_name != "" %}
+          <figcaption class="quote-person">
+            {%- if q.picture and q.picture != "" %}<img src="{{ q.picture | relative_url }}" alt="" width="48" height="48" loading="lazy">{% endif %}
+            <span><span class="quote-name">{{ q_name }}</span>{% if q.detail and q.detail != "" %}<span class="quote-detail">{{ q.detail }}</span>{% endif %}</span>
+          </figcaption>
+          {%- endif %}
+        </figure>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}

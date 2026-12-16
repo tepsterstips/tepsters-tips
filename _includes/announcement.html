@@ -1,0 +1,20 @@
+{%- comment -%} The strip across the very top (Header and footer > Announcement bar). {%- endcomment -%}
+{%- assign an = site.data.header_footer.announcement -%}
+{%- if an.show and an.text and an.text != "" %}
+{%- assign an_key = an.text | append: an.link | slugify | slice: 0, 60 -%}
+<div class="announce announce-{{ an.color | default: 'highlight' }}" id="announce" data-announce-key="{{ an_key }}">
+  <div class="wrap announce-inner">
+    <p>{{ an.text }}</p>
+    {%- if an.link and an.link != "" %}
+    {%- assign an_first = an.link | slice: 0 %}
+    <a href="{% include sections/link.html url=an.link %}"{% if an_first != "/" %} rel="noopener"{% endif %} data-track="announcement">{{ an.link_label | default: "Find out more" }}</a>
+    {%- endif %}
+  </div>
+  {%- unless an.can_close == false %}
+  <button class="announce-close" type="button" data-announce-close aria-label="Close this message">&times;</button>
+  {%- endunless %}
+</div>
+{%- unless an.can_close == false %}
+<script>try { if (localStorage.getItem('tt.announce') === '{{ an_key }}') document.getElementById('announce').hidden = true; } catch (e) {}</script>
+{%- endunless %}
+{%- endif -%}

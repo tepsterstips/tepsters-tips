@@ -1,0 +1,7 @@
+{%- comment -%} A line, three dots, or just empty space between sections. {%- endcomment -%}
+{%- assign dv = include.sec -%}
+<div class="divider{{ include.bg }}{% if dv.size == 'small' %} size-small{% elsif dv.size == 'large' %} size-large{% endif %}" aria-hidden="true">
+  <div class="wrap">
+    {%- if dv.style == "dots" %}<p class="divider-dots">&bull;&bull;&bull;</p>{% elsif dv.style == "space" %}{% else %}<hr>{% endif %}
+  </div>
+</div>

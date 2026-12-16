@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+{%- comment -%}
+  A forwarding page: an old address that sends visitors to a new one
+  (Pages CMS > Redirects).
+{%- endcomment -%}
+{%- assign to_first = page.to | slice: 0 -%}
+{%- if to_first == "/" %}{% assign to_url = page.to | absolute_url %}{% else %}{% assign to_url = page.to %}{% endif -%}
+<html lang="{{ site.lang | default: 'en-US' }}">
+<head>
+  <meta charset="utf-8">
+  <title>Moved: {{ site.title }}</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="{{ to_url }}">
+  <meta http-equiv="refresh" content="0; url={{ to_url }}">
+  <script>location.replace({{ to_url | jsonify }});</script>
+</head>
+<body>
+  <p>This page has moved to <a href="{{ to_url }}">{{ to_url }}</a>.</p>
+</body>
+</html>

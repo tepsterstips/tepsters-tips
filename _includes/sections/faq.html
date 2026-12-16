@@ -1,0 +1,18 @@
+{%- comment -%} Questions and answers: each question opens when clicked (no script needed). {%- endcomment -%}
+{%- assign fq = include.sec -%}
+{%- if fq.items.size > 0 %}
+<section class="section{{ include.bg }}{{ include.top }}"{% if fq.heading and fq.heading != "" %} aria-labelledby="{{ include.sid }}"{% endif %}>
+  <div class="wrap">
+    {% include sections/head.html sec=fq sid=include.sid %}
+    {% include sections/intro.html text=fq.intro %}
+    <div class="faq">
+      {%- for item in fq.items %}
+      <details class="faq-item"{% if forloop.first and fq.open_first %} open{% endif %}>
+        <summary>{{ item.question }}</summary>
+        <div class="faq-answer">{{ item.answer | markdownify }}</div>
+      </details>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}

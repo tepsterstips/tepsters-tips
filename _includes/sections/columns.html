@@ -1,0 +1,25 @@
+{%- comment -%} Columns, each with an optional picture, a title, words and a link. {%- endcomment -%}
+{%- assign co = include.sec -%}
+{%- if co.columns.size > 0 %}
+{%- case co.per_row -%}{%- when "2" -%}{%- assign co_grid = " col-grid-2" -%}{%- when "4" -%}{%- assign co_grid = " col-grid-4" -%}{%- else -%}{%- assign co_grid = "" -%}{%- endcase -%}
+{%- case co.picture_shape -%}{%- when "photo" -%}{%- assign co_pic = " pic-photo" -%}{%- when "square" -%}{%- assign co_pic = " pic-square" -%}{%- when "round" -%}{%- assign co_pic = " pic-round" -%}{%- when "as_is" -%}{%- assign co_pic = "" -%}{%- else -%}{%- assign co_pic = " pic-wide" -%}{%- endcase -%}
+<section class="section{{ include.bg }}{{ include.top }}"{% if co.heading and co.heading != "" %} aria-labelledby="{{ include.sid }}"{% endif %}>
+  <div class="wrap">
+    {% include sections/head.html sec=co sid=include.sid %}
+    {% include sections/intro.html text=co.intro %}
+    <ul class="col-grid{{ co_grid }}{{ co_pic }}">
+      {%- for c in co.columns %}
+      <li class="col-card{% if co.boxes %} boxed{% endif %}">
+        {%- if c.picture and c.picture != "" %}<img src="{{ c.picture | relative_url }}" alt="{{ c.picture_alt }}" loading="lazy">{% endif %}
+        {%- if c.title and c.title != "" %}<h3>{{ c.title }}</h3>{% endif %}
+        {%- if c.text and c.text != "" %}<div class="col-text">{{ c.text | markdownify }}</div>{% endif %}
+        {%- if c.link and c.link != "" %}
+        {%- assign c_first = c.link | slice: 0 %}
+        <a class="more" href="{% include sections/link.html url=c.link %}"{% if c_first != "/" %} rel="noopener"{% endif %}>{{ c.link_label | default: "Read more" }} {% if c_first == "/" %}{% include icon.html name="arrow" %}{% else %}{% include icon.html name="external" %}{% endif %}</a>
+        {%- endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}

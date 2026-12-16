@@ -4,7 +4,7 @@ layout: default
 <article class="post">
   <header class="page-hero">
     <div class="wrap prose-wrap">
-      <p class="eyebrow"><a href="{{ '/articles/' | relative_url }}">Articles</a>{% if page.categories.size > 0 %} &middot; {{ page.categories | join: ", " }}{% endif %}</p>
+      <p class="eyebrow"><a href="{{ '/articles/' | relative_url }}">Articles</a>{% if page.categories contains "newsletter" %} &middot; {{ site.data.words.newsletter.eyebrow | default: "Newsletter" }}{% endif %}</p>
       <h1>{{ page.title }}</h1>
       <p class="post-date"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time></p>
     </div>
@@ -13,7 +13,7 @@ layout: default
     {%- if page.image and page.image != "/assets/images/og-image.jpg" %}<img class="post-image" src="{{ page.image | relative_url }}" alt="{{ page.image_alt }}">{% endif %}
     <div class="prose">{{ content }}</div>
     {%- if page.video %}
-    <div class="post-video">{% assign pv = site.data.latest_videos | where: "id", page.video | first %}{% if pv %}{% include video-card.html video=pv %}{% else %}<a class="btn btn-subscribe" href="https://www.youtube.com/watch?v={{ page.video }}" rel="noopener">{% include icon.html name="youtube" %}<span>Watch the video</span></a>{% endif %}</div>
+    <div class="post-video">{% assign pv = site.data.latest_videos | where: "id", page.video | first %}{% if pv %}{% include video-card.html video=pv %}{% else %}<a class="btn btn-subscribe" href="https://www.youtube.com/watch?v={{ page.video }}" rel="noopener">{% include icon.html name="youtube" %}<span>{{ site.data.words.articles.watch_the_video | default: "Watch the video" }}</span></a>{% endif %}</div>
     {%- endif %}
   </div>
   <div class="wrap">{% include newsletter.html id="post" compact=true %}</div>

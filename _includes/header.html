@@ -1,16 +1,25 @@
+{%- assign hf = site.data.header_footer -%}
+{%- assign hh = hf.header -%}
+{%- assign logo_src = hf.logo.picture | default: "/assets/images/logo-badge.png" -%}
 <header class="site-header" id="top">
   <div class="wrap header-inner">
     <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }}, home">
-      <img class="brand-badge" src="{{ '/assets/images/logo-badge.png' | relative_url }}" alt="" width="48" height="48">
+      <img class="brand-badge{% if hf.logo.shape == 'as_is' %} logo-as-is{% endif %}" src="{{ logo_src | relative_url }}" alt="" width="48" height="48">
+      {%- unless hf.logo.show_name == false and hf.logo.show_tagline == false %}
       <span class="brand-text">
+        {%- unless hf.logo.show_name == false %}
         <span class="brand-name">{{ site.title }}</span>
+        {%- endunless %}
+        {%- unless hf.logo.show_tagline == false %}
         <span class="brand-tag">{{ site.tagline }}</span>
+        {%- endunless %}
       </span>
+      {%- endunless %}
     </a>
 
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
       <span class="nav-toggle-bars" aria-hidden="true"></span>
-      <span class="nav-toggle-label">Menu</span>
+      <span class="nav-toggle-label">{{ hh.menu_button_words | default: "Menu" }}</span>
     </button>
 
     <nav class="site-nav" id="site-nav" aria-label="Main">
@@ -21,17 +30,28 @@
         {%- assign here = page.url | relative_url %}
         <li><a href="{{ item_url }}"{% if here == item_url or here contains item_url and item.url != '/' %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
         {%- endfor %}
-        {%- if site.posts.size > 0 %}
+        {%- if site.posts.size > 0 and hh.show_articles_link != false %}
         {%- assign articles_url = '/articles/' | relative_url %}
         <li><a href="{{ articles_url }}"{% if page.url contains '/articles/' %} aria-current="page"{% endif %}>Articles</a></li>
         {%- endif %}
       </ul>
       <div class="nav-tools">
+        {%- unless hh.show_search == false %}
         <a class="icon-btn" href="{{ '/search/' | relative_url }}" aria-label="Search the site">{% include icon.html name="search" %}</a>
+        {%- endunless %}
+        {%- unless hh.show_display_options == false %}
         <button class="icon-btn" type="button" data-display-toggle aria-expanded="false" aria-controls="display-panel" aria-label="Text size and contrast">{% include icon.html name="type" %}</button>
-        <a class="btn btn-subscribe btn-small" href="{{ site.youtube.subscribe_url }}" data-track="subscribe-header" rel="noopener">{% include icon.html name="youtube" %}<span>Subscribe</span></a>
+        {%- endunless %}
+        {%- assign hb = hh.button -%}
+        {%- assign hb_link = hb.link | default: site.youtube.subscribe_url -%}
+        {%- if hb.show != false and hb_link and hb_link != "" %}
+        {%- assign hb_icon = hb.icon | default: "youtube" %}
+        <a class="btn btn-{{ hb.style | default: 'subscribe' }} btn-small" href="{% include sections/link.html url=hb_link %}" data-track="subscribe-header" rel="noopener">{% if hb_icon != "none" %}{% include icon.html name=hb_icon %}{% endif %}<span>{{ hb.label | default: "Subscribe" }}</span></a>
+        {%- endif %}
       </div>
     </nav>
   </div>
+  {%- unless hh.show_display_options == false %}
   {% include display-panel.html %}
+  {%- endunless %}
 </header>

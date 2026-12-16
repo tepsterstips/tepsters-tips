@@ -2,12 +2,15 @@
   One video. Use: {% include video-card.html video=v size="big" %}
   The picture and title open the video on YouTube in the same tab.
 {%- endcomment -%}
+{%- comment -%} Without a video from the lists, pass id= and title= instead. {%- endcomment -%}
 {%- assign v = include.video -%}
+{%- assign v_id = v.id | default: include.id -%}
+{%- assign v_title = include.title | default: v.title -%}
 {%- if include.size == "big" -%}{%- assign thumb = v.thumbnail_large | default: v.thumbnail -%}{%- else -%}{%- assign thumb = v.thumbnail -%}{%- endif -%}
-{%- if thumb == nil or thumb == "" -%}{%- assign thumb = "https://i.ytimg.com/vi/" | append: v.id | append: "/hqdefault.jpg" -%}{%- endif -%}
-{%- if v.playlist -%}{%- assign href = "https://www.youtube.com/playlist?list=" | append: v.id -%}{%- elsif v.url -%}{%- assign href = v.url -%}{%- else -%}{%- assign href = "https://www.youtube.com/watch?v=" | append: v.id -%}{%- endif -%}
+{%- if thumb == nil or thumb == "" -%}{%- assign thumb = "https://i.ytimg.com/vi/" | append: v_id | append: "/hqdefault.jpg" -%}{%- endif -%}
+{%- if v.playlist -%}{%- assign href = "https://www.youtube.com/playlist?list=" | append: v_id -%}{%- elsif v.url -%}{%- assign href = v.url -%}{%- else -%}{%- assign href = "https://www.youtube.com/watch?v=" | append: v_id -%}{%- endif -%}
 <article class="video-card{% if include.size == 'big' %} video-card-big{% endif %}">
-  <a class="video-link" href="{{ href }}" rel="noopener" data-track="youtube-video-{{ v.id }}">
+  <a class="video-link" href="{{ href }}" rel="noopener" data-track="youtube-video-{{ v_id }}">
     <span class="video-thumb">
       <img src="{{ thumb }}" alt="" loading="lazy" decoding="async" width="480" height="270">
       <span class="video-play" aria-hidden="true">{% include icon.html name="play" %}</span>
@@ -15,7 +18,7 @@
     </span>
     <span class="video-meta">
       {%- if include.label %}<span class="eyebrow">{{ include.label }}</span>{% endif %}
-      <span class="video-title">{{ v.title }}</span>
+      <span class="video-title">{{ v_title }}</span>
       {%- if v.description and include.size == "big" %}<span class="video-desc">{{ v.description }}</span>{% endif %}
       {%- if v.published %}<span class="video-date"><time datetime="{{ v.published }}">{{ v.published | date: "%B %-d, %Y" }}</time></span>{% endif %}
       <span class="sr-only"> (opens on YouTube)</span>

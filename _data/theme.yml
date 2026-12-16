@@ -1,3 +1,13 @@
 color_theme: night-sky
-font_style: modern
+custom_dark: "#1d2843"
+custom_highlight: "#f5a300"
+custom_soft: "#fbf4e6"
+heading_font: modern
+body_font: modern
 text_size: normal
+button_shape: pill
+corners: rounded
+banner_look: stars_ring
+page_width: normal
+fade_in: false
+custom_css: ""

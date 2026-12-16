@@ -2,6 +2,7 @@
 layout: default
 ---
 {%- assign b = page -%}
+{%- assign bw = site.data.words.books -%}
 <article class="book-page">
   <header class="book-hero">
     <div class="wrap book-hero-grid">
@@ -27,15 +28,15 @@ layout: default
 
   <div class="wrap book-body">
     <div class="prose book-description">
-      <h2>About the book</h2>
+      <h2>{{ bw.about_heading | default: "About the book" }}</h2>
       {{ content }}
     </div>
     <aside class="book-aside" aria-label="Book details">
       <dl class="book-facts">
-        <dt>Author</dt><dd>{{ b.author }}</dd>
-        <dt>Published</dt><dd>{{ b.released }}</dd>
-        <dt>Formats</dt><dd>{{ b.formats | join: ", " }}</dd>
-        <dt>Genre</dt><dd>{{ b.genre }}</dd>
+        <dt>{{ bw.author_label | default: "Author" }}</dt><dd>{{ b.author }}</dd>
+        <dt>{{ bw.published_label | default: "Published" }}</dt><dd>{{ b.released }}</dd>
+        <dt>{{ bw.formats_label | default: "Formats" }}</dt><dd>{{ b.formats | join: ", " }}</dd>
+        <dt>{{ bw.genre_label | default: "Genre" }}</dt><dd>{{ b.genre }}</dd>
       </dl>
       {%- if b.tags.size > 0 %}
       <ul class="tag-list" aria-label="Topics">
@@ -45,7 +46,7 @@ layout: default
       {%- if b.back_cover and b.back_cover != "" %}
       <figure class="back-cover">
         <img src="{{ b.back_cover | relative_url }}" alt="{{ b.back_cover_alt }}" loading="lazy" width="300" height="451">
-        <figcaption>Back cover</figcaption>
+        <figcaption>{{ bw.back_cover | default: "Back cover" }}</figcaption>
       </figure>
       {%- endif %}
     </aside>
@@ -72,12 +73,13 @@ layout: default
 
   {%- if b.related_videos.size > 0 %}
   <section class="wrap section" aria-labelledby="book-videos">
-    <h2 id="book-videos" class="section-title">Watch on the channel</h2>
+    <h2 id="book-videos" class="section-title">{{ bw.watch_heading | default: "Watch on the channel" }}</h2>
     <div class="video-grid">
       {%- for vid in b.related_videos %}
-        {%- assign found = site.data.latest_videos | where: "id", vid | first -%}
-        {%- unless found %}{%- assign found = site.data.featured_videos | where: "id", vid | first -%}{% endunless -%}
-        {%- if found %}{% include video-card.html video=found %}{% endif %}
+        {%- capture vid_id %}{% include sections/youtube-id.html value=vid %}{% endcapture %}{% assign vid_id = vid_id | strip -%}
+        {%- assign found = site.data.latest_videos | where: "id", vid_id | first -%}
+        {%- unless found %}{%- assign found = site.data.featured_videos | where: "id", vid_id | first -%}{% endunless -%}
+        {%- if found %}{% include video-card.html video=found %}{% elsif vid_id != "" %}{% include video-card.html video=nil id=vid_id title=site.data.words.videos.watch_on_youtube %}{% endif %}
       {%- endfor %}
     </div>
   </section>
@@ -87,10 +89,11 @@ layout: default
     <div class="buy-band">
       <img src="{{ b.cover | relative_url }}" alt="" width="90" height="136" loading="lazy">
       <div>
-        <h2>Ready to read <em>{{ b.title }}</em>?</h2>
+        {%- capture b_title_em %}<em>{{ b.title }}</em>{% endcapture %}
+        <h2>{{ bw.ready_heading | default: "Ready to read [title]?" | replace: "[title]", b_title_em }}</h2>
         {% include buy-buttons.html book=b compact=true %}
       </div>
     </div>
-    {%- if site.amazon.associates %}<p class="small-print">As an Amazon Associate I earn from qualifying purchases.</p>{% endif %}
+    {%- if site.amazon.associates %}<p class="small-print">{{ site.data.words.amazon_disclosure | default: "As an Amazon Associate I earn from qualifying purchases." }}</p>{% endif %}
   </section>
 </article>

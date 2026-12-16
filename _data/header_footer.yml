@@ -1,0 +1,38 @@
+announcement:
+  show: false
+  text: ""
+  link_label: ""
+  link: ""
+  color: highlight
+  can_close: true
+logo:
+  picture: /assets/images/logo-badge.png
+  shape: round
+  show_name: true
+  show_tagline: true
+site_icon: ""
+header:
+  sticky: false
+  show_search: true
+  show_display_options: true
+  show_articles_link: true
+  menu_button_words: Menu
+  button:
+    show: true
+    label: Subscribe
+    link: ""
+    style: subscribe
+    icon: youtube
+footer:
+  line: Never stop asking questions.
+  show_social_links: true
+  show_email: true
+  explore_heading: Explore
+  extra_links: []
+  show_newsletter_link: true
+  show_articles_link: true
+  show_podcast_link: true
+  show_search_link: true
+  fine_print_heading: The fine print
+  copyright: ""
+  back_to_top: Back to top

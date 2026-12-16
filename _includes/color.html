@@ -1,0 +1,13 @@
+{%- comment -%}
+  Checks a color typed in the editor. Sets color_out to it if it looks like
+  #abc or #aabbcc, otherwise to the fallback. Use: include color.html value=x fallback="#123456"
+{%- endcomment -%}
+{%- assign color_in = include.value | strip | downcase -%}
+{%- assign color_first = color_in | slice: 0 -%}
+{%- assign color_rest = color_in | slice: 1, 6 -%}
+{%- assign color_bad = color_rest | remove: "0" | remove: "1" | remove: "2" | remove: "3" | remove: "4" | remove: "5" | remove: "6" | remove: "7" | remove: "8" | remove: "9" | remove: "a" | remove: "b" | remove: "c" | remove: "d" | remove: "e" | remove: "f" -%}
+{%- if color_first == "#" and color_bad == "" and color_in.size == 7 or color_first == "#" and color_bad == "" and color_in.size == 4 -%}
+{%- assign color_out = color_in -%}
+{%- else -%}
+{%- assign color_out = include.fallback -%}
+{%- endif -%}

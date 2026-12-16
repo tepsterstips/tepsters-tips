@@ -1,5 +1,5 @@
 {%- assign ph = include.sec -%}
-<header class="page-hero">
+<header class="page-hero{% if ph.align == 'center' %} align-center{% endif %}">
   <div class="wrap">
     {%- if ph.eyebrow and ph.eyebrow != "" %}
     <p class="eyebrow">{{ ph.eyebrow | replace: "[author]", site.author_name }}</p>{% endif %}

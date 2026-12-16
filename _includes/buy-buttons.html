@@ -1,20 +1,21 @@
 {%- assign b = include.book -%}
+{%- assign bbw = site.data.words.books -%}
 {%- assign slug = b.slug | default: b.id | split: "/" | last -%}
 <div class="buy-row">
   {%- if b.amazon_url and b.amazon_url != "" %}
-  <a class="btn btn-amazon" href="{{ b.amazon_url }}" rel="noopener" data-track="amazon-{{ slug }}">{% include icon.html name="cart" %}<span>Buy on Amazon<span class="sr-only">: {{ b.title }}</span></span></a>
+  <a class="btn btn-amazon" href="{{ b.amazon_url }}" rel="noopener" data-track="amazon-{{ slug }}">{% include icon.html name="cart" %}<span>{{ bbw.buy_on_amazon | default: "Buy on Amazon" }}<span class="sr-only">: {{ b.title }}</span></span></a>
   {%- endif %}
   {%- if b.audiobook_url and b.audiobook_url != "" %}
-  <a class="btn btn-secondary" href="{{ b.audiobook_url }}" rel="noopener" data-track="audiobook-{{ slug }}">Get the audiobook</a>
+  <a class="btn btn-secondary" href="{{ b.audiobook_url }}" rel="noopener" data-track="audiobook-{{ slug }}">{{ bbw.audiobook | default: "Get the audiobook" }}</a>
   {%- endif %}
   {%- unless include.compact %}
   {%- if b.sample_url and b.sample_url != "" %}
-  <a class="btn btn-ghost" href="{{ b.sample_url | relative_url }}" data-track="sample-{{ slug }}">Read a free sample</a>
+  <a class="btn btn-ghost" href="{{ b.sample_url | relative_url }}" data-track="sample-{{ slug }}">{{ bbw.free_sample | default: "Read a free sample" }}</a>
   {%- endif %}
   {%- endunless %}
 </div>
 {%- unless include.compact %}
 <p class="buy-note">
-  {{ b.formats | join: ", " }}{% if b.kindle_unlimited %} &middot; Free to read with Kindle Unlimited{% endif %}
+  {{ b.formats | join: ", " }}{% if b.kindle_unlimited %} &middot; {{ bbw.kindle_unlimited | default: "Free to read with Kindle Unlimited" }}{% endif %}
 </p>
 {%- endunless %}

@@ -1,0 +1,21 @@
+{%- comment -%} One YouTube video, big, with optional words beside it. It opens on YouTube. {%- endcomment -%}
+{%- assign vs = include.sec -%}
+{%- capture vs_id %}{% include sections/youtube-id.html value=vs.video %}{% endcapture -%}
+{%- assign vs_id = vs_id | strip -%}
+{%- if vs_id != "" %}
+{%- assign vs_known = site.data.latest_videos | where: "id", vs_id | first -%}
+{%- unless vs_known %}{% assign vs_known = site.data.featured_videos | where: "id", vs_id | first %}{% endunless -%}
+{%- assign vs_title = vs.title | default: vs_known.title | default: site.data.words.videos.watch_on_youtube | default: "Watch on YouTube" -%}
+{%- assign vs_text = vs.text | strip -%}
+<section class="section{{ include.bg }}{{ include.top }}"{% if vs.heading and vs.heading != "" %} aria-labelledby="{{ include.sid }}"{% endif %}>
+  <div class="wrap">
+    {% include sections/head.html sec=vs sid=include.sid %}
+    <div class="video-feature{% if vs_text == "" %} video-only{% endif %}">
+      <div>{% include video-card.html video=vs_known id=vs_id title=vs_title size="big" %}</div>
+      {%- if vs_text != "" %}
+      <div class="prose">{{ vs_text | markdownify }}{% include sections/buttons.html buttons=vs.buttons %}</div>
+      {%- endif %}
+    </div>
+  </div>
+</section>
+{%- endif %}

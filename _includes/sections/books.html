@@ -26,7 +26,7 @@
     {%- if bks.note_while_shop_closed and bks.note_while_shop_closed != "" %}{% unless site.shop.enabled %}
     <p class="buy-note spaced-top">{{ bks.note_while_shop_closed }}</p>
     {%- endunless %}{% endif %}
-    {%- if site.amazon.associates and bks.show_amazon_note %}<p class="small-print">As an Amazon Associate I earn from qualifying purchases.</p>{% endif %}
+    {%- if site.amazon.associates and bks.show_amazon_note %}<p class="small-print">{{ site.data.words.amazon_disclosure | default: "As an Amazon Associate I earn from qualifying purchases." }}</p>{% endif %}
   </div>
 </section>
 {%- endif %}

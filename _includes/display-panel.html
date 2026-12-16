@@ -1,21 +1,22 @@
+{%- assign dw = site.data.words.display -%}
 <div class="display-panel" id="display-panel" hidden>
   <div class="wrap display-inner">
     <fieldset>
-      <legend>Text size</legend>
+      <legend>{{ dw.text_size | default: "Text size" }}</legend>
       <div class="seg" role="group">
-        <button type="button" data-text-size="" aria-pressed="true">Standard</button>
-        <button type="button" data-text-size="large" aria-pressed="false">Large</button>
-        <button type="button" data-text-size="larger" aria-pressed="false">Larger</button>
+        <button type="button" data-text-size="" aria-pressed="true">{{ dw.standard | default: "Standard" }}</button>
+        <button type="button" data-text-size="large" aria-pressed="false">{{ dw.large | default: "Large" }}</button>
+        <button type="button" data-text-size="larger" aria-pressed="false">{{ dw.larger | default: "Larger" }}</button>
       </div>
     </fieldset>
     <fieldset>
-      <legend>Contrast</legend>
+      <legend>{{ dw.contrast | default: "Contrast" }}</legend>
       <div class="seg" role="group">
-        <button type="button" data-contrast-mode="" aria-pressed="true">Standard</button>
-        <button type="button" data-contrast-mode="high" aria-pressed="false">High</button>
+        <button type="button" data-contrast-mode="" aria-pressed="true">{{ dw.standard | default: "Standard" }}</button>
+        <button type="button" data-contrast-mode="high" aria-pressed="false">{{ dw.high | default: "High" }}</button>
       </div>
     </fieldset>
-    <p class="display-note">Your choice is remembered on this device.</p>
-    <button type="button" class="display-close" data-display-close>Done</button>
+    <p class="display-note">{{ dw.note | default: "Your choice is remembered on this device." }}</p>
+    <button type="button" class="display-close" data-display-close>{{ dw.done | default: "Done" }}</button>
   </div>
 </div>

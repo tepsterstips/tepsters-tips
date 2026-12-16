@@ -13,9 +13,10 @@
       {%- endfor %}
     </div>
     {%- if vs.show_shorts and vs_shorts.size > 0 %}
-    <h3 class="spaced-top-lg">Latest Shorts</h3>
+    <h3 class="spaced-top-lg">{{ vs.shorts_heading | default: site.data.words.videos.latest_shorts | default: "Latest Shorts" }}</h3>
     <ul class="shorts-list">
-      {%- for s in vs_shorts limit:4 %}
+      {%- assign vs_shorts_count = vs.shorts_count | default: 4 -%}
+      {%- for s in vs_shorts limit: vs_shorts_count %}
       <li><a href="{{ s.url }}" rel="noopener" data-track="youtube-short-{{ s.id }}">{{ s.title }}</a> <span class="video-date">&middot; <time datetime="{{ s.published }}">{{ s.published | date: "%B %-d, %Y" }}</time></span></li>
       {%- endfor %}
     </ul>

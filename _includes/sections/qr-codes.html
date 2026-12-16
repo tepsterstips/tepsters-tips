@@ -1,4 +1,6 @@
 {%- assign qr = include.sec -%}
+{%- assign qr_site = site.url | remove_first: "https://" | remove_first: "http://" -%}
+{%- assign qr_channel = site.youtube.channel_name | default: site.title -%}
 <section class="section{{ include.bg }}{{ include.top }}" aria-labelledby="{{ include.sid }}">
   <div class="wrap">
     {% include sections/head.html sec=qr sid=include.sid %}
@@ -6,15 +8,15 @@
     <p class="lead">{{ qr.intro }}</p>{% endif %}
     <ul class="qr-grid">
       <li class="qr-card">
-        <img src="{{ '/assets/images/qr/qr-website.svg' | relative_url }}" alt="QR code that opens www.tepsterstips.com" width="200" height="200" loading="lazy">
-        <h3>My website</h3>
-        <p>www.tepsterstips.com</p>
+        <img src="{{ '/assets/images/qr/qr-website.svg' | relative_url }}" alt="QR code that opens {{ qr_site }}" width="200" height="200" loading="lazy">
+        <h3>{{ qr.website_title | default: "My website" }}</h3>
+        <p>{{ qr_site }}</p>
         <p class="qr-downloads">Download: <a href="{{ '/assets/images/qr/qr-website.png' | relative_url }}" download>PNG</a> · <a href="{{ '/assets/images/qr/qr-website.svg' | relative_url }}" download>SVG</a></p>
       </li>
       <li class="qr-card">
-        <img src="{{ '/assets/images/qr/qr-youtube.svg' | relative_url }}" alt="QR code that opens the Tepsters Tips YouTube channel" width="200" height="200" loading="lazy">
-        <h3>My YouTube channel</h3>
-        <p>Tepsters Tips on YouTube</p>
+        <img src="{{ '/assets/images/qr/qr-youtube.svg' | relative_url }}" alt="QR code that opens the {{ qr_channel }} YouTube channel" width="200" height="200" loading="lazy">
+        <h3>{{ qr.youtube_title | default: "My YouTube channel" }}</h3>
+        <p>{{ qr_channel }} on YouTube</p>
         <p class="qr-downloads">Download: <a href="{{ '/assets/images/qr/qr-youtube.png' | relative_url }}" download>PNG</a> · <a href="{{ '/assets/images/qr/qr-youtube.svg' | relative_url }}" download>SVG</a></p>
       </li>
     </ul>

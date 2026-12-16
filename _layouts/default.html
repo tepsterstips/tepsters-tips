@@ -1,7 +1,41 @@
 <!DOCTYPE html>
+{%- comment -%} Theme settings (Pages CMS > Theme) become attributes the stylesheet reads. {%- endcomment -%}
 {%- assign theme = site.data.theme -%}
+{%- assign hf = site.data.header_footer -%}
 {%- case theme.text_size -%}{%- when "large" -%}{%- assign site_scale = "1.0625" -%}{%- when "larger" -%}{%- assign site_scale = "1.125" -%}{%- else -%}{%- assign site_scale = "1" -%}{%- endcase -%}
-<html lang="{{ site.lang | default: 'en-US' }}" data-theme="{{ theme.color_theme | default: 'night-sky' }}" data-font="{{ theme.font_style | default: 'modern' }}" style="--site-scale: {{ site_scale }}">
+{%- assign color_theme = theme.color_theme | default: "night-sky" -%}
+{%- assign head_font = theme.heading_font -%}
+{%- if head_font == nil or head_font == "" -%}{%- if theme.font_style == "classic" or theme.font_style == "simple" -%}{%- assign head_font = theme.font_style -%}{%- else -%}{%- assign head_font = "modern" -%}{%- endif -%}{%- endif -%}
+{%- assign body_font = theme.body_font -%}
+{%- if body_font == nil or body_font == "" -%}{%- if theme.font_style == "simple" -%}{%- assign body_font = "simple" -%}{%- else -%}{%- assign body_font = "modern" -%}{%- endif -%}{%- endif -%}
+{%- assign html_style = "--site-scale: " | append: site_scale -%}
+{%- case color_theme -%}
+{%- when "forest" -%}{%- assign theme_color = "#13291f" -%}
+{%- when "ocean" -%}{%- assign theme_color = "#0e2d3f" -%}
+{%- when "plum" -%}{%- assign theme_color = "#291634" -%}
+{%- when "charcoal" -%}{%- assign theme_color = "#1f1f21" -%}
+{%- when "burgundy" -%}{%- assign theme_color = "#31141b" -%}
+{%- when "teal" -%}{%- assign theme_color = "#0b2f32" -%}
+{%- when "slate" -%}{%- assign theme_color = "#1a2530" -%}
+{%- when "custom" -%}
+  {%- include color.html value=theme.custom_dark fallback="#1d2843" -%}{%- assign c_dark = color_out -%}
+  {%- include color.html value=theme.custom_highlight fallback="#f5a300" -%}{%- assign c_highlight = color_out -%}
+  {%- include color.html value=theme.custom_soft fallback="#fbf4e6" -%}{%- assign c_soft = color_out -%}
+  {%- assign theme_color = c_dark -%}
+  {%- assign html_style = html_style | append: "; --c-dark: " | append: c_dark | append: "; --c-highlight: " | append: c_highlight | append: "; --c-soft: " | append: c_soft -%}
+{%- else -%}{%- assign theme_color = "#141b2d" -%}
+{%- endcase -%}
+{%- capture html_attrs -%}
+{%- if head_font != "modern" %} data-head-font="{{ head_font }}"{% endif -%}
+{%- if body_font != "modern" %} data-body-font="{{ body_font }}"{% endif -%}
+{%- if theme.button_shape == "rounded" or theme.button_shape == "square" %} data-buttons="{{ theme.button_shape }}"{% endif -%}
+{%- if theme.corners == "small" or theme.corners == "none" %} data-corners="{{ theme.corners }}"{% endif -%}
+{%- if theme.page_width == "narrow" or theme.page_width == "wide" %} data-width="{{ theme.page_width }}"{% endif -%}
+{%- if theme.banner_look == "stars" or theme.banner_look == "plain" %} data-banner="{{ theme.banner_look }}"{% endif -%}
+{%- if hf.header.sticky %} data-sticky="on"{% endif -%}
+{%- if theme.fade_in %} data-fade="on"{% endif -%}
+{%- endcapture -%}
+<html lang="{{ site.lang | default: 'en-US' }}" data-theme="{{ color_theme }}"{{ html_attrs }} style="{{ html_style }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,13 +46,28 @@
   {%- if site.google_search_console_code and site.google_search_console_code != "" %}
   <meta name="google-site-verification" content="{{ site.google_search_console_code }}">
   {%- endif %}
-  <meta name="theme-color" content="#141b2d">
+  <meta name="theme-color" content="{{ theme_color }}">
+  {%- if hf.site_icon and hf.site_icon != "" %}
+  <link rel="icon" href="{{ hf.site_icon | relative_url }}">
+  <link rel="apple-touch-icon" href="{{ hf.site_icon | relative_url }}">
+  {%- else %}
   <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="any">
   <link rel="icon" type="image/png" href="{{ '/assets/images/favicon-32.png' | relative_url }}" sizes="32x32">
   <link rel="apple-touch-icon" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}">
+  {%- endif %}
+  {%- if body_font == "modern" or head_font == "modern" or head_font == "clean" %}
   <link rel="preload" href="{{ '/assets/fonts/inter-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  {%- endif %}
+  {%- if head_font == "modern" %}
   <link rel="preload" href="{{ '/assets/fonts/space-grotesk-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  {%- endif %}
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  {%- if theme.custom_css and theme.custom_css != "" %}
+  <style>{{ theme.custom_css | remove: "<" }}</style>
+  {%- endif %}
+  {%- if site.posts.size > 0 %}
+  <link rel="alternate" type="application/atom+xml" title="{{ site.title }}: articles" href="{{ '/feed.xml' | absolute_url }}">
+  {%- endif %}
   <script>
     /* Apply saved display choices before the page paints (no flash). */
     (function () {
@@ -34,6 +83,7 @@
 </head>
 <body class="page-{{ page.body_class | default: 'standard' }}">
   <a class="skip-link" href="#main">Skip to main content</a>
+  {% include announcement.html %}
   {% include header.html %}
   <main id="main" tabindex="-1">
     {{ content }}

@@ -11,11 +11,11 @@
       {%- endfor %}
     </ul>
     {%- endif %}
-    {%- if stx.show_social_links %}
+    {%- unless stx.show_social_links == false %}
     {%- if stx.social_heading and stx.social_heading != "" %}
     <h2>{{ stx.social_heading }}</h2>{% endif %}
     {% include social-links.html large=true %}
-    {%- endif %}
+    {%- endunless %}
     {{ stx.text_after | markdownify }}
   </div>
   {%- if stx.pictures.size > 0 %}

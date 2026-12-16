@@ -1,10 +1,30 @@
 {%- comment -%}
   Draws one section. "type" says which kind; an unknown kind draws nothing.
+  bg   = the background class (Background in the editor)
+  top  = spacing and alignment classes (Space above, Space below, Alignment)
 {%- endcomment -%}
 {%- assign sec = include.section -%}
 {%- assign sid = "s" | append: include.index -%}
-{%- if sec.background == "cream" -%}{%- assign bg = " cream" -%}{%- else -%}{%- assign bg = "" -%}{%- endif -%}
-{%- if sec.space_above == "small" -%}{%- assign top = " section-tight-top" -%}{%- else -%}{%- assign top = "" -%}{%- endif -%}
+{%- case sec.background -%}
+{%- when "cream" -%}{%- assign bg = " cream" -%}
+{%- when "gray" -%}{%- assign bg = " bg-gray" -%}
+{%- when "dark" -%}{%- assign bg = " bg-dark" -%}
+{%- else -%}{%- assign bg = "" -%}
+{%- endcase -%}
+{%- case sec.space_above -%}
+{%- when "small" -%}{%- assign top = " section-tight-top" -%}
+{%- when "none" -%}{%- assign top = " pt-0" -%}
+{%- when "large" -%}{%- assign top = " pt-lg" -%}
+{%- else -%}{%- assign top = "" -%}
+{%- endcase -%}
+{%- case sec.space_below -%}
+{%- when "small" -%}{%- assign top = top | append: " pb-sm" -%}
+{%- when "none" -%}{%- assign top = top | append: " pb-0" -%}
+{%- when "large" -%}{%- assign top = top | append: " pb-lg" -%}
+{%- endcase -%}
+{%- assign sec_align = sec.align -%}
+{%- if sec_align == nil or sec_align == "" -%}{%- if sec.type == "call_to_action" or sec.type == "stats" or sec.type == "countdown" -%}{%- assign sec_align = "center" -%}{%- endif -%}{%- endif -%}
+{%- if sec_align == "center" -%}{%- assign top = top | append: " align-center" -%}{%- endif -%}
 {%- case sec.type -%}
 {%- when "page_header" -%}{% include sections/page-header.html sec=sec %}
 {%- when "big_header" -%}{% include sections/big-header.html sec=sec sid=sid %}
@@ -21,7 +41,23 @@
 {%- when "coming_soon" -%}{% include sections/coming-soon.html sec=sec sid=sid bg=bg top=top %}
 {%- when "shop_products" -%}{% include sections/shop-products.html sec=sec sid=sid bg=bg top=top %}
 {%- when "contact" -%}{% include sections/contact.html sec=sec sid=sid %}
-{%- when "newsletter" -%}<div class="wrap">{% include newsletter.html id=sid %}</div>
+{%- when "newsletter" -%}<div class="wrap">{% include newsletter.html id=sid sec=sec %}</div>
 {%- when "newsletter_archive" -%}{% include sections/newsletter-archive.html sec=sec sid=sid %}
 {%- when "social_links" -%}{% include sections/social-links.html sec=sec %}
+{%- when "faq" -%}{% include sections/faq.html sec=sec sid=sid bg=bg top=top %}
+{%- when "testimonials" -%}{% include sections/testimonials.html sec=sec sid=sid bg=bg top=top %}
+{%- when "gallery" -%}{% include sections/gallery.html sec=sec sid=sid bg=bg top=top %}
+{%- when "video" -%}{% include sections/video.html sec=sec sid=sid bg=bg top=top %}
+{%- when "call_to_action" -%}{% include sections/call-to-action.html sec=sec sid=sid top=top %}
+{%- when "events" -%}{% include sections/events.html sec=sec sid=sid bg=bg top=top %}
+{%- when "articles_list" -%}{% include sections/articles-list.html sec=sec sid=sid bg=bg top=top %}
+{%- when "podcast_list" -%}{% include sections/podcast-list.html sec=sec sid=sid bg=bg top=top %}
+{%- when "columns" -%}{% include sections/columns.html sec=sec sid=sid bg=bg top=top %}
+{%- when "logos" -%}{% include sections/logos.html sec=sec sid=sid bg=bg top=top %}
+{%- when "stats" -%}{% include sections/stats.html sec=sec sid=sid bg=bg top=top %}
+{%- when "divider" -%}{% include sections/divider.html sec=sec bg=bg %}
+{%- when "embed" -%}{% include sections/embed.html sec=sec sid=sid bg=bg top=top %}
+{%- when "countdown" -%}{% include sections/countdown.html sec=sec sid=sid bg=bg top=top %}
+{%- when "timeline" -%}{% include sections/timeline.html sec=sec sid=sid bg=bg top=top %}
+{%- when "buttons" -%}{% include sections/button-row.html sec=sec bg=bg top=top %}
 {%- endcase -%}

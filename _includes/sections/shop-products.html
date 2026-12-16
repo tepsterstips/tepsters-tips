@@ -21,11 +21,11 @@
   <div class="wrap product-grid">
     <div class="product-media"><img src="{{ sp_hero.image | relative_url }}" alt="{{ sp_hero.image_alt }}"></div>
     <div>
-      <p class="eyebrow">Featured</p>
+      <p class="eyebrow">{{ site.data.words.shop.featured_label | default: "Featured" }}</p>
       <h2>{{ sp_hero.title }}</h2>
       <p class="product-price">{{ sp_hero.price }}</p>
       <p>{{ sp_hero.summary }}</p>
-      <a class="btn btn-primary btn-large" href="{{ sp_hero.url | relative_url }}">See details {% include icon.html name="arrow" %}</a>
+      <a class="btn btn-primary btn-large" href="{{ sp_hero.url | relative_url }}">{{ site.data.words.shop.see_details | default: "See details" }} {% include icon.html name="arrow" %}</a>
     </div>
   </div>
 </section>
@@ -34,7 +34,7 @@
     <h2 id="{{ include.sid }}" class="section-title">{{ include.sec.heading | default: "Everything in the shop" }}</h2>
     <div class="product-cards">
       {%- for p in sp_all %}
-      <article class="product-card"><a href="{{ p.url | relative_url }}"><img src="{{ p.image | relative_url }}" alt="{{ p.image_alt }}" loading="lazy"><span class="video-title">{{ p.title }}</span><span>{{ p.price }}</span>{% if p.video_title and p.video_title != "" %}<span class="video-date">From the video: {{ p.video_title }}</span>{% endif %}</a></article>
+      <article class="product-card"><a href="{{ p.url | relative_url }}"><img src="{{ p.image | relative_url }}" alt="{{ p.image_alt }}" loading="lazy"><span class="video-title">{{ p.title }}</span><span>{{ p.price }}</span>{% if p.video_title and p.video_title != "" %}<span class="video-date">{{ site.data.words.shop.from_the_video | default: "From the video:" }} {{ p.video_title }}</span>{% endif %}</a></article>
       {%- endfor %}
     </div>
   </div>

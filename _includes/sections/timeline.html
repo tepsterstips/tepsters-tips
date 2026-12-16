@@ -1,0 +1,19 @@
+{%- comment -%} Dates or years down a line, each with a title and a few words. {%- endcomment -%}
+{%- assign tl = include.sec -%}
+{%- if tl.items.size > 0 %}
+<section class="section{{ include.bg }}{{ include.top }}"{% if tl.heading and tl.heading != "" %} aria-labelledby="{{ include.sid }}"{% endif %}>
+  <div class="wrap">
+    {% include sections/head.html sec=tl sid=include.sid %}
+    {% include sections/intro.html text=tl.intro %}
+    <ol class="timeline">
+      {%- for it in tl.items %}
+      <li class="tl-item">
+        {%- if it.when and it.when != "" %}<span class="tl-when">{{ it.when }}</span>{% endif %}
+        {%- if it.title and it.title != "" %}<h3>{{ it.title }}</h3>{% endif %}
+        {%- if it.text and it.text != "" %}<div class="tl-text">{{ it.text | markdownify }}</div>{% endif %}
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+{%- endif %}

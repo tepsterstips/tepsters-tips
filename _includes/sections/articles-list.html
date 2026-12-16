@@ -1,0 +1,24 @@
+{%- comment -%} The newest articles (or only newsletter issues). {%- endcomment -%}
+{%- assign al = include.sec -%}
+{%- if al.only_newsletters %}{% assign al_posts = site.categories.newsletter %}{% else %}{% assign al_posts = site.posts %}{% endif -%}
+{%- assign al_count = al.count | default: 100 -%}
+{%- if al_posts.size > 0 or al.empty_text and al.empty_text != "" %}
+<section class="section{{ include.bg }}{{ include.top }}"{% if al.heading and al.heading != "" %} aria-labelledby="{{ include.sid }}"{% endif %}>
+  <div class="wrap"><div class="search-wrap">
+    {% include sections/head.html sec=al sid=include.sid %}
+    {%- if al_posts.size > 0 %}
+    <ul class="post-list">
+      {%- for post in al_posts limit: al_count %}
+      <li>
+        <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+        <p class="post-date"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time></p>
+        <p>{{ post.description | default: post.excerpt | strip_html | truncatewords: 45 }}</p>
+      </li>
+      {%- endfor %}
+    </ul>
+    {%- else %}
+    <p>{{ al.empty_text }}</p>
+    {%- endif %}
+  </div></div>
+</section>
+{%- endif %}

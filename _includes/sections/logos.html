@@ -1,0 +1,16 @@
+{%- comment -%} A row of logos ("As seen on", partners, sponsors). {%- endcomment -%}
+{%- assign lg = include.sec -%}
+{%- if lg.logos.size > 0 %}
+<section class="section{{ include.bg }}{{ include.top }}"{% if lg.heading and lg.heading != "" %} aria-labelledby="{{ include.sid }}"{% endif %}>
+  <div class="wrap">
+    {% include sections/head.html sec=lg sid=include.sid %}
+    <ul class="logo-row{% if lg.gray %} gray{% endif %}">
+      {%- for l in lg.logos %}
+      {%- if l.picture and l.picture != "" %}
+      <li>{% if l.link and l.link != "" %}<a href="{% include sections/link.html url=l.link %}" rel="noopener">{% endif %}<img src="{{ l.picture | relative_url }}" alt="{{ l.name }}" loading="lazy">{% if l.link and l.link != "" %}</a>{% endif %}</li>
+      {%- endif %}
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}
