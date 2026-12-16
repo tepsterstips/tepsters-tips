@@ -37,6 +37,10 @@ indexable: true
 # Leave "" until Google asks for it (SETUP-CHECKLIST.md, step 15).
 google_search_console_code: ""
 
+# Other services' verification tags (Bing, Pinterest, Facebook...), each pasted
+# whole as "tag" (Pages CMS: Site settings). Only the name and code are used.
+verification_tags: []
+
 # --- YouTube ---------------------------------------------------------
 youtube:
   channel_name: Tepsters Tips
@@ -46,6 +50,15 @@ youtube:
   subscribe_url: https://www.youtube.com/@tepsterstips?sub_confirmation=1
   # true = every morning, GitHub checks YouTube and refreshes "latest videos".
   update_latest_videos: false
+
+# --- Podcast ---------------------------------------------------------
+podcast:
+  # The podcast's RSS feed address, from the podcast host. Leave "" to type
+  # episodes by hand (Pages CMS: Podcast episodes).
+  feed_url: ""
+  # true = every morning, GitHub reads the feed and lists new episodes
+  # (tools/update_podcast.py, .github/workflows/update-podcast.yml).
+  update_from_feed: false
 
 # --- Contact ---------------------------------------------------------
 contact:

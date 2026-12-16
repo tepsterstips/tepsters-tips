@@ -1,12 +1,14 @@
 {%- comment -%} A row of buttons. Use: {% include sections/buttons.html buttons=list size="large" %} {%- endcomment -%}
 {%- if include.buttons.size > 0 -%}
+{%- comment -%} Without size=, include.size would be the number of things passed in. {%- endcomment -%}
+{%- assign b_size = "" -%}{%- if include.size and include.size != 1 %}{% assign b_size = include.size %}{% endif -%}
 <div class="btn-row">
   {%- for btn in include.buttons %}
   {%- assign btn_link = btn.link | default: "/" -%}
   {%- assign btn_first = btn_link | slice: 0 -%}
   {%- if btn_first == "/" %}{% assign btn_href = btn_link | relative_url %}{% else %}{% assign btn_href = btn_link %}{% endif -%}
   {%- assign btn_track = btn.label | slugify -%}
-  <a class="btn btn-{{ btn.style | default: 'primary' }}{% if include.size %} btn-{{ include.size }}{% endif %}" href="{{ btn_href }}"{% if btn_first != "/" %} rel="noopener"{% endif %} data-track="button-{{ btn_track }}">
+  <a class="btn btn-{{ btn.style | default: 'primary' }}{% if b_size != "" %} btn-{{ b_size }}{% endif %}" href="{{ btn_href }}"{% if btn_first != "/" %} rel="noopener"{% endif %} data-track="button-{{ btn_track }}">
     {%- if btn.icon == "arrow" -%}{{ btn.label }} {% include icon.html name="arrow" %}
     {%- elsif btn.icon and btn.icon != "none" -%}{% include icon.html name=btn.icon %}<span>{{ btn.label }}</span>
     {%- else -%}{{ btn.label }}{%- endif -%}

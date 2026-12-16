@@ -65,7 +65,9 @@ change. Keep answers short, and give one complete file per message.
   `cards`, `story`, `quote`, `faq`, `timeline`, `stats`, `featured_book`, `books`,
   `testimonials`, `shop_products`, `coming_soon`, `videos`, `video`, `embed`, `custom_code`,
   `podcast_list`, `events`, `countdown`, `articles_list`, `newsletter`, `newsletter_archive`,
-  `contact`, `social_links`, `logos`, `qr_codes`, `buttons` and `divider`. The fields each type takes are
+  `contact`, `social_links`, `logos`, `qr_codes`, `buttons`, `divider`, `link_buttons` (a
+  stack of big buttons for a link-in-bio page) and `press_kit` (bios with Copy buttons, files
+  to download). The fields each type takes are
   listed in `.pages.yml`. Most types also take the style keys `background` (`plain`, `cream`,
   `gray`, `dark`), `space_above` and `space_below` (`normal`, `small`, `none`, `large`),
   `align` (`left`, `center`) and `hide`. To change a page's words, edit the values in its
@@ -128,7 +130,10 @@ change. Keep answers short, and give one complete file per message.
 | Channel topics (Videos and Work with me pages) | `_data/channel_topics.yml` |
 | Shop products (one file per product; copy `example-product.md`) | `_products/*.md` |
 | Articles / newsletter archive | `_posts/YYYY-MM-DD-title.md` |
-| Podcast episodes (future) | `_data/podcast.yml` (Pages CMS: **Podcast episodes**) |
+| Podcast episodes | Typed: `_data/podcast.yml` (Pages CMS: **Podcast episodes**). From the feed: `_data/podcast_feed.json`, written each morning by `tools/update_podcast.py` (`.github/workflows/update-podcast.yml`) when `podcast: update_from_feed: true` and `feed_url` are set in `_config.yml`; never edit it by hand. |
+| Domain records (DNS) | `_data/dns.yml` (Pages CMS: **Settings**, **Domain records**). Saving it runs `.github/workflows/update-dns.yml`, which sends the records to Porkbun with `tools/update_dns.py` (only adds; never deletes; refuses the website's own A/AAAA/ALIAS/CNAME records on the domain and `www`). The result is written to `_data/dns_status.yml`. Needs the repository secrets `PORKBUN_API_KEY` and `PORKBUN_SECRET_API_KEY`. |
+| Verification tags for other services | `verification_tags:` in `_config.yml`, a list of `{ service, tag }` with the whole `<meta>` tag pasted; `_layouts/default.html` uses only its name and content. |
+| Simple page (no menu, footer or announcement bar) | `simple: true` in a `pages/` page's front matter. |
 | Policy pages (privacy, terms, cookies, accessibility, affiliate disclosure, shipping and returns) | `privacy.md`, `terms.md`, `cookies.md`, `accessibility.md`, `affiliate-disclosure.md`, `shop-policies.md` (Pages CMS: **Policy pages**; keep their `{% if %}` lines) |
 | Daily "latest videos" refresh | `.github/workflows/update-latest-videos.yml` runs `tools/update_latest_videos.py` each morning only when `youtube.update_latest_videos: true` |
 | Pages built from sections (content in front matter) | `index.html` (home), `videos.html`, `books.html`, `shop.html`, `about.html`, `work-with-me.html`, `contact.html`, `newsletter.html`, `articles.html`, `podcast.html`, `404.html`, `pages/*.html` |

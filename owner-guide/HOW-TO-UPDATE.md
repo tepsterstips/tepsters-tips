@@ -40,8 +40,9 @@ needs; you can ignore the **Upgrade plan** box in the editor.
   topics), **Shop items**, **Podcast episodes** (add an episode and a Podcast page and footer
   link appear by themselves).
 - **Settings:** **Site settings** (the site's name and tagline, your email, the contact form,
-  the newsletter, the shop, Amazon links, visitor counts, daily video updates and Google),
-  **Policy pages**, and **Redirects (old addresses)**.
+  the newsletter, the shop, Amazon links, visitor counts, daily video and podcast updates, and
+  verification codes for Google and other services), **Policy pages**, **Redirects (old
+  addresses)**, and **Domain records** (DNS records for your domain, after setup step 16).
 
 **Change a page:** open it under **Pages**. Each page is a list of **sections** from top to
 bottom. Each section shows its number and heading, with a gray tag saying what kind it is.
@@ -76,8 +77,10 @@ it. Each page in the editor has a **Live at** link under its first box that open
   and a **Show it** button first, so the other site loads only if they choose.
 - **Dates:** Events and appearances (past ones hide by themselves the day after), Countdown to
   a date (book launch, premiere...).
-- **Staying in touch:** Latest articles, Newsletter sign-up box, List of past newsletters,
-  Contact cards and message form, Social media buttons, QR codes.
+- **Staying in touch:** Latest articles, Newsletter sign-up box (it can offer a free gift),
+  List of past newsletters, Contact cards and message form, Social media buttons, QR codes,
+  **Link buttons** (a stack of big buttons for a link-in-bio page), and **Press kit** (bios
+  with a Copy button, and photos and files to download).
 - **Code from another service (store buttons, sign-up forms):** paste the code a store,
   payment service or newsletter service gives you (a Buy button, a cart, a sign-up form) and
   it shows right on the page. Unlike **Map, podcast player or other site's box**, it shows
@@ -180,7 +183,26 @@ upload with the same name as an existing picture asks whether to keep both or re
   and it's right for you, empty the **Reminder box at the top** and save, and the box goes.
 - **Send an old address to a new page** (say you renamed a page, or printed an address on a
   flyer): **Settings**, **Redirects (old addresses)**, **New redirect**, type the old address
-  (like `/old-page/`) and where it should go, **Create entry**.
+  (like `/old-page/`) and where it should go, **Create entry**. If the new address is itself
+  an old one, visitors go straight to the final page (and home if two point at each other).
+- **A link-in-bio page** (the one link in your YouTube, Instagram or TikTok profile):
+  **More pages**, **New page**, name it (for example `Links`, so its address is
+  `www.tepsterstips.com/links/`), turn on **Simple page** (no menu or footer), and add a **Link
+  buttons** section: a photo, your name, a line, and a button for each place. It can start
+  with your newest video and end with your social media icons. Paste that page's address into
+  your profiles.
+- **A press kit** (for podcast hosts, event organizers and reviewers): add a **Press kit**
+  section to **Work with me** or a page of its own. Add bios of different lengths (each gets a
+  **Copy** button) and photos or files to download (a headshot, book covers, a one-page media
+  kit). Upload a file, or paste a link to a shared folder.
+- **Offer a free gift for signing up:** setup step 8 explains it. The gift line and picture go
+  in **Words around the site**, **Newsletter box**, or in a single sign-up box.
+- **Podcast episodes from your feed:** setup step 9. Episodes typed into **Podcast episodes**
+  still show, and typing an episode with the same title as one from the feed changes its
+  words. The Podcast episodes section can show a play button for each episode.
+- **Add a record to your domain** (a service asks you to add a TXT, MX or CNAME record):
+  **Settings**, **Domain records**, after the one-time setup in step 16. Records are only ever
+  added; change or remove one at Porkbun.
 
 **Turn anything on or off:** every part of the site has a switch, so you can try something
 and take it away again without deleting it.

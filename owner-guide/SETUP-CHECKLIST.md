@@ -107,9 +107,10 @@ You asked for a full, separate inbox (like `hello@tepsterstips.com`). Options:
 
 Each service shows the DNS records to add (usually **MX** and **TXT** records) in Porkbun's DNS
 for tepsterstips.com. Until the address is in your own Porkbun account (step 6), send those
-records to the person who built the site to add. Then, in the click editor, open **Site
-settings** and type the address under **Contact**, **Email address shown on the site**, and click
-**Save**. It will appear on the Contact page and in the footer.
+records to the person who built the site to add. After that, add them at Porkbun yourself, or
+in the click editor under **Settings**, **Domain records** once step 16 is done. Then, in the
+click editor, open **Site settings** and type the address under **Contact**, **Email address
+shown on the site**, and click **Save**. It will appear on the Contact page and in the footer.
 
 ## 8. Newsletter (30 minutes)
 
@@ -136,12 +137,23 @@ When you send an issue, you can also post it on the site so it shows in the arch
 editor, **Articles and newsletters**, **New article**, and choose **Newsletter issue** under
 **Kind**.
 
+**A free gift for signing up** (for example a book's first chapter) often gets more people to
+sign up. Set up the newsletter service's welcome email (if it has one) to send the gift or a
+link to it. Then tell visitors about it: in the editor, **Design**, **Words around the site**,
+**Newsletter box**, fill in **Free gift line on every sign-up box** and, if you like, a
+**Picture of the gift**. A single sign-up box can have its own gift line instead.
+
 ## 9. Keep "latest videos" updating by itself (1 minute)
 
 The site already shows your latest videos as of the day it was built. To refresh them every
 morning automatically: in the click editor, open **Site settings**, go to **YouTube**, turn on
 **Update the latest videos every morning**, and click **Save**. From the next morning, GitHub
 checks YouTube and updates the list when there's a new video. Turn it off the same way.
+
+**If you start a podcast,** the Podcast page can fill itself in the same way: under **Site
+settings**, **Podcast**, paste the podcast's **RSS feed address** (your podcast host shows it),
+turn on **Fill in new episodes from the feed every morning**, and click **Save**. About a minute
+later, and every morning after, new episodes appear on the Podcast page.
 
 ## 10. Contact form (10 minutes)
 
@@ -242,6 +254,44 @@ which searches bring people to it.
 3. In the click editor, open **Site settings**, paste it into **Google verification code**, and
    click **Save**. Wait 2 minutes, then click **Verify** in Search Console.
 4. Under **Sitemaps**, submit `https://www.tepsterstips.com/sitemap.xml`.
+
+**Other search engines and services** (Bing, Pinterest, Facebook and others) ask for the same
+kind of tag. Copy the **whole** tag they show, then in **Site settings**, under **Other services'
+verification tags**, click **Add item**, type the service's name, paste the tag, and click
+**Save**. If a service offers a DNS record instead, you can add that under **Domain records**
+(step 16).
+
+## 16. Domain records from the editor (15 minutes, optional, after step 6)
+
+Services sometimes ask you to add a record to your domain's DNS: an email service (step 7), a
+search engine or a newsletter service proving the domain is yours. You can always add these at
+Porkbun. This step lets you add them in the click editor instead. It is safe by design: the
+editor can only **add** records, never delete one, and it can't touch the records that keep the
+website working (the table at the end of this page).
+
+1. **Porkbun, make a key:** sign in at **porkbun.com**, click **ACCOUNT** at the top right and
+   choose **API Access**. Give the key a title (for example `website editor`), choose its
+   permissions so it can change DNS records, and click **Create API Key**. A box shows your
+   **API Key** and **Secret Key**. Keep the page open: the secret key is shown only once.
+2. **Porkbun, allow it for this domain:** **ACCOUNT**, **Domain Management**, find
+   tepsterstips.com, click **Details** at the far right, and turn on **API Access**.
+3. **GitHub, store the key:** open **github.com/tepsterstips/tepsters-tips**, click **Settings**,
+   then in the left menu **Secrets and variables**, **Actions**. Click **New repository
+   secret**, type the name `PORKBUN_API_KEY`, paste the API Key, and click **Add secret**. Do it
+   again with the name `PORKBUN_SECRET_API_KEY` and the Secret Key. Nobody can read a secret
+   back once it's saved, not even you, and the site's code is public but the secrets are not.
+4. **Try it:** in the click editor, **Settings**, **Domain records**. Click **Add item** under
+   **Records to add** and fill in the record exactly as the service gave it (**Type**, **Host**,
+   **Value**, and for an MX record its **Priority**). Leave **Test run only** on, turn on **Send
+   these records to Porkbun**, and click **Save**.
+5. About a minute later, open **Domain records: last result**. It lists what would be added. If
+   it looks right, go back, turn off **Test run only**, and click **Save**. The result page then
+   says **Added**. DNS changes can take a while to reach everyone.
+
+To **change or remove** a record, do it at Porkbun (**Domain Management**, **Details**, **DNS**).
+To have GitHub email you if a run fails: on github.com click your picture, **Settings**,
+**Notifications**, and under **System**, **Actions** choose **Email** or **Only notify for failed
+workflows**.
 
 ---
 

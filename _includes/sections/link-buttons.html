@@ -1,0 +1,45 @@
+{%- comment -%}
+  A stack of big buttons, like a link-in-bio page: an optional round photo,
+  a name and a line, the newest YouTube video, the buttons, then the social
+  media icons. Buttons to a page of this site that is switched off are left out.
+{%- endcomment -%}
+{%- assign lb = include.sec -%}
+{%- if off_urls == nil %}{% include off-pages.html %}{% endif -%}
+{%- assign lb_heading = lb.heading | default: "" | strip -%}
+{%- assign lb_tag = "h2" -%}
+{%- if page.simple == true and include.sid == "s1" %}{% assign lb_tag = "h1" %}{% endif -%}
+<section class="section{{ include.bg }}{{ include.top }}"{% if lb_heading != "" %} aria-labelledby="{{ include.sid }}"{% endif %}>
+  <div class="wrap link-page">
+    {%- if lb.picture and lb.picture != "" %}
+    <img class="link-page-photo" src="{{ lb.picture | relative_url }}" alt="{{ lb.picture_alt }}" width="112" height="112">
+    {%- endif %}
+    {%- if lb_heading != "" %}
+    <{{ lb_tag }} id="{{ include.sid }}" class="link-page-name">{{ lb_heading }}</{{ lb_tag }}>
+    {%- endif %}
+    {%- if lb.intro and lb.intro != "" %}
+    <p class="link-page-intro">{{ lb.intro }}</p>
+    {%- endif %}
+    {%- if lb.show_latest_video != false %}
+    {%- assign lb_video = site.data.latest_videos | where_exp: "v", "v.short != true" | first -%}
+    {%- if lb_video %}
+    {%- assign lb_vlabel = lb.video_label | default: "Newest video" %}
+    <div class="link-page-video">{% include video-card.html video=lb_video label=lb_vlabel %}</div>
+    {%- endif %}
+    {%- endif %}
+    <ul class="link-page-list">
+      {%- for l in lb.links %}
+      {%- assign l_link = l.link | default: "" | strip -%}
+      {%- if l.hide == true or l_link == "" or l.label == nil or l.label == "" %}{% continue %}{% endif -%}
+      {%- include menu-link-off.html url=l_link -%}
+      {%- if link_off %}{% continue %}{% endif -%}
+      {%- assign l_first = l_link | slice: 0 -%}
+      {%- if l_first == "/" %}{% assign l_href = l_link | relative_url %}{% else %}{% assign l_href = l_link %}{% endif -%}
+      <li><a class="btn btn-large {% if l.highlight %}btn-primary{% else %}btn-secondary{% endif %}" href="{{ l_href }}"{% if l_first != "/" %} rel="noopener"{% endif %} data-track="link-{{ l.label | slugify }}">
+        {%- if l.icon and l.icon != "none" and l.icon != "arrow" %}{% include icon.html name=l.icon %}{% endif %}<span>{{ l.label }}</span></a></li>
+      {%- endfor %}
+    </ul>
+    {%- if lb.show_social_links != false %}
+    {% include social-links.html class="link-page-social" %}
+    {%- endif %}
+  </div>
+</section>

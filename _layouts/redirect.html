@@ -5,6 +5,17 @@
 {%- endcomment -%}
 {%- assign to_raw = page.to | default: "" | strip -%}
 {%- if to_raw == "" or to_raw == page.url or to_raw == page.permalink %}{% assign to_raw = "/" %}{% endif -%}
+{%- comment -%}
+  When the new address is itself an old address with its own redirect, go
+  straight to where that one points, or home if it points back here (a loop).
+{%- endcomment -%}
+{%- assign to_next = site.redirects | where: "url", to_raw | first -%}
+{%- unless to_next %}{% assign to_slash = to_raw | append: "/" %}{% assign to_next = site.redirects | where: "url", to_slash | first %}{% endunless -%}
+{%- if to_next and to_next.url != page.url -%}
+  {%- assign to_after = to_next.to | default: "/" | strip -%}
+  {%- assign to_after_slash = to_after | append: "/" -%}
+  {%- if to_after == page.url or to_after_slash == page.url or to_after == page.permalink or to_after == to_next.url %}{% assign to_raw = "/" %}{% else %}{% assign to_raw = to_after %}{% endif -%}
+{%- endif -%}
 {%- assign to_first = to_raw | slice: 0 -%}
 {%- if to_first == "/" %}{% assign to_url = to_raw | absolute_url %}{% else %}{% assign to_url = to_raw %}{% endif -%}
 <html lang="{{ site.lang | default: 'en-US' }}">

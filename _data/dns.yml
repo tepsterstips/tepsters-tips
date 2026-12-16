@@ -1,0 +1,9 @@
+# Domain records (DNS) for the site's domain, edited in Pages CMS under
+# Settings > Domain records. When "enabled" is true, every save sends them to
+# Porkbun (.github/workflows/update-dns.yml, tools/update_dns.py). Records are
+# only added, never deleted; the website's own records can't be changed here.
+# One-time setup first: owner-guide/SETUP-CHECKLIST.md, step 16.
+enabled: false
+test_only: true
+domain: tepsterstips.com
+records: []

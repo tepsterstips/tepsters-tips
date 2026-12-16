@@ -1,0 +1,49 @@
+{%- comment -%}
+  Press kit: bios with a Copy button, and photos and files to download.
+  A download uses its uploaded file, or else its link. A photo file shows
+  itself as the preview when no preview picture is given.
+{%- endcomment -%}
+{%- assign pk = include.sec -%}
+{%- assign pw = site.data.words.press -%}
+{%- assign pk_bios = pk.bios | where_exp: "b", "b.text" -%}
+{%- assign pk_files = "" | split: "" -%}
+{%- for d in pk.downloads %}{% assign d_url = d.file | default: d.link | default: "" | strip %}{% if d_url != "" and d.hide != true %}{% assign pk_files = pk_files | push: d %}{% endif %}{% endfor -%}
+{%- if pk_bios.size > 0 or pk_files.size > 0 or pk.buttons.size > 0 %}
+<section class="section{{ include.bg }}{{ include.top }}"{% if pk.heading and pk.heading != "" %} aria-labelledby="{{ include.sid }}"{% endif %}>
+  <div class="wrap">
+    {% include sections/head.html sec=pk sid=include.sid %}
+    {% include sections/intro.html text=pk.intro %}
+    {%- if pk_bios.size > 0 %}
+    <div class="press-bios">
+      {%- for b in pk_bios %}
+      {%- assign b_id = include.sid | append: "-bio-" | append: forloop.index %}
+      <article class="press-bio">
+        <div class="press-bio-top">
+          {%- if b.title and b.title != "" %}<h3>{{ b.title }}</h3>{% endif %}
+          <button class="btn btn-small btn-ghost" type="button" data-copy="{{ b_id }}" data-copied="{{ pw.copied | default: 'Copied' }}" hidden>{{ pw.copy | default: "Copy" }}<span class="sr-only"> {{ b.title }}</span></button>
+        </div>
+        <div id="{{ b_id }}" class="press-bio-text">{{ b.text | strip | newline_to_br }}</div>
+      </article>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+    {%- if pk_files.size > 0 %}
+    <ul class="press-files">
+      {%- for d in pk_files %}
+      {%- assign d_file = d.file | default: "" | strip -%}
+      {%- if d_file != "" %}{% assign d_href = d_file | relative_url %}{% else %}{% assign d_href = d.link | strip %}{% endif -%}
+      {%- assign d_pic = d.picture | default: "" | strip -%}
+      {%- if d_pic == "" and d_file != "" %}{% assign d_ext = d_file | split: "." | last | downcase %}{% if d_ext == "jpg" or d_ext == "jpeg" or d_ext == "png" or d_ext == "webp" or d_ext == "gif" %}{% assign d_pic = d_file %}{% endif %}{% endif %}
+      <li class="press-file">
+        {%- if d_pic != "" %}<img src="{{ d_pic | relative_url }}" alt="" loading="lazy" width="240" height="180">{% endif %}
+        <span class="press-file-name">{{ d.label | default: pw.download | default: "Download" }}</span>
+        {%- if d.note and d.note != "" %}<span class="press-file-note">{{ d.note }}</span>{% endif %}
+        <a class="btn btn-small btn-secondary" href="{{ d_href }}"{% if d_file != "" %} download{% else %} rel="noopener"{% endif %} data-track="press-{{ d.label | slugify }}">{% include icon.html name="download" %}<span>{{ pw.download | default: "Download" }}<span class="sr-only"> {{ d.label }}</span></span></a>
+      </li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+    {%- if pk.buttons.size > 0 %}{% include sections/buttons.html buttons=pk.buttons %}{% endif %}
+  </div>
+</section>
+{%- endif %}

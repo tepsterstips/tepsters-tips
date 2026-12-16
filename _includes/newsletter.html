@@ -2,6 +2,8 @@
   Newsletter sign-up. Shows a form, a link, or (until a service is chosen)
   an invitation to subscribe on YouTube. Settings: newsletter in _config.yml.
   Words: the section's own (if filled in), else "Words around the site".
+  A free gift line and picture (e.g. a first chapter) show when filled in; the
+  gift itself is sent by the newsletter service's welcome email.
 {%- endcomment -%}
 {%- if site.newsletter.enabled != false -%}
 {%- assign nw = site.data.words.newsletter -%}
@@ -9,13 +11,22 @@
 {%- assign nl_eyebrow = ns.eyebrow | default: nw.eyebrow | default: "Newsletter" -%}
 {%- assign nl_heading = ns.heading | default: nw.heading | default: "Discover something new." -%}
 {%- assign nl_text = ns.text | default: nw.text -%}
+{%- assign nl_gift = ns.gift | default: nw.gift | default: "" | strip -%}
+{%- assign nl_gift_pic = ns.gift_picture | default: nw.gift_picture | default: "" | strip -%}
+{%- if ns.gift_picture and ns.gift_picture != "" %}{% assign nl_gift_alt = ns.gift_alt %}{% else %}{% assign nl_gift_alt = nw.gift_alt %}{% endif -%}
 <section class="newsletter{% if include.compact %} newsletter-compact{% endif %}" aria-labelledby="nl-{{ include.id | default: 'main' }}">
   <div class="newsletter-text">
+    {%- if nl_gift_pic != "" and include.compact != true %}
+    <img class="nl-gift-pic" src="{{ nl_gift_pic | relative_url }}" alt="{{ nl_gift_alt }}" width="120" height="160" loading="lazy">
+    {%- endif %}
     {%- if nl_eyebrow != "" %}
     <p class="eyebrow">{{ nl_eyebrow }}</p>{% endif %}
     <h2 id="nl-{{ include.id | default: 'main' }}">{{ nl_heading }}</h2>
     {%- if nl_text and nl_text != "" %}
     <p>{{ nl_text }}</p>{% endif %}
+    {%- if nl_gift != "" %}
+    <p class="nl-gift">{% include icon.html name="gift" %}<span>{{ nl_gift }}</span></p>
+    {%- endif %}
   </div>
   <div class="newsletter-action">
     {%- if site.newsletter.form_action and site.newsletter.form_action != "" %}

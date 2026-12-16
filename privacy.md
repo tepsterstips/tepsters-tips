@@ -19,6 +19,9 @@ This website belongs to {{ site.author_name }} ("I", "me"), the creator of Tepst
 - **Visitor counts.** The site does not currently count or track visitors.
 {%- endif %}
 - **Your display choices.** If you change the text size or contrast, or close the announcement strip at the top, that choice is saved in your own browser (local storage) so it is remembered next time. It never leaves your device.
+{%- if site.podcast.update_from_feed == true %}
+- **Podcast player.** The Podcast page can play episodes on the page. The sound is loaded from the podcast host only when you press play; that host's own privacy policy applies.
+{%- endif %}
 {%- include uses-embeds.html %}{% if uses_embeds %}
 - **Boxes from other websites.** Some pages can show a box from another website, such as a map or a player. Nothing is loaded from that website until you click **Show it**; after that, its own privacy policy applies.
 {%- endif %}{% if uses_code %}

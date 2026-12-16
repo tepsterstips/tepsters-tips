@@ -1,0 +1,18 @@
+{%- comment -%}
+  An episode's length from a feed: "2533" (seconds), "42:13" or "01:05:00".
+  Sets pd_out to "42 min" or "1 h 5 min" (empty when unknown).
+{%- endcomment -%}
+{%- assign pd_raw = include.value | append: "" | strip -%}
+{%- assign pd_out = "" -%}
+{%- assign pd_min = -1 -%}
+{%- if pd_raw contains ":" -%}
+  {%- assign pd_parts = pd_raw | split: ":" -%}
+  {%- if pd_parts.size == 3 %}{% assign pd_min = pd_parts[0] | plus: 0 | times: 60 | plus: pd_parts[1] %}{% elsif pd_parts.size == 2 %}{% assign pd_min = pd_parts[0] | plus: 0 %}{% endif -%}
+{%- elsif pd_raw != "" -%}
+  {%- assign pd_rest = pd_raw | remove: "0" | remove: "1" | remove: "2" | remove: "3" | remove: "4" | remove: "5" | remove: "6" | remove: "7" | remove: "8" | remove: "9" -%}
+  {%- if pd_rest == "" %}{% assign pd_min = pd_raw | plus: 0 | divided_by: 60 %}{% endif -%}
+{%- endif -%}
+{%- if pd_min > 0 -%}
+  {%- assign pd_h = pd_min | divided_by: 60 -%}{%- assign pd_m = pd_min | modulo: 60 -%}
+  {%- if pd_h > 0 %}{% assign pd_out = pd_h | append: " h" %}{% if pd_m > 0 %}{% assign pd_out = pd_out | append: " " | append: pd_m | append: " min" %}{% endif %}{% else %}{% assign pd_out = pd_m | append: " min" %}{% endif -%}
+{%- endif -%}

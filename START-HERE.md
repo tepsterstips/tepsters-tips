@@ -15,8 +15,9 @@ website fee, no website builder, and nothing locked in. Here is what you need to
   prints and bookmarks, audiobooks). When you're ready, you add products and switch it on.
   Each item's **Buy** buttons link to whichever store or payment service you choose.
 - **Ready to switch on when you want them:** a contact form that emails you, a newsletter
-  sign-up, reviews and quotes, social media links in the header and footer, and visitor
-  counts.
+  sign-up (with an optional free gift), reviews and quotes, social media links in the header
+  and footer, visitor counts, a link-in-bio page, a press kit, podcast episodes that fill in
+  from your feed, and domain (DNS) records you can add from the editor.
 - **A click editor (Pages CMS):** change words and pictures; add, move, hide or delete
   sections from more than 30 kinds (galleries, questions and answers, events, a countdown,
   reviews, maps and more); make new pages; pick colors (or your own), fonts, shapes and the

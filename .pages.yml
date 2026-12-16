@@ -736,6 +736,7 @@ components:
           - { name: link_url, component: link_url }
           - { name: count, type: number, label: How many episodes, default: 3, options: { min: 1, max: 100 } }
           - { name: empty_text, type: text, label: Words shown before the first episode, description: Leave empty to hide the section until there are episodes. }
+          - { name: show_player, type: boolean, label: Show a play button for episodes read from the feed, default: false, description: "Visitors can listen on the page. The sound loads from the podcast host only when they press play." }
           - { name: background, component: background }
           - { name: space_above, component: space_above }
           - { name: space_below, component: space_below }
@@ -766,6 +767,60 @@ components:
           - { name: show_past, type: boolean, label: Keep past events on the page, default: false }
           - { name: empty_text, type: text, label: Words shown when nothing is coming up, default: No events are planned right now. Check back soon. }
           - { name: align, component: align }
+          - { name: background, component: background }
+          - { name: space_above, component: space_above }
+          - { name: space_below, component: space_below }
+          - { name: hide, component: hide }
+      - name: link_buttons
+        label: Link buttons (a stack of big buttons, for a link-in-bio page)
+        description: "For the one link in your YouTube, Instagram or TikTok profile. Put it on a page of its own under More pages and turn on that page's Simple page switch."
+        fields:
+          - { name: picture, type: image, label: Round photo or logo at the top (optional) }
+          - { name: picture_alt, type: string, label: Describe the picture (for people who can't see it) }
+          - { name: heading, type: string, label: Name or heading (optional) }
+          - { name: intro, type: text, label: A line under it (optional) }
+          - { name: show_latest_video, type: boolean, label: Start with your newest YouTube video, default: true }
+          - { name: video_label, type: string, label: Small label over the video, default: Newest video }
+          - name: links
+            type: object
+            label: Buttons
+            list: { collapsible: { collapsed: true, summary: "{fields.label}" } }
+            fields:
+              - { name: label, type: string, label: Words on the button, required: true }
+              - { name: link, type: string, label: Where it goes, required: true, description: "A page on this site starts with /, e.g. /books/ . Another site starts with https://" }
+              - { name: icon, component: icon }
+              - { name: highlight, type: boolean, label: Make this button stand out (dark), default: false }
+              - { name: hide, type: boolean, label: Hide this button, default: false }
+          - { name: show_social_links, type: boolean, label: Show the social media icons underneath, default: true }
+          - { name: background, component: background }
+          - { name: space_above, component: space_above }
+          - { name: space_below, component: space_below }
+          - { name: hide, component: hide }
+      - name: press_kit
+        label: Press kit (bios to copy, photos and files to download)
+        fields:
+          - { name: eyebrow, component: eyebrow }
+          - { name: heading, component: heading, default: Press kit }
+          - { name: intro, component: intro }
+          - name: bios
+            type: object
+            label: Bios (each gets a Copy button)
+            list: { collapsible: { collapsed: true, summary: "{fields.title}" } }
+            fields:
+              - { name: title, type: string, label: Title, required: true, description: "e.g. Short bio (50 words)" }
+              - { name: text, type: text, label: The bio, required: true }
+          - name: downloads
+            type: object
+            label: Photos and files to download
+            list: { collapsible: { collapsed: true, summary: "{fields.label}" } }
+            fields:
+              - { name: label, type: string, label: Name, required: true, description: "e.g. Headshot (high resolution), Book cover, One-page media kit" }
+              - { name: file, type: file, label: "The file (photo, PDF or ZIP)" }
+              - { name: link, type: string, label: Or a link to it, description: "Used when no file is uploaded, e.g. a shared Google Drive or Dropbox folder." }
+              - { name: picture, type: image, label: Small preview picture (optional), description: A photo file shows itself when this is empty. }
+              - { name: note, type: string, label: Small note (optional), description: "e.g. JPG, 3 MB" }
+              - { name: hide, type: boolean, label: Hide this download, default: false }
+          - { name: buttons, component: buttons }
           - { name: background, component: background }
           - { name: space_above, component: space_above }
           - { name: space_below, component: space_below }
@@ -824,6 +879,9 @@ components:
           - { name: eyebrow, type: string, label: Small label (optional), description: Leave these three empty to use the words from Words around the site. }
           - { name: heading, type: string, label: Heading (optional) }
           - { name: text, type: text, label: Words under the heading (optional) }
+          - { name: gift, type: string, label: Free gift line (optional), description: "e.g. Free: the first chapter of my book. Send the gift itself from your newsletter service's welcome email (setup checklist, step 8). Leave empty to use the one in Words around the site." }
+          - { name: gift_picture, type: image, label: Picture of the gift (optional), description: e.g. the book cover. }
+          - { name: gift_alt, type: string, label: Describe the picture (for people who can't see it) }
           - { name: hide, component: hide }
       - name: newsletter_archive
         label: List of past newsletters
@@ -989,6 +1047,7 @@ content:
         fields:
           - { name: title, component: page_fields_title, required: true, description: "The page's address is its name in small letters with dashes: Speaking Events is at www.tepsterstips.com/speaking-events/ . Add it to the Menu to link to it." }
           - { name: published, type: boolean, label: Show this page on the site, default: true, description: Turn off to take the page down without deleting it. }
+          - { name: simple, type: boolean, label: "Simple page: no menu, footer or announcement bar", default: false, description: "For a link-in-bio page (the link in your YouTube or Instagram profile). Pair it with a Link buttons section." }
           - { name: description, component: page_fields_description }
           - { name: image, component: page_fields_image }
           - { name: sitemap, component: page_fields_sitemap }
@@ -1331,6 +1390,9 @@ content:
               - { name: link_button, type: string, label: Button words when you use a sign-up page link }
               - { name: not_ready_text, type: text, label: Words shown until a newsletter service is set up }
               - { name: not_ready_button, type: string, label: Button shown until then }
+              - { name: gift, type: string, label: "Free gift line on every sign-up box (optional)", description: "e.g. Free: the first chapter of my book. The newsletter service's welcome email sends the gift (setup checklist, step 8)." }
+              - { name: gift_picture, type: image, label: Picture of the gift (optional) }
+              - { name: gift_alt, type: string, label: Describe the picture }
           - name: contact
             type: object
             label: Contact page
@@ -1435,6 +1497,13 @@ content:
               - { name: hours, type: string, label: Hours }
               - { name: minutes, type: string, label: Minutes }
               - { name: seconds, type: string, label: Seconds }
+          - name: press
+            type: object
+            label: Press kit
+            fields:
+              - { name: copy, type: string, label: Button that copies a bio }
+              - { name: copied, type: string, label: What that button says after copying }
+              - { name: download, type: string, label: Download button }
           - name: display
             type: object
             label: Text size and contrast panel
@@ -1665,7 +1734,7 @@ content:
         list: { collapsible: { collapsed: true, summary: "{fields.label}" } }
         fields:
           - { name: label, type: string, label: Words on the button, required: true, description: "e.g. Buy now, Buy on Etsy, Buy a signed copy" }
-          - { name: url, type: string, label: Link, required: true, description: Starts with https:// }
+          - { name: url, type: string, label: Link, required: true, description: "Starts with https://" }
           - name: style
             type: select
             label: Color
@@ -1716,6 +1785,14 @@ content:
           - { name: description, type: text, label: Description for Google, description: Used for any page that has no description of its own. }
           - { name: indexable, type: boolean, label: Let Google and other search engines list the site, description: Turn off to hide the whole site from search results. }
           - { name: google_search_console_code, type: string, label: Google verification code, description: "Optional. From Google Search Console's HTML tag: paste only the code inside content=\"...\" (setup step 15)." }
+          - name: verification_tags
+            type: object
+            label: Other services' verification tags (Bing, Pinterest, Facebook and others)
+            description: "When a service asks you to add a meta tag to your site to prove it's yours, paste the whole tag here, e.g. <meta name=\"msvalidate.01\" content=\"1234ABCD\" />. Only its name and code are used."
+            list: { collapsible: { collapsed: true, summary: "{fields.service}" } }
+            fields:
+              - { name: service, type: string, label: Which service (for your own reference) }
+              - { name: tag, type: string, label: The whole tag, required: true }
           - name: contact
             type: object
             label: Contact
@@ -1758,6 +1835,12 @@ content:
               - { name: channel_id, type: string, label: Channel id, description: The code starting with UC in the channel's advanced settings. Used to find the latest videos. }
               - { name: subscribe_url, type: string, label: Subscribe button link }
               - { name: update_latest_videos, type: boolean, label: Update the latest videos every morning, description: Turn on and GitHub checks YouTube each morning and refreshes the latest videos on the site. }
+          - name: podcast
+            type: object
+            label: Podcast
+            fields:
+              - { name: feed_url, type: string, label: The podcast's RSS feed address (optional), description: "From your podcast host (for example under Distribution or RSS feed). It starts with https:// ." }
+              - { name: update_from_feed, type: boolean, label: Fill in new episodes from the feed every morning, default: false, description: "Turn on and GitHub reads the feed each morning (and a minute after you save these settings) and lists new episodes on the Podcast page. Episodes typed into Podcast episodes still show; typing one with the same title changes its words." }
           - name: analytics
             type: object
             label: Visitor counts
@@ -1792,3 +1875,44 @@ content:
             description: "Starts and ends with /, e.g. /new-book/ . It must not be the address of a page that exists."
             pattern: { regex: '^/[A-Za-z0-9._~/-]*(/|\.html)$', message: "Start and end with /, e.g. /new-book/" }
           - { name: to, type: string, label: New address, required: true, description: "A page on this site, e.g. /books/ , or another site starting with https://" }
+      - name: domain-records
+        label: Domain records (DNS, advanced)
+        description: "For records a service asks you to add to your domain (email at your domain, verification codes). Each save sends the list to Porkbun once the one-time setup is done (setup checklist, step 16)."
+        type: file
+        path: _data/dns.yml
+        fields:
+          - { name: enabled, type: boolean, label: Send these records to Porkbun, default: false, description: "Needs the one-time setup in the setup checklist (step 16). Then every save sends the list. The result shows under Domain records: last result about a minute later." }
+          - { name: test_only, type: boolean, label: "Test run only (Porkbun checks the records but nothing changes)", default: true, description: "Leave on for the first save and read the result, then turn it off and save again to make the changes." }
+          - { name: domain, type: string, label: Domain, default: tepsterstips.com, required: true }
+          - name: records
+            type: object
+            label: Records to add
+            description: "Copy each record exactly as the service gives it. Records are only ever added: to remove or change one, do it at Porkbun (Domain Management, Details, DNS). The records that keep the website working can't be changed here."
+            list: { collapsible: { collapsed: true, summary: "{fields.type} {fields.name} {fields.note}" } }
+            fields:
+              - name: type
+                type: select
+                label: Type
+                default: TXT
+                options:
+                  values:
+                    - { value: TXT, label: "TXT (verification codes, SPF, DKIM, DMARC)" }
+                    - { value: MX, label: "MX (where email for the domain goes)" }
+                    - { value: CNAME, label: "CNAME (a name that points to another name)" }
+                    - { value: A, label: "A (an IPv4 address)" }
+                    - { value: AAAA, label: "AAAA (an IPv6 address)" }
+              - { name: name, type: string, label: Host, description: "The part before the domain, e.g. _dmarc or mail. Leave empty (or type @) for the domain itself." }
+              - { name: content, type: string, label: Value, required: true, description: "Paste it exactly as the service gives it." }
+              - { name: priority, type: number, label: Priority (MX records only), description: Usually 10. }
+              - { name: ttl, type: number, label: Time to live in seconds, default: 600, options: { min: 600, max: 86400 } }
+              - { name: note, type: string, label: Note for yourself (optional), description: "e.g. Bing verification" }
+              - { name: hide, type: boolean, label: Leave this one out, default: false }
+      - name: domain-records-result
+        label: "Domain records: last result"
+        description: Filled in by the site after each save of Domain records. Changes here do nothing.
+        type: file
+        path: _data/dns_status.yml
+        fields:
+          - { name: checked, type: string, label: When it last ran }
+          - { name: result, type: string, label: Result }
+          - { name: details, type: text, label: Details }

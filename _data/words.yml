@@ -86,6 +86,10 @@ countdown:
   hours: Hours
   minutes: Minutes
   seconds: Seconds
+press:
+  copy: Copy
+  copied: Copied
+  download: Download
 display:
   text_size: Text size
   standard: Standard

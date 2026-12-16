@@ -259,3 +259,41 @@
     });
   }
 })();
+
+/* Press kit: Copy buttons copy a bio's words. If copying is refused, the
+   words are selected instead, ready for Ctrl+C or Cmd+C. */
+(function () {
+  function oldCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function selectWords(el) {
+    var range = document.createRange(); range.selectNodeContents(el);
+    var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+  }
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    var target = document.getElementById(btn.getAttribute('data-copy'));
+    if (!target) return;
+    btn.hidden = false;
+    var first = btn.firstChild ? btn.firstChild.nodeValue : '';
+    function done() {
+      if (btn.firstChild) btn.firstChild.nodeValue = btn.getAttribute('data-copied') || 'Copied';
+      setTimeout(function () { if (btn.firstChild) btn.firstChild.nodeValue = first; }, 2000);
+    }
+    function fallback(text) { if (oldCopy(text)) { done(); } else { selectWords(target); } }
+    btn.setAttribute('aria-live', 'polite');
+    btn.addEventListener('click', function () {
+      var text = target.innerText.trim();
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, function () { fallback(text); });
+      } else {
+        fallback(text);
+      }
+    });
+  });
+})();
