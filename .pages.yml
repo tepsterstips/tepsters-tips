@@ -1668,9 +1668,10 @@ content:
           - name: style
             type: select
             label: Color
-            default: primary
+            default: auto
             options:
               values:
+                - { value: auto, label: "Automatic: the first button dark, the others white" }
                 - { value: primary, label: Dark (the theme's dark color) }
                 - { value: secondary, label: White with a dark border }
                 - { value: amazon, label: Highlight (gold in the original colors) }

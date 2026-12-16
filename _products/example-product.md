@@ -17,7 +17,7 @@ pictures: []                   # more photos (picture + alt)
 buy_links:                     # one Buy button per place to buy it
   - label: Buy now
     url: ""                    # a payment link (Stripe, Square, PayPal) or the item's page on Etsy, Shopify, Gumroad...
-    style: primary
+    style: auto                  # auto: the first button dark, the others white
     icon: cart
 buy_note: ""                   # a short note under the buttons (optional)
 hide_shipping_note: false      # true for downloads, e.g. audiobooks

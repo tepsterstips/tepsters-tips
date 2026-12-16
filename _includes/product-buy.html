@@ -12,7 +12,8 @@
   {%- if pb_links.size > 0 %}
   {%- for bl in pb_links %}
   {%- if include.compact and forloop.index > 1 %}{% break %}{% endif %}
-  {%- if forloop.first %}{% assign bl_style = bl.style | default: "primary" %}{% else %}{% assign bl_style = bl.style | default: "secondary" %}{% endif %}
+  {%- assign bl_style = bl.style | default: "auto" -%}
+  {%- if bl_style == "auto" %}{% if forloop.first %}{% assign bl_style = "primary" %}{% else %}{% assign bl_style = "secondary" %}{% endif %}{% endif %}
   {%- assign bl_icon = bl.icon | default: "cart" %}
   <a class="btn btn-{{ bl_style }}{% if include.compact %} btn-small{% elsif forloop.first %} btn-large{% endif %}" href="{% include sections/link.html url=bl.url %}" rel="noopener" data-track="buy-{{ pb_slug }}-{{ forloop.index }}">{% if bl_icon != "none" %}{% include icon.html name=bl_icon %}{% endif %}<span>{{ bl.label | default: site.data.words.shop.buy_button | default: "Buy now" }}</span></a>
   {%- endfor %}
