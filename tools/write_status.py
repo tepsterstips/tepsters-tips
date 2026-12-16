@@ -11,6 +11,7 @@ makes no commit. Uses only the standard library (no PyYAML on the runner).
 import datetime
 import json
 import os
+import re
 import sys
 
 OUT = "_data/automation_status.yml"
@@ -21,6 +22,8 @@ HEADER = (
     "# Changes here do nothing.\n"
 )
 RUNS = "https://github.com/{repo}/actions"
+# Control characters, DEL, C1 controls, byte-order marks and non-characters.
+BAD_CHARS = re.compile("[\x00-\x08\x0b-\x1f\x7f-\x9f﻿￾￿]")
 
 
 def read_status(path):
@@ -28,40 +31,41 @@ def read_status(path):
     status = {job: {} for job in JOBS}
     if not os.path.exists(path):
         return status
-    job, block_key, block = None, None, []
-
-    def end_block():
-        if job and block_key:
-            status[job][block_key] = "\n".join(block)
-
+    # Pages CMS may rewrite the file in its own style: unquoted values, long
+    # values folded onto indented lines, or "key: |-" blocks. Collect each
+    # value's pieces first, then decode it.
+    pieces = {}  # (job, key) -> [style, first, more lines...]
+    job, key = None, None
     with open(path, encoding="utf-8") as fh:
         for raw in fh:
             line = raw.rstrip("\n")
-            # Lines of a "key: |-" block (Pages CMS writes long text this way).
-            if block_key and (line.startswith("    ") or not line.strip()):
-                block.append(line.strip())
+            if job and key and (line.startswith("    ") or (not line.strip() and pieces[(job, key)][0] in "|>")):
+                pieces[(job, key)].append(line.strip())
                 continue
-            end_block()
-            block_key, block = None, []
             if not line.strip() or line.lstrip().startswith("#"):
                 continue
             if not line.startswith(" ") and line.rstrip().endswith(":"):
-                job = line.strip()[:-1]
+                job, key = line.strip()[:-1], None
                 status.setdefault(job, {})
             elif job and ":" in line:
                 key, _, value = line.strip().partition(":")
                 value = value.strip()
                 if value in ("|", "|-", ">", ">-"):
-                    block_key = key
-                    continue
-                try:
-                    status[job][key] = json.loads(value) if value else ""
-                except ValueError:
-                    status[job][key] = value.strip("'\"")
-    end_block()
-    for job in status:
-        for key in status[job]:
-            status[job][key] = str(status[job][key]).strip()
+                    pieces[(job, key)] = [value[0]]
+                else:
+                    pieces[(job, key)] = ["plain", value]
+    for (job, key), (style, *parts) in pieces.items():
+        if style == "|":
+            value = "\n".join(parts)
+        elif style == ">":
+            value = " ".join(p for p in parts if p)
+        else:
+            value = " ".join(p for p in parts if p)
+            try:
+                value = json.loads(value) if value else ""
+            except ValueError:
+                value = value.strip("'\"")
+        status[job][key] = str(value).strip()
     return status
 
 
@@ -87,8 +91,13 @@ def summarize(outcome, lines, runs_url):
         return "Working", last or "Ran without problems."
     if outcome in ("cancelled", "skipped"):
         return "Stopped", f"The run was {outcome} before it finished. See every run: {runs_url}"
-    tail = " ".join(lines[-3:]) or "The job stopped with an error."
+    tail = " ".join(lines[-3:])[-400:].strip() or "The job stopped with an error."
     return "Problem", f"{tail} See every run: {runs_url}"
+
+
+def clean(text):
+    """Drop characters the site's YAML reader refuses, and outer spaces."""
+    return BAD_CHARS.sub("", text).strip()
 
 
 def main(argv):
@@ -102,7 +111,7 @@ def main(argv):
             lines = [ln.strip() for ln in fh if ln.strip()]
     runs_url = RUNS.format(repo=os.environ.get("GITHUB_REPOSITORY", "tepsterstips/tepsters-tips"))
     result, details = summarize(outcome, lines, runs_url)
-    details = details[:500]
+    details = clean(details[-500:] if len(details) > 500 else details)
 
     status = read_status(OUT)
     old = status.get(job, {})
