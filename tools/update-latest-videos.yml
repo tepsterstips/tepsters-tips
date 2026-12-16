@@ -29,27 +29,41 @@ jobs:
             echo "on=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - uses: actions/setup-python@v5
-        if: steps.switch.outputs.on == 'true'
-        with:
-          python-version: "3.12"
-
       - name: Read the YouTube feed
+        id: run
         if: steps.switch.outputs.on == 'true'
-        run: python3 tools/update_latest_videos.py
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          python3 tools/update_latest_videos.py 2>&1 | tee "$RUNNER_TEMP/run.log"
+
+      - name: Note the result for Automations in Pages CMS
+        if: always()
+        run: |
+          if [ "${{ steps.switch.outputs.on }}" = "true" ]; then
+            python3 tools/write_status.py latest_videos "${{ steps.run.outcome }}" "$RUNNER_TEMP/run.log"
+          else
+            echo "Off in Site settings (Update the latest videos every morning). Nothing to do." > "$RUNNER_TEMP/run.log"
+            python3 tools/write_status.py latest_videos off "$RUNNER_TEMP/run.log"
+          fi
 
       - name: Save if anything changed, then rebuild the site
-        if: steps.switch.outputs.on == 'true'
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet -- _data/latest_videos.json; then
-            echo "No new videos."
+          if git diff --quiet -- _data/latest_videos.json _data/automation_status.yml; then
+            echo "Nothing new to save."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add _data/latest_videos.json
+          git add _data/latest_videos.json _data/automation_status.yml
           git commit -m "Update latest videos from YouTube"
+          git pull --rebase --quiet
           git push
           gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+
+      - name: Show the run as failed if the feed could not be read
+        if: steps.run.outcome == 'failure'
+        run: exit 1

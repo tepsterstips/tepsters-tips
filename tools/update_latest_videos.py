@@ -95,7 +95,7 @@ def main():
     with open(out, "w", encoding="utf-8") as fh:
         json.dump(videos, fh, indent=2, ensure_ascii=False)
         fh.write("\n")
-    print(f"Wrote {len(videos)} videos to {out}")
+    print(f"Saved the {len(videos)} newest videos from YouTube.")
 
 
 if __name__ == "__main__":

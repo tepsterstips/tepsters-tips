@@ -155,6 +155,10 @@ settings**, **Podcast**, paste the podcast's **RSS feed address** (your podcast 
 turn on **Fill in new episodes from the feed every morning**, and click **Save**. About a minute
 later, and every morning after, new episodes appear on the Podcast page.
 
+**To check that these are working,** open **Settings**, then **Automations: last results**. It
+shows each job's result (Off, Working or Problem) and since when. It changes only when a result
+changes, so an old date there is normal. If it says **Problem**, the details say what went wrong.
+
 ## 10. Contact form (10 minutes)
 
 The Contact page can have a message form that emails you what people write. The messages are

@@ -1,0 +1,10 @@
+# Filled in by the site's daily jobs, only when a result changes.
+# Changes here do nothing.
+latest_videos:
+  checked: ""
+  result: "Not run yet"
+  details: "Shows the result after the next morning run (about 6-7 am Pacific time)."
+podcast:
+  checked: ""
+  result: "Not run yet"
+  details: "Shows the result after the next morning run (about 6-7 am Pacific time)."

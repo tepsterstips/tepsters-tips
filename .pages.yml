@@ -1917,3 +1917,23 @@ content:
           - { name: checked, type: string, label: When it last ran, readonly: true }
           - { name: result, type: string, label: Result, readonly: true }
           - { name: details, type: text, label: Details, readonly: true }
+      - name: automations-result
+        label: "Automations: last results"
+        description: "Filled in by the site's morning jobs (latest videos, podcast episodes) when a result changes. Turn them on in Site settings. Every run is listed at [github.com/tepsterstips/tepsters-tips/actions](https://github.com/tepsterstips/tepsters-tips/actions)."
+        type: file
+        path: _data/automation_status.yml
+        fields:
+          - name: latest_videos
+            label: Latest videos (from YouTube)
+            type: object
+            fields:
+              - { name: checked, type: string, label: Since, readonly: true }
+              - { name: result, type: string, label: Result, readonly: true }
+              - { name: details, type: text, label: Details, readonly: true }
+          - name: podcast
+            label: Podcast episodes (from the feed)
+            type: object
+            fields:
+              - { name: checked, type: string, label: Since, readonly: true }
+              - { name: result, type: string, label: Result, readonly: true }
+              - { name: details, type: text, label: Details, readonly: true }
