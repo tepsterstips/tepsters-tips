@@ -1,0 +1,53 @@
+# Sends the domain records typed into Pages CMS (Settings > Domain records,
+# _data/dns.yml) to Porkbun, whenever that list is saved. It does nothing
+# unless "Send these records to Porkbun" is on, and needs the one-time setup
+# in owner-guide/SETUP-CHECKLIST.md (step 16). See tools/update_dns.py for
+# the safety rules: records are only added, never deleted, and the website's
+# own records can't be touched.
+
+name: Update domain records
+
+on:
+  push:
+    branches: [main]
+    paths: [_data/dns.yml]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-dns
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Read the records (the same way the site reads them)
+        run: ruby -ryaml -rjson -e 'print JSON.generate(YAML.safe_load(File.read("_data/dns.yml")) || {})' > "$RUNNER_TEMP/dns.json"
+
+      - name: Send them to Porkbun
+        env:
+          PORKBUN_API_KEY: ${{ secrets.PORKBUN_API_KEY }}
+          PORKBUN_SECRET_API_KEY: ${{ secrets.PORKBUN_SECRET_API_KEY }}
+        run: python3 tools/update_dns.py "$RUNNER_TEMP/dns.json"
+
+      - name: Save the result where the editor shows it
+        if: always()
+        run: |
+          if git diff --quiet -- _data/dns_status.yml; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/dns_status.yml
+          git commit -m "Record the result of sending domain records"
+          git pull --rebase --quiet
+          git push
