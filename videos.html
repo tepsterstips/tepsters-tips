@@ -1,102 +1,46 @@
 ---
+layout: sections
 title: Videos
 description: Watch Tepsters Tips on YouTube, where science meets curiosity. Human history, health, technology and hands-on DIY, explained clearly.
 permalink: /videos/
-layout: bare
+sections:
+  - type: big_header
+    eyebrow: Tepsters Tips on YouTube
+    title: Videos
+    lead: Exploring science, technology, history, engineering, and the fascinating world around us. Complicated topics, made clear and engaging.
+    buttons:
+      - label: Subscribe on YouTube
+        link: https://www.youtube.com/@tepsterstips?sub_confirmation=1
+        style: subscribe
+        icon: youtube
+      - label: See every video
+        link: https://www.youtube.com/@tepsterstips/videos
+        style: on-dark
+        icon: none
+    side: picture
+    picture: /assets/images/earth-at-sunrise.jpg
+    picture_alt: "Tepster's Tips channel art: the Earth from space at sunrise, with the words Science meets Curiosity and Curious minds welcome."
+  - type: videos
+    eyebrow: Hand-picked
+    heading: Favorites
+    layout: feature
+    side_videos: more_hand_picked
+    show_playlists: true
+  - type: videos
+    background: cream
+    eyebrow: Fresh from the channel
+    heading: Latest videos
+    link_label: All videos on YouTube
+    link_url: https://www.youtube.com/@tepsterstips/videos
+    layout: grid
+    count: 9
+    show_shorts: true
+  - type: cards
+    eyebrow: What the channel covers
+    heading: Science meets curiosity
+    use_channel_topics: true
+  - type: shop_products
+    heading: Featured in the videos
+    only_video_products: true
+  - type: newsletter
 ---
-{%- assign long_videos = site.data.latest_videos | where: "short", false -%}
-{%- assign shorts = site.data.latest_videos | where: "short", true -%}
-{%- assign big = site.data.featured_videos | first -%}
-
-<section class="space section" aria-labelledby="videos-title">
-  <div class="orbit" aria-hidden="true"></div>
-  <div class="wrap video-hero-grid">
-    <div>
-      <p class="eyebrow">Tepsters Tips on YouTube</p>
-      <h1 id="videos-title">Videos</h1>
-      <p class="lead">Exploring science, technology, history, engineering, and the fascinating world around us. Complicated topics, made clear and engaging.</p>
-      <div class="btn-row">
-        <a class="btn btn-subscribe btn-large" href="{{ site.youtube.subscribe_url }}" rel="noopener" data-track="subscribe-videos">{% include icon.html name="youtube" %}<span>Subscribe on YouTube</span></a>
-        <a class="btn btn-on-dark btn-large" href="{{ site.youtube.channel_url }}/videos" rel="noopener" data-track="youtube-channel">See every video</a>
-      </div>
-    </div>
-    <img src="{{ '/assets/images/earth-at-sunrise.jpg' | relative_url }}" alt="Tepster's Tips channel art: the Earth from space at sunrise, with the words Science meets Curiosity and Curious minds welcome." width="900" height="553">
-  </div>
-</section>
-
-<section class="section" aria-labelledby="favorites">
-  <div class="wrap">
-    <p class="eyebrow">Hand-picked</p>
-    <h2 id="favorites" class="section-title">Favorites</h2>
-    <div class="feature-grid">
-      {% include video-card.html video=big size="big" %}
-      <div class="feature-side">
-        {%- for v in site.data.featured_videos offset:1 %}
-        {% include video-card.html video=v %}
-        {%- endfor %}
-        {%- for pl in site.data.playlists %}
-        <article class="video-card">
-          <a class="video-link" href="https://www.youtube.com/playlist?list={{ pl.id }}" rel="noopener" data-track="youtube-playlist-{{ pl.id }}">
-            <span class="video-thumb"><img src="{{ pl.thumbnail }}" alt="" loading="lazy" width="480" height="270"><span class="video-play" aria-hidden="true">{% include icon.html name="play" %}</span><span class="video-badge">Playlist</span></span>
-            <span class="video-meta"><span class="video-title">{{ pl.title }}</span><span class="video-date">{{ pl.description }}</span><span class="sr-only"> (playlist, opens on YouTube)</span></span>
-          </a>
-        </article>
-        {%- endfor %}
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section cream" aria-labelledby="latest">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">Fresh from the channel</p>
-        <h2 id="latest">Latest videos</h2>
-      </div>
-      <a class="more" href="{{ site.youtube.channel_url }}/videos" rel="noopener">All videos on YouTube {% include icon.html name="external" %}</a>
-    </div>
-    <div class="video-grid">
-      {%- for v in long_videos limit:9 %}
-      {% include video-card.html video=v %}
-      {%- endfor %}
-    </div>
-    {%- if shorts.size > 0 %}
-    <h3 class="spaced-top-lg">Latest Shorts</h3>
-    <ul class="shorts-list">
-      {%- for s in shorts limit:4 %}
-      <li><a href="{{ s.url }}" rel="noopener" data-track="youtube-short-{{ s.id }}">{{ s.title }}</a> <span class="video-date">&middot; <time datetime="{{ s.published }}">{{ s.published | date: "%B %-d, %Y" }}</time></span></li>
-      {%- endfor %}
-    </ul>
-    {%- endif %}
-  </div>
-</section>
-
-<section class="section" aria-labelledby="topics">
-  <div class="wrap">
-    <p class="eyebrow">What the channel covers</p>
-    <h2 id="topics" class="section-title">Science meets curiosity</h2>
-    <ul class="topic-grid">
-      {%- for t in site.data.channel_topics %}
-      <li class="topic">{% include icon.html name=t.icon %}<h3>{{ t.title }}</h3><p>{{ t.text }}</p></li>
-      {%- endfor %}
-    </ul>
-  </div>
-</section>
-
-{%- assign gear = site.products | where_exp: "p", "p.video" -%}
-{%- if site.shop.enabled and gear.size > 0 %}
-<section class="section cream" aria-labelledby="gear">
-  <div class="wrap">
-    <p class="eyebrow">Shop</p>
-    <h2 id="gear" class="section-title">Featured in the videos</h2>
-    <div class="product-cards">
-      {%- for p in gear %}
-      <article class="product-card"><a href="{{ p.url | relative_url }}"><img src="{{ p.image | relative_url }}" alt="{{ p.image_alt }}" loading="lazy"><span class="video-title">{{ p.title }}</span><span>{{ p.price }}</span></a></article>
-      {%- endfor %}
-    </div>
-  </div>
-</section>
-{%- endif %}
-
-<div class="wrap">{% include newsletter.html id="videos" %}</div>

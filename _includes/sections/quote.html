@@ -1,0 +1,9 @@
+{%- assign qt = include.sec -%}
+<section class="section{{ include.bg }}{{ include.top }}">
+  <div class="wrap">
+    <figure class="pull-quote prose">
+      <blockquote><p>&ldquo;{{ qt.quote }}&rdquo;</p></blockquote>
+      {%- if qt.source and qt.source != "" %}<figcaption>&mdash; {{ qt.source }}</figcaption>{% endif %}
+    </figure>
+  </div>
+</section>

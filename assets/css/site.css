@@ -52,9 +52,49 @@
 }
 
 /* Text size choices (Display options in the header) */
-html { font-size: 100%; }
-html[data-text="large"] { font-size: 112.5%; }
-html[data-text="larger"] { font-size: 125%; }
+/* --site-scale is the site-wide text size Tom picks in the editor (Theme). */
+html { font-size: calc(100% * var(--site-scale, 1)); }
+html[data-text="large"] { font-size: calc(112.5% * var(--site-scale, 1)); }
+html[data-text="larger"] { font-size: calc(125% * var(--site-scale, 1)); }
+
+/* Color themes, picked in the editor (Theme). "night-sky" is the default above. */
+html[data-theme="forest"] {
+  --navy-950: #0a1712; --navy-900: #0e1f18; --navy-800: #13291f; --navy-700: #1c3a2c; --navy-600: #2a5240;
+  --ink: #142a20; --ink-soft: #46584f;
+  --amber: #e8b04a; --amber-hover: #f2c46c; --amber-text: #8a4b00;
+  --cyan: #7fd6a8; --cyan-text: #1d6b43;
+  --cream: #f5f3e7; --cream-deep: #e9e3c8; --bg-soft: #f2f5f1; --line: #dbe3dc;
+}
+html[data-theme="ocean"] {
+  --navy-950: #061821; --navy-900: #0a2230; --navy-800: #0e2d3f; --navy-700: #15405a; --navy-600: #1f5878;
+  --ink: #102838; --ink-soft: #445868;
+  --amber: #ff8a5b; --amber-hover: #ffa47f; --amber-text: #a33a10;
+  --cyan: #4fd1d9; --cyan-text: #046a75;
+  --cream: #eef7f8; --cream-deep: #d5eaed; --bg-soft: #f1f6f8; --line: #d7e3e8;
+}
+html[data-theme="plum"] {
+  --navy-950: #160b1c; --navy-900: #1e1027; --navy-800: #291634; --navy-700: #3a2149; --navy-600: #513066;
+  --ink: #26182f; --ink-soft: #5a4a63;
+  --amber: #f0b429; --amber-hover: #f6c75a; --amber-text: #8f4d00;
+  --cyan: #d59cf0; --cyan-text: #7a2e9c;
+  --cream: #f8f2f6; --cream-deep: #ecdce7; --bg-soft: #f6f3f7; --line: #e3dbe6;
+}
+html[data-theme="charcoal"] {
+  --navy-950: #0d0d0e; --navy-900: #161617; --navy-800: #1f1f21; --navy-700: #2c2c2f; --navy-600: #434347;
+  --ink: #1c1c1e; --ink-soft: #55555a;
+  --amber: #ffcc33; --amber-hover: #ffd966; --amber-text: #8a5a00;
+  --cyan: #9ec9ff; --cyan-text: #1d5fa8;
+  --cream: #f6f5f2; --cream-deep: #e8e5dd; --bg-soft: #f4f4f5; --line: #e0e0e3;
+}
+
+/* Font styles, picked in the editor (Theme). All fonts are on the site itself or the device. */
+html[data-font="classic"] {
+  --font-head: Georgia, "Times New Roman", serif;
+}
+html[data-font="simple"] {
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-head: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
 
 /* High contrast: chosen in Display options, or asked for by the device */
 html[data-contrast="high"] {
@@ -610,3 +650,9 @@ html { scroll-behavior: smooth; }
   .site-header, .site-footer, .newsletter, .buy-row, .display-panel { display: none !important; }
   body { color: #000; }
 }
+
+/* ---------- Sections added in the editor ---------- */
+.prose > .btn-row { margin: 0 0 1em; }
+.section-picture { margin: 0; }
+.section-picture img { border-radius: var(--radius); box-shadow: var(--shadow); }
+.section-picture figcaption { font-size: .9rem; color: var(--ink-soft); margin-top: .5rem; }

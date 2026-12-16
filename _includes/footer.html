@@ -18,7 +18,8 @@
     <nav class="footer-col" aria-label="Explore">
       <h2 class="footer-heading">Explore</h2>
       <ul>
-        {%- for item in site.navigation %}
+        {%- assign menu_items = site.data.menu | default: site.navigation %}
+        {%- for item in menu_items %}
         <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
         {%- endfor %}
         <li><a href="{{ '/newsletter/' | relative_url }}">Newsletter</a></li>

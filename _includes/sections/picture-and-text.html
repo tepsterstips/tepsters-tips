@@ -1,0 +1,31 @@
+{%- assign pt = include.sec -%}
+<section class="section{{ include.bg }}{{ include.top }}" aria-labelledby="{{ include.sid }}">
+  <div class="wrap about-teaser">
+    {%- if pt.picture and pt.picture != "" %}
+    <img class="portrait" src="{{ pt.picture | relative_url }}" alt="{{ pt.picture_alt }}" loading="lazy">
+    {%- endif %}
+    <div>
+      {%- if pt.eyebrow and pt.eyebrow != "" %}
+      <p class="eyebrow">{{ pt.eyebrow }}</p>{% endif %}
+      {%- if pt.heading and pt.heading != "" %}
+      <h2 id="{{ include.sid }}">{{ pt.heading }}</h2>{% endif %}
+      {{ pt.text | markdownify }}
+      {%- if pt.stats.size > 0 %}
+      <ul class="stats">
+        {%- for st in pt.stats %}
+        {%- if st.number == "auto" %}
+        <li><span class="stat-num">{{ site.books.size }}</span><span class="stat-label">{% if site.books.size == 1 %}book{% else %}books{% endif %} published</span></li>
+        {%- else %}
+        <li><span class="stat-num">{{ st.number }}</span><span class="stat-label">{{ st.label }}</span></li>
+        {%- endif %}
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+      {%- if pt.buttons.size > 0 %}
+      {%- for btn in pt.buttons %}
+      <a class="btn btn-{{ btn.style | default: 'secondary' }}" href="{% include sections/link.html url=btn.link %}">{% if btn.icon == "arrow" %}{{ btn.label }} {% include icon.html name="arrow" %}{% elsif btn.icon and btn.icon != "none" %}{% include icon.html name=btn.icon %}<span>{{ btn.label }}</span>{% else %}{{ btn.label }}{% endif %}</a>
+      {%- endfor %}
+      {%- endif %}
+    </div>
+  </div>
+</section>

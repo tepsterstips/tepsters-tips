@@ -1,0 +1,12 @@
+{%- assign ph = include.sec -%}
+<header class="page-hero">
+  <div class="wrap">
+    {%- if ph.eyebrow and ph.eyebrow != "" %}
+    <p class="eyebrow">{{ ph.eyebrow | replace: "[author]", site.author_name }}</p>{% endif %}
+    <h1>{{ ph.title | default: page.title }}</h1>
+    {%- if site.shop.enabled and ph.lead_when_shop_open and ph.lead_when_shop_open != "" %}
+    <p class="lead">{{ ph.lead_when_shop_open | replace: "[ships_to]", site.shop.ships_to }}</p>
+    {%- elsif ph.lead and ph.lead != "" %}
+    <p class="lead">{{ ph.lead }}</p>{% endif %}
+  </div>
+</header>

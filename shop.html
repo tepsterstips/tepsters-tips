@@ -1,75 +1,32 @@
 ---
+layout: sections
 title: Shop
 description: Books by Tom Pearson, and soon Tepsters Tips merch, art prints, bookmarks and audiobooks.
 permalink: /shop/
-layout: bare
+sections:
+  - type: page_header
+    eyebrow: Shop
+    title: The Tepsters Tips shop
+    lead: "Tom's books are available now on Amazon. Tepsters Tips merch, art prints, bookmarks and audiobooks are on the way."
+    lead_when_shop_open: "Books, merch and the gear from the videos, in one place. Free shipping to [ships_to]."
+  - type: shop_products
+    heading: Everything in the shop
+  - type: books
+    heading: Books
+    show_amazon_note: true
+  - type: coming_soon
+    background: cream
+    eyebrow: Coming soon
+    heading: On the way to the shop
+    only_while_shop_closed: true
+    items:
+      - title: Tepsters Tips merch
+        text: For curious minds who like to show it.
+      - title: Art prints, posters and bookmarks
+        text: Prints, posters and bookmarks for readers and viewers.
+      - title: Audiobooks
+        text: "Audiobook editions of Tom's books, sold right here."
+      - title: Gear from the videos
+        text: The tools, parts and products featured on the channel, easy to find in one place.
+  - type: newsletter
 ---
-{%- assign products = site.products | sort: "order" -%}
-{%- assign books = site.books | sort: "order" -%}
-
-<header class="page-hero">
-  <div class="wrap">
-    <p class="eyebrow">Shop</p>
-    <h1>The Tepsters Tips shop</h1>
-    {%- if site.shop.enabled and products.size > 0 %}
-    <p class="lead">Books, merch and the gear from the videos, in one place. Free shipping to {{ site.shop.ships_to }}.</p>
-    {%- else %}
-    <p class="lead">Tom's books are available now on Amazon. Tepsters Tips merch, art prints, bookmarks and audiobooks are on the way.</p>
-    {%- endif %}
-  </div>
-</header>
-
-{%- if site.shop.enabled and products.size > 0 %}
-{%- assign hero_product = products | where: "featured", true | first | default: products.first -%}
-<section class="section section-tight-top" aria-label="Featured product">
-  <div class="wrap product-grid">
-    <div class="product-media"><img src="{{ hero_product.image | relative_url }}" alt="{{ hero_product.image_alt }}"></div>
-    <div>
-      <p class="eyebrow">Featured</p>
-      <h2>{{ hero_product.title }}</h2>
-      <p class="product-price">{{ hero_product.price }}</p>
-      <p>{{ hero_product.summary }}</p>
-      <a class="btn btn-primary btn-large" href="{{ hero_product.url | relative_url }}">See details {% include icon.html name="arrow" %}</a>
-    </div>
-  </div>
-</section>
-<section class="section cream" aria-labelledby="all-products">
-  <div class="wrap">
-    <h2 id="all-products" class="section-title">Everything in the shop</h2>
-    <div class="product-cards">
-      {%- for p in products %}
-      <article class="product-card"><a href="{{ p.url | relative_url }}"><img src="{{ p.image | relative_url }}" alt="{{ p.image_alt }}" loading="lazy"><span class="video-title">{{ p.title }}</span><span>{{ p.price }}</span>{% if p.video_title %}<span class="video-date">From the video: {{ p.video_title }}</span>{% endif %}</a></article>
-      {%- endfor %}
-    </div>
-  </div>
-</section>
-{%- endif %}
-
-<section class="section" aria-labelledby="shop-books">
-  <div class="wrap">
-    <h2 id="shop-books" class="section-title">Books</h2>
-    <div class="book-grid">
-      {%- for b in books %}
-      {% include book-card.html book=b %}
-      {%- endfor %}
-    </div>
-    {%- if site.amazon.associates %}<p class="small-print">As an Amazon Associate I earn from qualifying purchases.</p>{% endif %}
-  </div>
-</section>
-
-{%- unless site.shop.enabled %}
-<section class="section cream" aria-labelledby="coming">
-  <div class="wrap">
-    <p class="eyebrow">Coming soon</p>
-    <h2 id="coming" class="section-title">On the way to the shop</h2>
-    <ul class="coming-grid">
-      <li class="coming"><h3>Tepsters Tips merch</h3><p>For curious minds who like to show it.</p></li>
-      <li class="coming"><h3>Art prints, posters and bookmarks</h3><p>Prints, posters and bookmarks for readers and viewers.</p></li>
-      <li class="coming"><h3>Audiobooks</h3><p>Audiobook editions of Tom's books, sold right here.</p></li>
-      <li class="coming"><h3>Gear from the videos</h3><p>The tools, parts and products featured on the channel, easy to find in one place.</p></li>
-    </ul>
-  </div>
-</section>
-{%- endunless %}
-
-<div class="wrap">{% include newsletter.html id="shop" %}</div>

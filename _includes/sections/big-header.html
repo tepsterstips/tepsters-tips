@@ -1,0 +1,32 @@
+{%- assign bh = include.sec -%}
+{%- if bh.side == "picture" -%}
+<section class="space section" aria-labelledby="{{ include.sid }}">
+  <div class="orbit" aria-hidden="true"></div>
+  <div class="wrap video-hero-grid">
+    <div>
+{%- else -%}
+<section class="space home-hero" aria-labelledby="{{ include.sid }}">
+  <div class="orbit" aria-hidden="true"></div>
+  <div class="wrap home-hero-grid">
+    <div class="home-hero-text">
+{%- endif %}
+      {%- if bh.eyebrow and bh.eyebrow != "" %}
+      <p class="eyebrow">{{ bh.eyebrow }}</p>{% endif %}
+      <h1 id="{{ include.sid }}">{{ bh.title }}{% if bh.title_accent and bh.title_accent != "" %} <span class="accent">{{ bh.title_accent }}</span>{% endif %}</h1>
+      {%- if bh.lead and bh.lead != "" %}
+      <p class="lead">{{ bh.lead }}</p>{% endif %}
+      {% include sections/buttons.html buttons=bh.buttons size="large" %}
+    </div>
+    {%- if bh.side == "picture" and bh.picture and bh.picture != "" %}
+    <img src="{{ bh.picture | relative_url }}" alt="{{ bh.picture_alt }}" width="900" height="553">
+    {%- elsif bh.side == "latest_video" %}
+    {%- assign bh_long = site.data.latest_videos | where: "short", false -%}
+    {%- assign bh_latest = bh_long | first -%}
+    {%- if bh_latest %}
+    <div class="home-hero-video">
+      {% include video-card.html video=bh_latest size="big" label=bh.video_label %}
+    </div>
+    {%- endif %}
+    {%- endif %}
+  </div>
+</section>

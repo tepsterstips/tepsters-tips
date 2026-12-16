@@ -13,6 +13,9 @@ website fee, no website builder, and nothing locked in. Here is what you need to
 - **Your books** with covers, full descriptions, review quotes and Buy on Amazon buttons.
 - **A shop that's ready for later:** for now it shows your books and what's coming (merch,
   prints and bookmarks, audiobooks). When you're ready, you add products and switch it on.
+- **A click editor (Pages CMS):** change words and pictures, add, move, hide or delete
+  sections, make new pages, and pick colors, fonts and the text size, all with forms and
+  buttons. No code.
 - **Built for easy reading:** a text-size and high-contrast button (the **Aa** button at the
   top), no pop-ups, no autoplay, and it works on computers, tablets and phones.
 
@@ -30,15 +33,17 @@ several years ahead. The site is public, so Google and other search engines can 
    so on. Do them in order; each step says how long it takes, and each has a ready-made AI
    prompt if you get stuck.
 3. **Learn the update routine** in [owner-guide/HOW-TO-UPDATE.md](owner-guide/HOW-TO-UPDATE.md):
-   how to add a book, feature a video, write an article or add a product with an AI assistant.
-   The free versions of ChatGPT, Gemini, Claude or Copilot are all fine.
+   mostly in the click editor (Pages CMS), plus how to work with an AI assistant for anything
+   else. The free versions of ChatGPT, Gemini, Claude or Copilot are all fine.
 
 ## How it works, in one paragraph
 
 The website is a set of plain text files stored on GitHub (a free service for storing and
 publishing files). Whenever a file changes, GitHub rebuilds the site and publishes it, free, in
-about a minute or two. You change things by editing a file on github.com, and your AI assistant
-can write the new text for you. Every change is saved in the history, so nothing is ever lost.
+about a minute or two. You change things in the click editor at app.pagescms.org, which saves
+those files for you, or by editing a file on github.com with your AI assistant's help. Every
+change is saved in the history, so nothing is ever lost. The site belongs to a shared GitHub
+organization, **tepsterstips**, that you and the person who built it both own.
 
 ## Working with an AI assistant
 

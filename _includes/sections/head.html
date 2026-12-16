@@ -1,0 +1,19 @@
+{%- comment -%} Small label + heading (+ optional "more" link on the right). {%- endcomment -%}
+{%- assign hd = include.sec -%}
+{%- if hd.link_label and hd.link_label != "" -%}
+<div class="section-head">
+  <div>
+    {%- if hd.eyebrow and hd.eyebrow != "" %}
+    <p class="eyebrow">{{ hd.eyebrow }}</p>{% endif %}
+    {%- if hd.heading and hd.heading != "" %}
+    <h2 id="{{ include.sid }}">{{ hd.heading }}</h2>{% endif %}
+  </div>
+  {%- assign hd_first = hd.link_url | slice: 0 %}
+  <a class="more" href="{% include sections/link.html url=hd.link_url %}"{% if hd_first != "/" %} rel="noopener"{% endif %}>{{ hd.link_label }} {% if hd_first == "/" %}{% include icon.html name="arrow" %}{% else %}{% include icon.html name="external" %}{% endif %}</a>
+</div>
+{%- else -%}
+{%- if hd.eyebrow and hd.eyebrow != "" %}
+<p class="eyebrow">{{ hd.eyebrow }}</p>{% endif %}
+{%- if hd.heading and hd.heading != "" %}
+<h2 id="{{ include.sid }}" class="section-title">{{ hd.heading }}</h2>{% endif %}
+{%- endif -%}

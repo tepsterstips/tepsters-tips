@@ -1,48 +1,39 @@
 ---
+layout: sections
 title: About Tom Pearson
 description: Tom Pearson is an engineer with 30 U.S. patents, the author of "20 Things I Wish Someone Had Told Me," and the creator of the Tepsters Tips YouTube channel.
 permalink: /about/
-layout: bare
+sections:
+  - type: page_header
+    eyebrow: About
+    title: About Tom Pearson
+    lead: Engineer, author, and creator of Tepsters Tips, where science meets curiosity.
+  - type: story
+    text: |-
+      Tom Pearson grew up as an Indiana farm boy who spent his teen years taking apart motors, toasters, engines and water pumps to see how they worked. He turned that hands-on curiosity into a 35-year career as a manufacturing and process engineer in the computer industry.
+
+      Across roles at Intel and HP, Tom focused on turning complex technical ideas into real-world products, including personal computers and smart watches. Along the way he earned degrees in Electronics Engineering and Automated Manufacturing, a professional certificate in Innovation and Entrepreneurship from Stanford University, and 30 U.S. patents.
+
+      Today, from the Pacific Northwest, Tom shares what he keeps learning on his YouTube channel, [Tepsters Tips](https://www.youtube.com/@tepsterstips). The channel explores how the world works and makes complicated subjects clear: human history and the first migrations out of Africa, health and longevity, technology and innovation, and hands-on repairs and projects.
+
+      He is also the author of [*20 Things I Wish Someone Had Told Me*](/books/20-things-i-wish-someone-had-told-me/), a collection of stories about the lessons life teaches when we aren't looking for them, and [*Pearson Ancestry: From England To America*](/books/pearson-ancestry/), which traces 13 generations of the Pearson family across 443 years.
+
+      His motto: never stop asking questions.
+    facts_heading: At a glance
+    facts:
+      - 35 years as a manufacturing and process engineer in the computer industry, including roles at Intel and HP
+      - 30 U.S. patents
+      - Degrees in Electronics Engineering and Automated Manufacturing
+      - Professional certificate in Innovation and Entrepreneurship, Stanford University
+      - "Author of [books] books"
+      - Based in the Pacific Northwest
+    show_social_links: true
+    social_heading: Find Tom online
+    text_after: For collaborations, sponsorships and interviews, see [Work with me](/work-with-me/).
+    pictures:
+      - picture: /assets/images/tom-pearson.jpg
+        alt: Tom Pearson smiling, wearing glasses and a navy fleece jacket.
+      - picture: /assets/images/tom-pearson-casual.jpg
+        alt: Tom Pearson smiling outdoors on a sunny trail.
+  - type: newsletter
 ---
-<header class="page-hero">
-  <div class="wrap">
-    <p class="eyebrow">About</p>
-    <h1>About Tom Pearson</h1>
-    <p class="lead">Engineer, author, and creator of Tepsters Tips, where science meets curiosity.</p>
-  </div>
-</header>
-
-<div class="wrap about-layout">
-  <div class="prose">
-    <p>Tom Pearson grew up as an Indiana farm boy who spent his teen years taking apart motors, toasters, engines and water pumps to see how they worked. He turned that hands-on curiosity into a 35-year career as a manufacturing and process engineer in the computer industry.</p>
-    <p>Across roles at Intel and HP, Tom focused on turning complex technical ideas into real-world products, including personal computers and smart watches. Along the way he earned degrees in Electronics Engineering and Automated Manufacturing, a professional certificate in Innovation and Entrepreneurship from Stanford University, and 30 U.S. patents.</p>
-    <p>Today, from the Pacific Northwest, Tom shares what he keeps learning on his YouTube channel, <a href="{{ site.youtube.channel_url }}" rel="noopener" data-track="youtube-channel-about">Tepsters Tips</a>. The channel explores how the world works and makes complicated subjects clear: human history and the first migrations out of Africa, health and longevity, technology and innovation, and hands-on repairs and projects.</p>
-    <p>He is also the author of <a href="{{ '/books/20-things-i-wish-someone-had-told-me/' | relative_url }}"><em>20 Things I Wish Someone Had Told Me</em></a>, a collection of stories about the lessons life teaches when we aren't looking for them, and <a href="{{ '/books/pearson-ancestry/' | relative_url }}"><em>Pearson Ancestry: From England To America</em></a>, which traces 13 generations of the Pearson family across 443 years.</p>
-    <p>His motto: never stop asking questions.</p>
-
-    <h2>At a glance</h2>
-    <ul class="fact-list">
-      <li>35 years as a manufacturing and process engineer in the computer industry, including roles at Intel and HP</li>
-      <li>30 U.S. patents</li>
-      <li>Degrees in Electronics Engineering and Automated Manufacturing</li>
-      <li>Professional certificate in Innovation and Entrepreneurship, Stanford University</li>
-      <li>Author of {{ site.books.size }} {% if site.books.size == 1 %}book{% else %}books{% endif %}</li>
-      <li>Based in the Pacific Northwest</li>
-    </ul>
-
-    <h2>Find Tom online</h2>
-    {% include social-links.html large=true %}
-    <p>For collaborations, sponsorships and interviews, see <a href="{{ '/work-with-me/' | relative_url }}">Work with me</a>.</p>
-  </div>
-
-  <aside class="about-aside" aria-label="Photos">
-    <figure>
-      <img class="portrait" src="{{ '/assets/images/tom-pearson.jpg' | relative_url }}" alt="Tom Pearson smiling, wearing glasses and a navy fleece jacket." width="340" height="358">
-    </figure>
-    <figure>
-      <img class="portrait" src="{{ '/assets/images/tom-pearson-casual.jpg' | relative_url }}" alt="Tom Pearson smiling outdoors on a sunny trail." width="340" height="260" loading="lazy">
-    </figure>
-  </aside>
-</div>
-
-<div class="wrap">{% include newsletter.html id="about" %}</div>

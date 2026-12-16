@@ -1,0 +1,12 @@
+{%- assign pc = include.sec -%}
+{%- if pc.picture and pc.picture != "" %}
+<section class="section{{ include.bg }}{{ include.top }}"{% if pc.heading and pc.heading != "" %} aria-labelledby="{{ include.sid }}"{% endif %}>
+  <div class="wrap">
+    {% include sections/head.html sec=pc sid=include.sid %}
+    <figure class="section-picture">
+      <img src="{{ pc.picture | relative_url }}" alt="{{ pc.alt }}" loading="lazy">
+      {%- if pc.caption and pc.caption != "" %}<figcaption>{{ pc.caption }}</figcaption>{% endif %}
+    </figure>
+  </div>
+</section>
+{%- endif %}

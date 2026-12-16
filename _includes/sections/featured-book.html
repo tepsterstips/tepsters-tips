@@ -1,0 +1,32 @@
+{%- assign fbs = include.sec -%}
+{%- assign fb_books = site.books | sort: "order" -%}
+{%- assign fb = nil -%}
+{%- if fbs.book and fbs.book != "" -%}{%- assign fb = fb_books | where: "relative_path", fbs.book | first -%}{%- endif -%}
+{%- unless fb -%}{%- assign fb = fb_books | where: "featured", true | first -%}{%- endunless -%}
+{%- unless fb -%}{%- assign fb = fb_books | first -%}{%- endunless -%}
+{%- if fb %}
+<section class="section{{ include.bg }}{{ include.top }}" aria-labelledby="{{ include.sid }}">
+  <div class="wrap book-feature">
+    <a class="book-feature-cover" href="{{ fb.url | relative_url }}" tabindex="-1" aria-hidden="true">
+      <img src="{{ fb.cover | relative_url }}" alt="" width="330" height="497" loading="lazy">
+    </a>
+    <div class="book-feature-text">
+      <p class="eyebrow">{{ fbs.eyebrow | default: "The new book" }}{% if fbs.show_release_date %} &middot; {{ fb.released }}{% endif %}</p>
+      <h2 id="{{ include.sid }}"><a href="{{ fb.url | relative_url }}" class="plain-link">{{ fb.title }}</a></h2>
+      {%- if fb.subtitle and fb.subtitle != "" %}<p class="book-subtitle">{{ fb.subtitle }}</p>{% endif %}
+      <p class="book-hook">{{ fb.hook }}</p>
+      <p>{% if fbs.description == "teaser" %}{{ fb.teaser | default: fb.short }}{% else %}{{ fb.short }}{% endif %}</p>
+      {% include buy-buttons.html book=fb %}
+      <p><a href="{{ fb.url | relative_url }}">{{ fbs.link_label | default: "Read more about the book" }}</a></p>
+      {%- if fbs.show_quote != false %}
+      {%- for q in fb.quotes limit:1 %}
+      <figure class="pull-quote">
+        <blockquote><p>&ldquo;{{ q.text }}&rdquo;</p></blockquote>
+        <figcaption>&mdash; {{ q.source }}</figcaption>
+      </figure>
+      {%- endfor %}
+      {%- endif %}
+    </div>
+  </div>
+</section>
+{%- endif %}

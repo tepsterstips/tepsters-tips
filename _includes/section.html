@@ -1,0 +1,27 @@
+{%- comment -%}
+  Draws one section. "type" says which kind; an unknown kind draws nothing.
+{%- endcomment -%}
+{%- assign sec = include.section -%}
+{%- assign sid = "s" | append: include.index -%}
+{%- if sec.background == "cream" -%}{%- assign bg = " cream" -%}{%- else -%}{%- assign bg = "" -%}{%- endif -%}
+{%- if sec.space_above == "small" -%}{%- assign top = " section-tight-top" -%}{%- else -%}{%- assign top = "" -%}{%- endif -%}
+{%- case sec.type -%}
+{%- when "page_header" -%}{% include sections/page-header.html sec=sec %}
+{%- when "big_header" -%}{% include sections/big-header.html sec=sec sid=sid %}
+{%- when "featured_book" -%}{% include sections/featured-book.html sec=sec sid=sid bg=bg top=top %}
+{%- when "books" -%}{% include sections/books.html sec=sec sid=sid bg=bg top=top %}
+{%- when "videos" -%}{% include sections/videos.html sec=sec sid=sid bg=bg top=top %}
+{%- when "picture_and_text" -%}{% include sections/picture-and-text.html sec=sec sid=sid bg=bg top=top %}
+{%- when "story" -%}{% include sections/story.html sec=sec sid=sid %}
+{%- when "cards" -%}{% include sections/cards.html sec=sec sid=sid bg=bg top=top %}
+{%- when "text" -%}{% include sections/text.html sec=sec sid=sid bg=bg top=top %}
+{%- when "quote" -%}{% include sections/quote.html sec=sec sid=sid bg=bg top=top %}
+{%- when "picture" -%}{% include sections/picture.html sec=sec sid=sid bg=bg top=top %}
+{%- when "qr_codes" -%}{% include sections/qr-codes.html sec=sec sid=sid bg=bg top=top %}
+{%- when "coming_soon" -%}{% include sections/coming-soon.html sec=sec sid=sid bg=bg top=top %}
+{%- when "shop_products" -%}{% include sections/shop-products.html sec=sec sid=sid bg=bg top=top %}
+{%- when "contact" -%}{% include sections/contact.html sec=sec sid=sid %}
+{%- when "newsletter" -%}<div class="wrap">{% include newsletter.html id=sid %}</div>
+{%- when "newsletter_archive" -%}{% include sections/newsletter-archive.html sec=sec sid=sid %}
+{%- when "social_links" -%}{% include sections/social-links.html sec=sec %}
+{%- endcase -%}

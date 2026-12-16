@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html lang="{{ site.lang | default: 'en-US' }}">
+{%- assign theme = site.data.theme -%}
+{%- case theme.text_size -%}{%- when "large" -%}{%- assign site_scale = "1.0625" -%}{%- when "larger" -%}{%- assign site_scale = "1.125" -%}{%- else -%}{%- assign site_scale = "1" -%}{%- endcase -%}
+<html lang="{{ site.lang | default: 'en-US' }}" data-theme="{{ theme.color_theme | default: 'night-sky' }}" data-font="{{ theme.font_style | default: 'modern' }}" style="--site-scale: {{ site_scale }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">

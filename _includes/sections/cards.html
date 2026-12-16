@@ -1,0 +1,14 @@
+{%- assign cd = include.sec -%}
+{%- if cd.use_channel_topics %}{% assign cd_list = site.data.channel_topics %}{% else %}{% assign cd_list = cd.cards %}{% endif -%}
+<section class="section{{ include.bg }}{{ include.top }}" aria-labelledby="{{ include.sid }}">
+  <div class="wrap">
+    {% include sections/head.html sec=cd sid=include.sid %}
+    {%- if cd.intro and cd.intro != "" %}
+    <p class="lead">{{ cd.intro }}</p>{% endif %}
+    <ul class="topic-grid">
+      {%- for t in cd_list %}
+      <li class="topic">{% if t.icon and t.icon != "none" %}{% include icon.html name=t.icon %}{% endif %}<h3>{{ t.title }}</h3><p>{{ t.text }}</p></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>

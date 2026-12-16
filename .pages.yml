@@ -1,0 +1,532 @@
+# Pages CMS settings: what Tom (and anyone he lets edit) sees at app.pagescms.org.
+# Every save in Pages CMS is a normal change to this website, kept in its history.
+# Note: saving in Pages CMS removes "#" comments from the file it saves.
+
+media:
+  input: assets/images
+  output: /assets/images
+
+settings:
+  content:
+    merge: true
+
+components:
+  hide:
+    type: boolean
+    label: Hide this section
+    description: Turn on to take the section off the page without deleting it.
+    default: false
+  background:
+    type: select
+    label: Background
+    default: plain
+    options:
+      values:
+        - { value: plain, label: White }
+        - { value: cream, label: Cream }
+  space_above:
+    type: select
+    label: Space above
+    default: normal
+    options:
+      values:
+        - { value: normal, label: Normal }
+        - { value: small, label: Small (use right under a page title) }
+  eyebrow:
+    type: string
+    label: Small label above the heading
+  heading:
+    type: string
+    label: Heading
+  link_label:
+    type: string
+    label: Link on the right (words)
+    description: Optional, e.g. "All videos". Leave empty for no link.
+  link_url:
+    type: string
+    label: Link on the right (address)
+    description: A page on this site starts with /, e.g. /videos/ . Another site starts with https://
+  icon:
+    type: select
+    label: Icon
+    default: none
+    options:
+      values:
+        - { value: none, label: No icon }
+        - { value: arrow, label: Arrow (after the words) }
+        - { value: book, label: Book }
+        - { value: youtube, label: YouTube }
+        - { value: mail, label: Envelope }
+        - { value: cart, label: Shopping cart }
+        - { value: amazon, label: Amazon }
+        - { value: wrench, label: Wrench }
+        - { value: globe, label: Globe }
+        - { value: heart, label: Heart }
+        - { value: chip, label: Computer chip }
+        - { value: compass, label: Compass }
+        - { value: bulb, label: Light bulb }
+        - { value: star, label: Star }
+        - { value: play, label: Play }
+  buttons:
+    type: object
+    label: Buttons
+    list: { collapsible: { collapsed: true, summary: "{fields.label}" } }
+    fields:
+      - { name: label, type: string, label: Words on the button, required: true }
+      - name: link
+        type: string
+        label: Where it goes
+        required: true
+        description: A page on this site starts with /, e.g. /books/ . Another site starts with https://
+      - name: style
+        type: select
+        label: Color
+        default: primary
+        options:
+          values:
+            - { value: primary, label: Dark blue }
+            - { value: secondary, label: White with a dark border }
+            - { value: amazon, label: Gold }
+            - { value: subscribe, label: Red (YouTube) }
+            - { value: ghost, label: Plain with a light border }
+            - { value: on-dark, label: See-through (for the dark space background) }
+      - { name: icon, component: icon }
+  sections:
+    type: block
+    label: Sections (top to bottom)
+    description: Add, remove, hide or drag sections to change the page. Each section has its own settings.
+    list: { collapsible: { collapsed: true } }
+    blockKey: type
+    blocks:
+      - name: page_header
+        label: Page title (top of the page)
+        fields:
+          - { name: eyebrow, component: eyebrow, description: "[author] shows your name." }
+          - { name: title, type: string, label: Big title }
+          - { name: lead, type: text, label: Line under the title }
+          - { name: lead_when_shop_open, type: text, label: Line under the title while the shop is open, description: "Optional. [ships_to] shows where you ship to." }
+          - { name: hide, component: hide }
+      - name: big_header
+        label: Big dark banner (with buttons)
+        fields:
+          - { name: eyebrow, component: eyebrow }
+          - { name: title, type: string, label: Big title }
+          - { name: title_accent, type: string, label: Gold word(s) at the end of the title }
+          - { name: lead, type: text, label: Line under the title }
+          - { name: buttons, component: buttons }
+          - name: side
+            type: select
+            label: On the right side
+            default: latest_video
+            options:
+              values:
+                - { value: latest_video, label: Your newest YouTube video }
+                - { value: picture, label: A picture }
+                - { value: none, label: Nothing }
+          - { name: video_label, type: string, label: Small label over the video, default: Latest video }
+          - { name: picture, type: image, label: Picture (if "A picture" is chosen) }
+          - { name: picture_alt, type: string, label: Describe the picture (for people who can't see it) }
+          - { name: hide, component: hide }
+      - name: featured_book
+        label: Featured book
+        fields:
+          - name: book
+            type: reference
+            label: Which book
+            description: Leave empty to show the book marked "Featured" in Books.
+            options: { collection: books, value: "{path}", label: "{title}", search: title }
+          - { name: eyebrow, component: eyebrow, default: The new book }
+          - { name: show_release_date, type: boolean, label: Add the release date to the small label, default: false }
+          - name: description
+            type: select
+            label: Which description
+            default: short
+            options:
+              values:
+                - { value: short, label: The one-line description }
+                - { value: teaser, label: The longer teaser }
+          - { name: link_label, type: string, label: Words of the link to the book page, default: Read more about the book }
+          - { name: show_quote, type: boolean, label: Show the book's first review quote, default: true }
+          - { name: background, component: background }
+          - { name: space_above, component: space_above }
+          - { name: hide, component: hide }
+      - name: books
+        label: All books
+        fields:
+          - { name: eyebrow, component: eyebrow }
+          - { name: heading, component: heading }
+          - { name: link_label, component: link_label }
+          - { name: link_url, component: link_url }
+          - { name: leave_out_featured, type: boolean, label: Leave out the featured book, default: false }
+          - { name: show_shop_products, type: boolean, label: Also show featured shop items (when the shop is open), default: false }
+          - { name: note_while_shop_closed, type: text, label: Note shown while the shop is closed }
+          - { name: show_amazon_note, type: boolean, label: Show the Amazon Associate line (when that setting is on), default: false }
+          - { name: background, component: background }
+          - { name: space_above, component: space_above }
+          - { name: hide, component: hide }
+      - name: videos
+        label: Videos
+        fields:
+          - { name: eyebrow, component: eyebrow }
+          - { name: heading, component: heading }
+          - { name: link_label, component: link_label }
+          - { name: link_url, component: link_url }
+          - name: layout
+            type: select
+            label: Layout
+            default: feature
+            options:
+              values:
+                - { value: feature, label: "One big hand-picked video, smaller ones beside it" }
+                - { value: grid, label: A grid of your newest videos }
+          - { name: big_label, type: string, label: Small label over the big video }
+          - name: side_videos
+            type: select
+            label: Smaller videos beside the big one
+            default: latest
+            options:
+              values:
+                - { value: latest, label: Your newest videos }
+                - { value: more_hand_picked, label: The rest of your hand-picked videos }
+          - { name: count, type: number, label: How many newest videos, default: 3, options: { min: 1, max: 12 } }
+          - { name: show_playlists, type: boolean, label: Add your playlists beside the big video, default: false }
+          - { name: show_shorts, type: boolean, label: List your newest Shorts under the grid, default: false }
+          - { name: background, component: background }
+          - { name: space_above, component: space_above }
+          - { name: hide, component: hide }
+      - name: picture_and_text
+        label: Picture and text
+        fields:
+          - { name: picture, type: image, label: Picture }
+          - { name: picture_alt, type: string, label: Describe the picture (for people who can't see it) }
+          - { name: eyebrow, component: eyebrow }
+          - { name: heading, component: heading }
+          - { name: text, type: rich-text, label: Text }
+          - name: stats
+            type: object
+            label: Number boxes
+            description: Type auto as the number to count your books automatically.
+            list: true
+            fields:
+              - { name: number, type: string, label: Number }
+              - { name: label, type: string, label: Words under it }
+          - { name: buttons, component: buttons }
+          - { name: background, component: background }
+          - { name: space_above, component: space_above }
+          - { name: hide, component: hide }
+      - name: story
+        label: Long story with photos beside it
+        fields:
+          - { name: text, type: rich-text, label: Story }
+          - { name: facts_heading, type: string, label: Heading over the quick facts }
+          - { name: facts, type: string, list: true, label: Quick facts, description: "[books] shows how many books you have." }
+          - { name: show_social_links, type: boolean, label: Show your social media buttons, default: true }
+          - { name: social_heading, type: string, label: Heading over the social media buttons }
+          - { name: text_after, type: rich-text, label: Text at the end }
+          - name: pictures
+            type: object
+            label: Photos beside the story
+            list: true
+            fields:
+              - { name: picture, type: image, label: Photo }
+              - { name: alt, type: string, label: Describe the photo (for people who can't see it) }
+              - { name: caption, type: string, label: Caption (optional) }
+          - { name: hide, component: hide }
+      - name: cards
+        label: Cards with icons
+        fields:
+          - { name: eyebrow, component: eyebrow }
+          - { name: heading, component: heading }
+          - { name: intro, type: text, label: Line under the heading }
+          - { name: use_channel_topics, type: boolean, label: Show the channel topics instead (edit them under Channel topics), default: false }
+          - name: cards
+            type: object
+            label: Cards
+            list: { collapsible: { collapsed: true, summary: "{fields.title}" } }
+            fields:
+              - { name: icon, component: icon }
+              - { name: title, type: string, label: Title }
+              - { name: text, type: text, label: Text }
+          - { name: background, component: background }
+          - { name: space_above, component: space_above }
+          - { name: hide, component: hide }
+      - name: text
+        label: Text
+        fields:
+          - { name: eyebrow, component: eyebrow }
+          - { name: heading, component: heading }
+          - { name: text, type: rich-text, label: Text }
+          - { name: buttons, component: buttons }
+          - { name: show_amazon_links, type: boolean, label: Add the Amazon Author Page button (when that link is set), default: false }
+          - { name: background, component: background }
+          - { name: space_above, component: space_above }
+          - { name: hide, component: hide }
+      - name: quote
+        label: Quote
+        fields:
+          - { name: quote, type: text, label: Quote (without quotation marks) }
+          - { name: source, type: string, label: Who said it }
+          - { name: background, component: background }
+          - { name: space_above, component: space_above }
+          - { name: hide, component: hide }
+      - name: picture
+        label: Big picture
+        fields:
+          - { name: heading, component: heading }
+          - { name: picture, type: image, label: Picture }
+          - { name: alt, type: string, label: Describe the picture (for people who can't see it) }
+          - { name: caption, type: string, label: Caption (optional) }
+          - { name: background, component: background }
+          - { name: space_above, component: space_above }
+          - { name: hide, component: hide }
+      - name: qr_codes
+        label: QR codes (website and YouTube)
+        fields:
+          - { name: heading, component: heading }
+          - { name: intro, type: text, label: Line under the heading }
+          - { name: background, component: background }
+          - { name: space_above, component: space_above }
+          - { name: hide, component: hide }
+      - name: coming_soon
+        label: Coming soon list
+        fields:
+          - { name: eyebrow, component: eyebrow }
+          - { name: heading, component: heading }
+          - { name: only_while_shop_closed, type: boolean, label: Show only while the shop is closed, default: true }
+          - name: items
+            type: object
+            label: Items
+            list: true
+            fields:
+              - { name: title, type: string, label: Title }
+              - { name: text, type: text, label: Text }
+          - { name: background, component: background }
+          - { name: space_above, component: space_above }
+          - { name: hide, component: hide }
+      - name: shop_products
+        label: Shop items (only when the shop is open)
+        fields:
+          - { name: heading, component: heading }
+          - { name: only_video_products, type: boolean, label: Only items featured in videos, default: false }
+          - { name: hide, component: hide }
+      - name: contact
+        label: Contact cards and message form
+        fields:
+          - name: cards
+            type: object
+            label: Cards
+            description: The Email card and the message form appear by themselves once they are set up.
+            list: true
+            fields:
+              - { name: icon, component: icon }
+              - { name: title, type: string, label: Title }
+              - { name: text, type: rich-text, label: Text }
+          - { name: hide, component: hide }
+      - name: newsletter
+        label: Newsletter sign-up box
+        fields:
+          - { name: hide, component: hide }
+      - name: newsletter_archive
+        label: List of past newsletters
+        fields:
+          - { name: heading, component: heading }
+          - { name: empty_text, type: text, label: Words shown before the first issue }
+          - { name: hide, component: hide }
+      - name: social_links
+        label: Social media buttons
+        fields:
+          - { name: eyebrow, component: eyebrow }
+          - { name: hide, component: hide }
+  page_fields_title:
+    type: string
+    label: Page name (shown in the browser tab and in Google)
+  page_fields_description:
+    type: text
+    label: Short description for Google and link previews
+
+content:
+  - name: main-pages
+    label: Pages
+    type: group
+    items:
+      - { name: home, label: Home, type: file, path: index.html, fields: [ { name: description, component: page_fields_description }, { name: sections, component: sections } ] }
+      - { name: videos-page, label: Videos, type: file, path: videos.html, fields: [ { name: title, component: page_fields_title }, { name: description, component: page_fields_description }, { name: sections, component: sections } ] }
+      - { name: books-page, label: Books, type: file, path: books.html, fields: [ { name: title, component: page_fields_title }, { name: description, component: page_fields_description }, { name: sections, component: sections } ] }
+      - { name: shop-page, label: Shop, type: file, path: shop.html, fields: [ { name: title, component: page_fields_title }, { name: description, component: page_fields_description }, { name: sections, component: sections } ] }
+      - { name: about-page, label: About, type: file, path: about.html, fields: [ { name: title, component: page_fields_title }, { name: description, component: page_fields_description }, { name: sections, component: sections } ] }
+      - { name: work-page, label: Work with me, type: file, path: work-with-me.html, fields: [ { name: title, component: page_fields_title }, { name: description, component: page_fields_description }, { name: sections, component: sections } ] }
+      - { name: contact-page, label: Contact, type: file, path: contact.html, fields: [ { name: title, component: page_fields_title }, { name: description, component: page_fields_description }, { name: sections, component: sections } ] }
+      - { name: newsletter-page, label: Newsletter, type: file, path: newsletter.html, fields: [ { name: title, component: page_fields_title }, { name: description, component: page_fields_description }, { name: sections, component: sections } ] }
+      - name: more-pages
+        label: More pages (make your own)
+        type: collection
+        path: pages
+        filename: "{primary}.html"
+        view: { fields: [title], primary: title }
+        create: { label: New page }
+        fields:
+          - { name: title, component: page_fields_title, required: true }
+          - { name: description, component: page_fields_description }
+          - { name: sections, component: sections }
+
+  - name: theme
+    label: Theme (colors, fonts, text size)
+    type: file
+    path: _data/theme.yml
+    fields:
+      - name: color_theme
+        type: select
+        label: Colors
+        default: night-sky
+        options:
+          values:
+            - { value: night-sky, label: Night sky (navy and gold, the original) }
+            - { value: forest, label: Forest (deep green and gold) }
+            - { value: ocean, label: Ocean (deep blue and coral) }
+            - { value: plum, label: Plum (purple and gold) }
+            - { value: charcoal, label: Charcoal (gray and yellow) }
+      - name: font_style
+        type: select
+        label: Fonts
+        default: modern
+        options:
+          values:
+            - { value: modern, label: Modern (the original) }
+            - { value: classic, label: Classic (serif headings, like a book) }
+            - { value: simple, label: Simple (the device's own font) }
+      - name: text_size
+        type: select
+        label: Text size for the whole site
+        default: normal
+        options:
+          values:
+            - { value: normal, label: Normal }
+            - { value: large, label: A little larger }
+            - { value: larger, label: Larger }
+
+  - name: menu
+    label: Menu (top and bottom of every page)
+    type: file
+    path: _data/menu.yml
+    list: true
+    fields:
+      - { name: title, type: string, label: Words in the menu, required: true }
+      - { name: url, type: string, label: Where it goes, required: true, description: "A page on this site, e.g. /about/ . A new page made under More pages is /its-file-name/ ." }
+
+  - name: books
+    label: Books
+    type: collection
+    path: _books
+    filename: "{primary}.md"
+    view: { fields: [title, released], primary: title, sort: [order] }
+    create: { label: New book }
+    fields:
+      - { name: title, type: string, label: Title, required: true }
+      - { name: subtitle, type: string, label: Subtitle }
+      - { name: author, type: string, label: Author }
+      - { name: order, type: number, label: Order (lower numbers show first) }
+      - { name: featured, type: boolean, label: Featured book (only one book should be on) }
+      - { name: released, type: string, label: Released, description: e.g. September 2026 }
+      - { name: genre, type: string, label: Genre }
+      - { name: formats, type: string, list: true, label: Formats, description: "e.g. Paperback, Kindle ebook" }
+      - { name: kindle_unlimited, type: boolean, label: Free with Kindle Unlimited }
+      - { name: amazon_url, type: string, label: Amazon link }
+      - { name: audiobook_url, type: string, label: Audiobook link }
+      - { name: sample_url, type: string, label: Free sample link }
+      - { name: cover, type: image, label: Front cover }
+      - { name: cover_alt, type: text, label: Describe the front cover }
+      - { name: image, type: image, label: Picture shown when the page is shared (usually the front cover) }
+      - { name: back_cover, type: image, label: Back cover }
+      - { name: back_cover_alt, type: text, label: Describe the back cover }
+      - { name: hook, type: text, label: Hook (one strong sentence) }
+      - { name: teaser, type: text, label: Teaser (a few sentences) }
+      - { name: short, type: text, label: One-line description }
+      - { name: tags, type: string, list: true, label: Topics }
+      - name: quotes
+        type: object
+        label: Review quotes
+        list: true
+        fields:
+          - { name: text, type: text, label: Quote }
+          - { name: source, type: string, label: Who said it }
+      - name: gallery
+        type: object
+        label: Pictures from the book
+        list: true
+        fields:
+          - { name: src, type: image, label: Picture }
+          - { name: alt, type: string, label: Describe the picture }
+          - { name: caption, type: string, label: Caption }
+      - { name: related_videos, type: string, list: true, label: Related YouTube video ids, description: The 11 letters after v= in the video's link. }
+      - { name: body, type: rich-text, label: Full description }
+
+  - name: articles
+    label: Articles and newsletters
+    type: collection
+    path: _posts
+    view: { fields: [title, date], primary: title, sort: [date], default: { sort: date, order: desc } }
+    create: { label: New article }
+    fields:
+      - { name: title, type: string, label: Title, required: true }
+      - { name: date, type: date, label: Date }
+      - { name: categories, type: select, label: Kind, options: { multiple: true, values: [ { value: newsletter, label: Newsletter issue } ] } }
+      - { name: image, type: image, label: Picture at the top (optional) }
+      - { name: image_alt, type: string, label: Describe the picture }
+      - { name: video, type: string, label: YouTube video id to show (optional) }
+      - { name: body, type: rich-text, label: Article }
+
+  - name: videos-lists
+    label: Videos
+    type: group
+    items:
+      - name: featured-videos
+        label: Hand-picked videos (the first one shows big)
+        type: file
+        path: _data/featured_videos.yml
+        list: true
+        fields:
+          - { name: id, type: string, label: YouTube video id, required: true, description: The 11 letters after v= in the video's link. }
+          - { name: title, type: string, label: Title, required: true }
+          - { name: thumbnail, type: string, label: Picture link, description: "https://i.ytimg.com/vi/VIDEO-ID/maxresdefault.jpg (use hqdefault.jpg if the picture is gray)" }
+      - name: playlists
+        label: Playlists
+        type: file
+        path: _data/playlists.yml
+        list: true
+        fields:
+          - { name: id, type: string, label: Playlist id, required: true, description: The part after list= in the playlist's link. }
+          - { name: title, type: string, label: Title, required: true }
+          - { name: description, type: text, label: Description }
+          - { name: thumbnail, type: string, label: Picture link }
+      - name: channel-topics
+        label: Channel topics
+        type: file
+        path: _data/channel_topics.yml
+        list: true
+        fields:
+          - { name: title, type: string, label: Title, required: true }
+          - { name: text, type: text, label: Text }
+          - { name: icon, component: icon }
+
+  - name: products
+    label: Shop items
+    type: collection
+    path: _products
+    filename: "{primary}.md"
+    view: { fields: [title, price], primary: title, sort: [order] }
+    create: { label: New shop item }
+    fields:
+      - { name: published, type: boolean, label: Show on the site, default: true }
+      - { name: title, type: string, label: Name, required: true }
+      - { name: order, type: number, label: Order }
+      - { name: featured, type: boolean, label: Featured }
+      - { name: category, type: string, label: Category }
+      - { name: price, type: string, label: Price, description: e.g. $24 }
+      - { name: summary, type: text, label: One sentence for the cards }
+      - { name: image, type: image, label: Photo }
+      - { name: image_alt, type: string, label: Describe the photo }
+      - { name: buy_url, type: string, label: Payment link }
+      - { name: buy_label, type: string, label: Words on the buy button, default: Buy now }
+      - { name: video, type: string, label: YouTube id of the video it appears in }
+      - { name: video_title, type: string, label: That video's title }
+      - { name: body, type: rich-text, label: Full description }

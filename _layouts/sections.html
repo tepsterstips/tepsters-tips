@@ -1,0 +1,13 @@
+---
+layout: default
+---
+{%- comment -%}
+  A page built from sections. The sections are listed in the page's front
+  matter (edit them in Pages CMS) and drawn in order by _includes/section.html.
+{%- endcomment -%}
+{%- for sec_item in page.sections -%}
+{%- unless sec_item.hide -%}
+{% include section.html section=sec_item index=forloop.index %}
+{%- endunless -%}
+{%- endfor -%}
+{{ content }}

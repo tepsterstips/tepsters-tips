@@ -1,0 +1,15 @@
+{%- assign na_issues = site.categories.newsletter -%}
+<div class="wrap">
+  <section class="archive" aria-labelledby="{{ include.sid }}">
+    <h2 id="{{ include.sid }}">{{ include.sec.heading | default: "Past issues" }}</h2>
+    {%- if na_issues and na_issues.size > 0 %}
+    <ul class="post-list">
+      {%- for post in na_issues %}
+      <li><h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3><p class="post-date">{{ post.date | date: "%B %-d, %Y" }}</p>{% if post.excerpt %}{{ post.excerpt | strip_html | truncatewords: 40 | prepend: "<p>" | append: "</p>" }}{% endif %}</li>
+      {%- endfor %}
+    </ul>
+    {%- else %}
+    <p>{{ include.sec.empty_text | default: "The first issue hasn't gone out yet. Past issues will be collected here." }}</p>
+    {%- endif %}
+  </section>
+</div>

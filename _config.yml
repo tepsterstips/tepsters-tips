@@ -94,6 +94,8 @@ social_links:
     url: https://www.youtube.com/@tepsterstips
 
 # --- Menu across the top ----------------------------------------------
+# The menu now lives in _data/menu.yml (edit it in Pages CMS under "Menu").
+# The list below is only a fallback if that file is ever removed.
 navigation:
   - title: Videos
     url: /videos/
@@ -141,6 +143,10 @@ defaults:
     values: { layout: product }
   - scope: { path: "", type: posts }
     values: { layout: post }
+  # New pages made in Pages CMS ("More pages") live in the pages folder and
+  # get the address /their-file-name/ .
+  - scope: { path: "pages" }
+    values: { layout: sections, permalink: "/:basename/" }
 
 exclude:
   - README.md
@@ -157,3 +163,4 @@ exclude:
   - node_modules
   - vendor
   - "*.py"
+  - .pages.yml

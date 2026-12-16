@@ -1,0 +1,42 @@
+{%- comment -%} Products from the _products folder. Shows only when the shop is switched on. {%- endcomment -%}
+{%- assign sp_all = site.products | sort: "order" -%}
+{%- if include.sec.only_video_products -%}
+{%- assign sp_gear = sp_all | where_exp: "p", "p.video" -%}
+{%- if site.shop.enabled and sp_gear.size > 0 %}
+<section class="section cream" aria-labelledby="{{ include.sid }}">
+  <div class="wrap">
+    <p class="eyebrow">Shop</p>
+    <h2 id="{{ include.sid }}" class="section-title">{{ include.sec.heading | default: "Featured in the videos" }}</h2>
+    <div class="product-cards">
+      {%- for p in sp_gear %}
+      <article class="product-card"><a href="{{ p.url | relative_url }}"><img src="{{ p.image | relative_url }}" alt="{{ p.image_alt }}" loading="lazy"><span class="video-title">{{ p.title }}</span><span>{{ p.price }}</span></a></article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif -%}
+{%- elsif site.shop.enabled and sp_all.size > 0 %}
+{%- assign sp_hero = sp_all | where: "featured", true | first | default: sp_all.first -%}
+<section class="section section-tight-top" aria-label="Featured product">
+  <div class="wrap product-grid">
+    <div class="product-media"><img src="{{ sp_hero.image | relative_url }}" alt="{{ sp_hero.image_alt }}"></div>
+    <div>
+      <p class="eyebrow">Featured</p>
+      <h2>{{ sp_hero.title }}</h2>
+      <p class="product-price">{{ sp_hero.price }}</p>
+      <p>{{ sp_hero.summary }}</p>
+      <a class="btn btn-primary btn-large" href="{{ sp_hero.url | relative_url }}">See details {% include icon.html name="arrow" %}</a>
+    </div>
+  </div>
+</section>
+<section class="section cream" aria-labelledby="{{ include.sid }}">
+  <div class="wrap">
+    <h2 id="{{ include.sid }}" class="section-title">{{ include.sec.heading | default: "Everything in the shop" }}</h2>
+    <div class="product-cards">
+      {%- for p in sp_all %}
+      <article class="product-card"><a href="{{ p.url | relative_url }}"><img src="{{ p.image | relative_url }}" alt="{{ p.image_alt }}" loading="lazy"><span class="video-title">{{ p.title }}</span><span>{{ p.price }}</span>{% if p.video_title and p.video_title != "" %}<span class="video-date">From the video: {{ p.video_title }}</span>{% endif %}</a></article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}

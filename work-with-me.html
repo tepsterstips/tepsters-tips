@@ -1,70 +1,47 @@
 ---
+layout: sections
 title: Work with me
 description: Sponsorships, collaborations and interviews with Tom Pearson of Tepsters Tips.
 permalink: /work-with-me/
-layout: bare
+sections:
+  - type: page_header
+    eyebrow: Work with me
+    title: Let's make something worth watching
+    lead: "Tepsters Tips is built on one idea: science meets curiosity. If your product, show or channel fits that idea, I'd like to hear from you."
+  - type: cards
+    space_above: small
+    heading: Ways to work together
+    cards:
+      - icon: wrench
+        title: Featured products
+        text: Tools, parts and products that fit the channel and that I would recommend to a friend.
+      - icon: youtube
+        title: Creator collaborations
+        text: Videos with other science, engineering, history and DIY creators.
+      - icon: book
+        title: Interviews and conversations
+        text: About the channel, engineering and innovation, or my books.
+  - type: cards
+    background: cream
+    heading: What the channel covers
+    use_channel_topics: true
+  - type: text
+    heading: How I work
+    text: |-
+      - I only feature things that fit the channel and that I'd genuinely recommend.
+      - Sponsored content and affiliate links are always clearly labeled.
+      - The channel stays focused on learning and curiosity. I don't take on political content.
+
+      ## Background
+
+      Thirty-five years as a manufacturing and process engineer in the computer industry, including roles at Intel and HP, and 30 U.S. patents. [More about Tom](/about/).
+    buttons:
+      - label: Get in touch
+        link: /contact/
+        style: primary
+        icon: mail
+  - type: qr_codes
+    background: cream
+    heading: Scan or share
+    intro: "Point a phone camera at a code to open my website or my YouTube channel. You're welcome to use them on flyers, slides and event programs."
 ---
-<header class="page-hero">
-  <div class="wrap">
-    <p class="eyebrow">Work with me</p>
-    <h1>Let's make something worth watching</h1>
-    <p class="lead">Tepsters Tips is built on one idea: science meets curiosity. If your product, show or channel fits that idea, I'd like to hear from you.</p>
-  </div>
-</header>
-
-<section class="section section-tight-top" aria-labelledby="ways">
-  <div class="wrap">
-    <h2 id="ways" class="section-title">Ways to work together</h2>
-    <ul class="topic-grid">
-      <li class="topic">{% include icon.html name="wrench" %}<h3>Featured products</h3><p>Tools, parts and products that fit the channel and that I would recommend to a friend.</p></li>
-      <li class="topic">{% include icon.html name="youtube" %}<h3>Creator collaborations</h3><p>Videos with other science, engineering, history and DIY creators.</p></li>
-      <li class="topic">{% include icon.html name="book" %}<h3>Interviews and conversations</h3><p>About the channel, engineering and innovation, or my books.</p></li>
-    </ul>
-  </div>
-</section>
-
-<section class="section cream" aria-labelledby="audience">
-  <div class="wrap">
-    <h2 id="audience" class="section-title">What the channel covers</h2>
-    <ul class="topic-grid">
-      {%- for t in site.data.channel_topics %}
-      <li class="topic">{% include icon.html name=t.icon %}<h3>{{ t.title }}</h3><p>{{ t.text }}</p></li>
-      {%- endfor %}
-    </ul>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="how">
-  <div class="wrap"><div class="prose">
-    <h2 id="how">How I work</h2>
-    <ul>
-      <li>I only feature things that fit the channel and that I'd genuinely recommend.</li>
-      <li>Sponsored content and affiliate links are always clearly labeled.</li>
-      <li>The channel stays focused on learning and curiosity. I don't take on political content.</li>
-    </ul>
-    <h2>Background</h2>
-    <p>Thirty-five years as a manufacturing and process engineer in the computer industry, including roles at Intel and HP, and 30 U.S. patents. <a href="{{ '/about/' | relative_url }}">More about Tom</a>.</p>
-    <p><a class="btn btn-primary btn-large" href="{{ '/contact/' | relative_url }}">{% include icon.html name="mail" %}<span>Get in touch</span></a></p>
-  </div></div>
-</section>
-
-<section class="section cream" aria-labelledby="share">
-  <div class="wrap">
-    <h2 id="share" class="section-title">Scan or share</h2>
-    <p class="lead">Point a phone camera at a code to open my website or my YouTube channel. You're welcome to use them on flyers, slides and event programs.</p>
-    <ul class="qr-grid">
-      <li class="qr-card">
-        <img src="{{ '/assets/images/qr/qr-website.svg' | relative_url }}" alt="QR code that opens www.tepsterstips.com" width="200" height="200" loading="lazy">
-        <h3>My website</h3>
-        <p>www.tepsterstips.com</p>
-        <p class="qr-downloads">Download: <a href="{{ '/assets/images/qr/qr-website.png' | relative_url }}" download>PNG</a> · <a href="{{ '/assets/images/qr/qr-website.svg' | relative_url }}" download>SVG</a></p>
-      </li>
-      <li class="qr-card">
-        <img src="{{ '/assets/images/qr/qr-youtube.svg' | relative_url }}" alt="QR code that opens the Tepsters Tips YouTube channel" width="200" height="200" loading="lazy">
-        <h3>My YouTube channel</h3>
-        <p>Tepsters Tips on YouTube</p>
-        <p class="qr-downloads">Download: <a href="{{ '/assets/images/qr/qr-youtube.png' | relative_url }}" download>PNG</a> · <a href="{{ '/assets/images/qr/qr-youtube.svg' | relative_url }}" download>SVG</a></p>
-      </li>
-    </ul>
-  </div>
-</section>

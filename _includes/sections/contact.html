@@ -1,0 +1,56 @@
+{%- comment -%}
+  Contact cards and the message form. The Email card and the form appear by
+  themselves once contact.email / contact.form_action are filled in _config.yml.
+{%- endcomment -%}
+{%- assign ct = include.sec -%}
+<div class="wrap">
+  <div class="contact-cards">
+    {%- if site.contact.email != "" %}
+    <div class="contact-card">
+      <h2>{% include icon.html name="mail" %} Email</h2>
+      <p><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></p>
+    </div>
+    {%- endif %}
+    {%- for cc in ct.cards %}
+    <div class="contact-card">
+      <h2>{% if cc.icon and cc.icon != "none" %}{% include icon.html name=cc.icon %} {% endif %}{{ cc.title }}</h2>
+      {{ cc.text | markdownify }}
+    </div>
+    {%- endfor %}
+  </div>
+
+  {%- if site.contact.form_action != "" %}
+  <section aria-labelledby="form-title">
+    <h2 id="form-title">Send a message</h2>
+    <form class="form-grid" action="{{ site.contact.form_action }}" method="post">
+      <div>
+        <label for="cf-name">Your name</label>
+        <input id="cf-name" name="name" type="text" autocomplete="name" required>
+      </div>
+      <div>
+        <label for="cf-email">Your email</label>
+        <input id="cf-email" name="email" type="email" autocomplete="email" required>
+        <p class="form-hint">Only used to reply to you.</p>
+      </div>
+      <div>
+        <label for="cf-topic">What is it about?</label>
+        <select id="cf-topic" name="topic">
+          <option>A video</option>
+          <option>A book</option>
+          <option>Collaboration or sponsorship</option>
+          <option>Something else</option>
+        </select>
+      </div>
+      <div>
+        <label for="cf-message">Message</label>
+        <textarea id="cf-message" name="message" required></textarea>
+      </div>
+      <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div><button class="btn btn-primary btn-large" type="submit">Send message</button></div>
+      <p class="form-hint">By sending, you agree to the <a href="{{ '/privacy/' | relative_url }}">privacy policy</a>.</p>
+    </form>
+  </section>
+  {%- elsif site.contact.email == "" %}
+  <p class="template-note" role="note">A contact form and email address are coming soon. Until then, the best way to reach Tom is a comment on any <a href="{{ site.youtube.channel_url }}" rel="noopener">Tepsters Tips</a> video.</p>
+  {%- endif %}
+</div>

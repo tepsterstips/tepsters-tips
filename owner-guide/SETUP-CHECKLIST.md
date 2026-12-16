@@ -33,15 +33,28 @@ Before creating new accounts, protect the email that controls them.
 
 The free plan is all you need.
 
-## 3. Get edit access to the site (5 minutes)
+## 3. Join the group that owns the site, and switch on the editor (10 minutes)
 
-1. Send your GitHub username to the person who built the site (GitHub user `smpearson`).
-2. You'll be added to the site's repository as a **collaborator**. Accept the invitation from
-   GitHub's email.
-3. You can now edit every file of the site. Its settings (publishing and the web address) stay
-   with the current owner until the site moves into your account in step 6.
+The site lives in a free GitHub **organization** called **tepsterstips** (a shared account that
+several people can own). You and the person who built the site are both owners, so either of
+you can manage it and neither needs the other's permission.
 
-If the site is moved straight into your account instead, skip this step and go to step 6.
+1. GitHub emails you an invitation to join **tepsterstips**. Click **Join** (or go to
+   **github.com/orgs/tepsterstips/invitation**).
+2. You can now edit every file of the site at **github.com/tepsterstips/tepsters-tips** and
+   change its settings.
+
+**Then switch on the click editor, Pages CMS (5 minutes).**
+
+Pages CMS is a free editor where you change the site by clicking: words, pictures, sections,
+the menu, books, videos, colors and fonts. It only needs switching on once, by an owner of the
+**tepsterstips** organization. If it's already on, skip to the last point.
+
+1. Go to **app.pagescms.org** and click **Sign in with GitHub**. Allow it when GitHub asks.
+2. When it asks to install the Pages CMS app, choose the **tepsterstips** organization and
+   **Only select repositories**, then **tepsters-tips**, and click **Install**.
+3. Open **tepsterstips / tepsters-tips**. You'll see **Pages**, **Theme**, **Menu**, **Books**
+   and more in the left menu. HOW-TO-UPDATE.md explains each one.
 
 ## 4. Your web address: tepsterstips.com (nothing to buy)
 
@@ -60,7 +73,7 @@ Your business card says www.tomtepster.com; use www.tepsterstips.com on new card
 4. Send your Porkbun username to the person who built the site. Never send a password or a
    sign-in code.
 
-## 6. Take ownership of the web address and the site (20 minutes)
+## 6. Take ownership of the web address (15 minutes)
 
 **The web address:**
 
@@ -73,21 +86,12 @@ Your business card says www.tomtepster.com; use www.tepsterstips.com on new card
      prepaid years run out.
 3. Leave the **DNS records** as they are. They are what connect the address to the site.
 
-**The site:**
+**The site (nothing to move):**
 
-1. The site's repository is transferred to your GitHub account. Accept it from GitHub's email.
-2. Verify the web address on your GitHub account, so no one else can use it for a GitHub site:
-   click your picture, **Settings**, **Pages** (left list, under *Code, planning, and
-   automation*), **Add a domain**, type `tepsterstips.com`, click **Add domain**. GitHub shows a
-   TXT record. In Porkbun's DNS for tepsterstips.com add a record with **Type** `TXT`, **Host**
-   the part GitHub shows before `.tepsterstips.com`, and **Answer** the value GitHub shows. Back on
-   GitHub click **Verify** (if it fails, wait an hour and try again). Only one GitHub account can
-   hold the verification, so the previous owner releases theirs before the move.
-3. In Porkbun's DNS for tepsterstips.com, check the **CNAME** record whose Host is `www`: its
-   Answer should be `YOUR-USERNAME.github.io` (your GitHub username). If it already is, leave it;
-   if not, edit it. Leave the four **A** records as they are.
-4. Open the repository's **Settings**, then **Pages**, and check: *Deploy from a branch*,
-   **main**, **/ (root)**; **Custom domain** `www.tepsterstips.com`; **Enforce HTTPS** ticked.
+The site is already in the shared **tepsterstips** organization from step 3, and the www
+address already points to it. Just check, in Porkbun's DNS for tepsterstips.com, that the
+**CNAME** record whose Host is `www` has the Answer `tepsterstips.github.io`, and leave the four
+**A** records as they are.
 
 ## 7. Email at your web address (30 minutes)
 
@@ -201,8 +205,7 @@ These DNS records in Porkbun connect tepsterstips.com to the site. Keep them.
 | A | (blank) | `185.199.109.153` |
 | A | (blank) | `185.199.110.153` |
 | A | (blank) | `185.199.111.153` |
-| CNAME | `www` | `GITHUB-USERNAME.github.io` (the account that owns the site) |
-| TXT | `_github-pages-challenge-GITHUB-USERNAME` | (the code GitHub shows when verifying) |
+| CNAME | `www` | `tepsterstips.github.io` (the organization that owns the site) |
 
 In `_config.yml` the matching settings are `url: "https://www.tepsterstips.com"` and
 `baseurl: ""`.

@@ -1,0 +1,31 @@
+{%- assign stx = include.sec -%}
+<div class="wrap about-layout">
+  <div class="prose">
+    {{ stx.text | markdownify }}
+    {%- if stx.facts.size > 0 %}
+    {%- if stx.facts_heading and stx.facts_heading != "" %}
+    <h2>{{ stx.facts_heading }}</h2>{% endif %}
+    <ul class="fact-list">
+      {%- for f in stx.facts %}
+      <li>{{ f | replace: "[books]", site.books.size }}</li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+    {%- if stx.show_social_links %}
+    {%- if stx.social_heading and stx.social_heading != "" %}
+    <h2>{{ stx.social_heading }}</h2>{% endif %}
+    {% include social-links.html large=true %}
+    {%- endif %}
+    {{ stx.text_after | markdownify }}
+  </div>
+  {%- if stx.pictures.size > 0 %}
+  <aside class="about-aside" aria-label="Photos">
+    {%- for ph in stx.pictures %}
+    <figure>
+      <img class="portrait" src="{{ ph.picture | relative_url }}" alt="{{ ph.alt }}"{% unless forloop.first %} loading="lazy"{% endunless %}>
+      {%- if ph.caption and ph.caption != "" %}<figcaption>{{ ph.caption }}</figcaption>{% endif %}
+    </figure>
+    {%- endfor %}
+  </aside>
+  {%- endif %}
+</div>

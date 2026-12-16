@@ -1,8 +1,55 @@
 # How to update your site
 
-Everything is done on **github.com** in your web browser. No software to install.
+Everything is done in your web browser. No software to install. There are two ways:
 
-## The basic routine (any change)
+- **The click editor (Pages CMS)**, the easy way, for almost everything: words, pictures,
+  sections, the menu, books, videos, colors and fonts. Forms and buttons, no code.
+- **Editing files on github.com**, for anything the editor doesn't cover (site-wide settings
+  in `_config.yml`, the policy pages), usually with an AI assistant writing the new text.
+
+## The click editor (Pages CMS)
+
+**Open it:** go to **app.pagescms.org**, click **Sign in with GitHub**, and open
+**tepsterstips / tepsters-tips**. It only opens for GitHub accounts that are owners or editors
+of the site, so a visitor to the website can't get in. (The first time, it needs to be switched
+on once; see step 3 of SETUP-CHECKLIST.md.)
+
+**What's in the left menu:**
+
+- **Pages:** Home, Videos, Books, Shop, About, Work with me, Contact, Newsletter, and
+  **More pages** (make your own new pages here).
+- **Theme:** the color scheme, the fonts and the text size for the whole site.
+- **Menu:** the links across the top and bottom of every page.
+- **Books**, **Articles and newsletters**, **Videos** (hand-picked videos, playlists and
+  channel topics), **Shop items**.
+
+**Change a page:** open it under **Pages**. Each page is a list of **sections** from top to
+bottom (a banner, a featured book, videos, text, cards, a picture and so on).
+
+- Click a section to open it and change its words, pictures, buttons or background.
+- **Add a section:** click **Add item** at the bottom of the list and choose the kind.
+- **Move a section:** drag it up or down by its handle.
+- **Delete a section:** use its delete button. To take it off the page for now without losing
+  it, turn on **Hide this section** instead.
+- Click **Save**. The site updates in 1-2 minutes; reload it (Ctrl+F5) to see the change.
+
+**Make a new page:** **Pages**, **More pages (make your own)**, **New page**. Give it a name,
+add sections and save. Its address is `/its-file-name/` (for a page named "Speaking", that's
+`www.tepsterstips.com/speaking/`). To put it in the menu, open **Menu** and add a line with the
+page's name and that address.
+
+**Pictures:** in any picture box click to choose one, or upload a new one from your computer.
+Photos look best around 1200-1600 pixels wide. Always fill in the box that describes the
+picture, for people who can't see it.
+
+**Undo a mistake:** every save is kept in the site's history on github.com. Open the file on
+github.com, click **History**, open the earlier version and copy it back (see "If something
+goes wrong" below), or ask your AI assistant to help.
+
+**Good to know:** the editor rewrites the file it saves without the `#` notes some files have.
+That doesn't change how the site works.
+
+## Editing files on github.com (any change)
 
 1. **Ask your AI assistant** for the change (prompts below). Always start by pasting the
    contents of `AI-INSTRUCTIONS.md` so it knows how your site works and what your rules are.
@@ -78,12 +125,13 @@ prompt, fill in the blanks, and paste it into a new chat.
 > save the recovery codes somewhere safe. If a screen doesn't match what you expect, I'll
 > describe it. Never ask me for a password or code.
 
-### Accept the invitation to edit my site (checklist step 3)
+### Join the group that owns my site (checklist step 3)
 
-> I've been invited as a collaborator to a GitHub repository called `tepsters-tips`, which holds
-> my website. Explain what accepting does, then walk me through accepting it from GitHub's
-> email or from github.com/notifications, one action at a time. Then show me how to open a file
-> in the repository and find the pencil icon (Edit this file), without changing anything yet.
+> My website's GitHub repository, `tepsters-tips`, belongs to a GitHub organization called
+> `tepsterstips`, and I've been invited to it as an owner. Walk me through one action at a
+> time: (1) find the invitation in my email or at github.com/orgs/tepsterstips/invitation and
+> click Join; (2) open github.com/tepsterstips/tepsters-tips and show me where the files are,
+> without changing anything yet. Never ask me for a password or code.
 
 ### Create my Porkbun account (checklist step 5)
 
@@ -108,19 +156,14 @@ prompt, fill in the blanks, and paste it into a new chat.
 > website: tell me not to change or delete them. Never ask me for a password, code or card
 > number.
 
-### Take over my website on GitHub (checklist step 6)
+### Switch on the click editor (checklist step 3)
 
-> My website's GitHub repository, `tepsters-tips`, is being transferred into my GitHub account.
-> It's published with GitHub Pages at www.tepsterstips.com, and the domain is in my Porkbun
-> account. Walk me through one action at a time: (1) accept the repository transfer from
-> GitHub's email; (2) verify my domain for GitHub Pages: my picture, Settings, Pages, Add a
-> domain, type tepsterstips.com, and GitHub shows a TXT record; (3) add that TXT record in
-> Porkbun's DNS for tepsterstips.com (in Porkbun the Host is only the part before
-> .tepsterstips.com); (4) click Verify on GitHub (if it fails, wait an hour and try again);
-> (5) in the repository's Settings, Pages, check: Deploy from a branch, main, / (root); Custom
-> domain www.tepsterstips.com; Enforce HTTPS ticked. Also tell me to change the CNAME record
-> for www in Porkbun to point to MY-GITHUB-USERNAME.github.io (I'll tell you my username), and
-> not to touch the four A records. Never ask me for a password or code.
+> My website is a Jekyll site on GitHub (repository `tepsterstips/tepsters-tips`, owned by a
+> GitHub organization I'm an owner of). I want to edit it with Pages CMS at app.pagescms.org.
+> Walk me through one action at a time: (1) go to app.pagescms.org and click Sign in with
+> GitHub; (2) when it asks, install the Pages CMS GitHub app on the `tepsterstips`
+> organization, for the `tepsters-tips` repository only; (3) open the repository in Pages CMS
+> and show me the Pages list, without saving anything yet. Never ask me for a password or code.
 
 ### Set up email at my web address (checklist step 7)
 
@@ -187,6 +230,9 @@ Copy a prompt, fill in the blanks, and paste it into ChatGPT, Gemini or another 
 
 ### Change a color
 
+> The easy way: open **Theme** in the click editor and pick a color scheme. To fine-tune a
+> color beyond those choices, use this prompt:
+>
 > Here is the top of `assets/css/site.css` with my color settings: [paste the `:root` part].
 > I'd like ___ to be more ___. Keep the text contrast at WCAG AA or better.
 

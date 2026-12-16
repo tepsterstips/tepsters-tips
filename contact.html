@@ -1,69 +1,20 @@
 ---
+layout: sections
 title: Contact
 description: Get in touch with Tom Pearson of Tepsters Tips.
 permalink: /contact/
-layout: bare
+sections:
+  - type: page_header
+    eyebrow: Contact
+    title: Get in touch
+    lead: Questions about a video or a book, ideas for the channel, or a collaboration in mind? Tom would like to hear from you.
+  - type: contact
+    cards:
+      - icon: youtube
+        title: On YouTube
+        text: For thoughts on a particular video, leave a comment under it on [Tepsters Tips](https://www.youtube.com/@tepsterstips).
+      - icon: compass
+        title: Business and collaborations
+        text: "Sponsorships, collaborations and interviews: see [Work with me](/work-with-me/), then send a message."
+  - type: newsletter
 ---
-<header class="page-hero">
-  <div class="wrap">
-    <p class="eyebrow">Contact</p>
-    <h1>Get in touch</h1>
-    <p class="lead">Questions about a video or a book, ideas for the channel, or a collaboration in mind? Tom would like to hear from you.</p>
-  </div>
-</header>
-
-<div class="wrap">
-  <div class="contact-cards">
-    {%- if site.contact.email != "" %}
-    <div class="contact-card">
-      <h2>{% include icon.html name="mail" %} Email</h2>
-      <p><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></p>
-    </div>
-    {%- endif %}
-    <div class="contact-card">
-      <h2>{% include icon.html name="youtube" %} On YouTube</h2>
-      <p>For thoughts on a particular video, leave a comment under it on <a href="{{ site.youtube.channel_url }}" rel="noopener">Tepsters Tips</a>.</p>
-    </div>
-    <div class="contact-card">
-      <h2>{% include icon.html name="compass" %} Business and collaborations</h2>
-      <p>Sponsorships, collaborations and interviews: see <a href="{{ '/work-with-me/' | relative_url }}">Work with me</a>, then send a message.</p>
-    </div>
-  </div>
-
-  {%- if site.contact.form_action != "" %}
-  <section aria-labelledby="form-title">
-    <h2 id="form-title">Send a message</h2>
-    <form class="form-grid" action="{{ site.contact.form_action }}" method="post">
-      <div>
-        <label for="cf-name">Your name</label>
-        <input id="cf-name" name="name" type="text" autocomplete="name" required>
-      </div>
-      <div>
-        <label for="cf-email">Your email</label>
-        <input id="cf-email" name="email" type="email" autocomplete="email" required>
-        <p class="form-hint">Only used to reply to you.</p>
-      </div>
-      <div>
-        <label for="cf-topic">What is it about?</label>
-        <select id="cf-topic" name="topic">
-          <option>A video</option>
-          <option>A book</option>
-          <option>Collaboration or sponsorship</option>
-          <option>Something else</option>
-        </select>
-      </div>
-      <div>
-        <label for="cf-message">Message</label>
-        <textarea id="cf-message" name="message" required></textarea>
-      </div>
-      <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div><button class="btn btn-primary btn-large" type="submit">Send message</button></div>
-      <p class="form-hint">By sending, you agree to the <a href="{{ '/privacy/' | relative_url }}">privacy policy</a>.</p>
-    </form>
-  </section>
-  {%- elsif site.contact.email == "" %}
-  <p class="template-note" role="note">A contact form and email address are coming soon. Until then, the best way to reach Tom is a comment on any <a href="{{ site.youtube.channel_url }}" rel="noopener">Tepsters Tips</a> video.</p>
-  {%- endif %}
-</div>
-
-<div class="wrap">{% include newsletter.html id="contact" %}</div>

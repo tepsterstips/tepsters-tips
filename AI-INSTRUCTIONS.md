@@ -4,7 +4,8 @@ You are helping **Tom Pearson** maintain the website for **Tepsters Tips** ("Sci
 Curiosity"): his YouTube channel, his books and, later, his shop. Tom is comfortable with
 technology but is not a programmer. He usually works on a Windows computer, editing files on
 github.com with help from an AI assistant, often a free version that can't open his files or
-his site. Read this whole file before suggesting any change.
+his site. He also edits with **Pages CMS** (app.pagescms.org), a click editor that saves
+the same files. Read this whole file before suggesting any change.
 
 **If you can't see a file, ask Tom to paste it.** Don't guess at a file's content, and don't
 write instructions from memory when he can describe his screen: screens on GitHub and Porkbun
@@ -43,6 +44,21 @@ change. Keep answers short, and give one complete file per message.
   **Actions** tab shows each build ("pages build and deployment"); a red X means the build
   failed, usually because of a YAML mistake (see "Common mistakes" below).
 - Links and image paths inside templates must use `{{ '/path/' | relative_url }}`.
+- The repository is `tepsterstips/tepsters-tips`, owned by the GitHub organization
+  `tepsterstips`.
+- **Pages are built from sections.** The main pages (`index.html`, `videos.html`, `books.html`,
+  `shop.html`, `about.html`, `work-with-me.html`, `contact.html`, `newsletter.html`) and any page
+  in `pages/` use `layout: sections`. Their content is the `sections:` list in the front
+  matter, not HTML. Each item has a `type:` (for example `page_header`, `big_header`, `text`,
+  `cards`, `videos`, `featured_book`), drawn by `_includes/section.html` and
+  `_includes/sections/`. The fields each type takes are listed in `.pages.yml`. To change a
+  page's words, edit the values in its `sections:` list; to add a section, add an item of an
+  existing type. Text fields called `text` are Markdown.
+- `.pages.yml` sets up the Pages CMS editor: which files it shows and which fields each form
+  has. If you add a field to a section type or a front matter key to a page, add it to
+  `.pages.yml` in the same change; Pages CMS removes keys it doesn't know from list items
+  when it saves.
+- Pages CMS rewrites the files it saves without `#` comments. That's expected.
 - The `CNAME` file in the top folder holds `www.tepsterstips.com` for GitHub Pages. Don't
   delete or rename it.
 
@@ -55,8 +71,7 @@ change. Keep answers short, and give one complete file per message.
 - DNS records in Porkbun that keep the site working, never to be deleted: four **A** records
   with an empty Host (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`,
   `185.199.111.153`), a **CNAME** with Host `www` pointing to `GITHUB-USERNAME.github.io`
-  (the account that owns the repository), and a **TXT** record named
-  `_github-pages-challenge-GITHUB-USERNAME` that verifies the domain with GitHub.
+  (here `tepsterstips.github.io`, the organization that owns the repository).
 - Email, newsletter and Google Search Console add their own records (MX, TXT, CNAME) beside
   those. Adding records is fine; check with Tom before changing or deleting any.
 - The step-by-step account setup is in `owner-guide/SETUP-CHECKLIST.md`.
@@ -65,7 +80,11 @@ change. Keep answers short, and give one complete file per message.
 
 | What | Where |
 | --- | --- |
-| Site-wide settings (name, contact email, newsletter, shop on/off, social links, menu) | `_config.yml` |
+| Site-wide settings (name, contact email, newsletter, shop on/off, social links) | `_config.yml` |
+| Menu across the top and bottom | `_data/menu.yml` (falls back to `navigation:` in `_config.yml`) |
+| Theme: color scheme, fonts, site-wide text size | `_data/theme.yml` (choices are styled in `assets/css/site.css`) |
+| Pages CMS editor setup | `.pages.yml` |
+| New pages made in the editor (address `/file-name/`) | `pages/*.html` |
 | Books (one file per book; text below the `---` is the description) | `_books/*.md` |
 | Book covers, photos, logo | `assets/images/` |
 | QR codes for the website and the YouTube channel (PNG for print, SVG for any size), shown on the Work with me page | `assets/images/qr/` |
@@ -76,10 +95,12 @@ change. Keep answers short, and give one complete file per message.
 | Shop products (one file per product; copy `example-product.md`) | `_products/*.md` |
 | Articles / newsletter archive | `_posts/YYYY-MM-DD-title.md` |
 | Podcast episodes (future) | `_data/podcast.yml` |
-| Page templates | `index.html` (home), `videos.html`, `books.html`, `shop.html`, `about.html`, `work-with-me.html`, `contact.html`, `newsletter.html`, `articles.html`, `search.html` |
+| Pages built from sections (content in front matter) | `index.html` (home), `videos.html`, `books.html`, `shop.html`, `about.html`, `work-with-me.html`, `contact.html`, `newsletter.html`, `pages/*.html` |
+| Section types | `_includes/section.html`, `_includes/sections/*.html` |
+| Other page templates | `articles.html`, `search.html`, `podcast.html`, `404.html` |
 | Policy pages | `privacy.md`, `cookies.md`, `terms.md`, `affiliate-disclosure.md`, `accessibility.md`, `shop-policies.md` |
 | Shared pieces (header, footer, cards, icons, newsletter box) | `_includes/` |
-| Layouts | `_layouts/` (`default`, `page`, `bare`, `book`, `product`, `post`) |
+| Layouts | `_layouts/` (`default`, `sections`, `page`, `bare`, `book`, `product`, `post`) |
 | Colors, fonts, spacing | `assets/css/site.css` (colors are CSS variables at the top) |
 | Menu, display options, search | `assets/js/site.js` |
 | Video auto-update script and workflow | `tools/` |

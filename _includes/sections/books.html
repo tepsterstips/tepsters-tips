@@ -1,0 +1,32 @@
+{%- assign bks = include.sec -%}
+{%- assign bk_all = site.books | sort: "order" -%}
+{%- assign bk_feat = bk_all | where: "featured", true | first -%}
+{%- unless bk_feat %}{% assign bk_feat = bk_all | first %}{% endunless -%}
+{%- assign bk_count = bk_all.size -%}
+{%- if bks.leave_out_featured %}{% assign bk_count = bk_count | minus: 1 %}{% endif -%}
+{%- if bk_count > 0 %}
+<section class="section{{ include.bg }}{{ include.top }}" aria-labelledby="{{ include.sid }}">
+  <div class="wrap">
+    {% include sections/head.html sec=bks sid=include.sid %}
+    {%- if bks.show_shop_products %}
+    {%- assign bk_products = site.products | where: "featured", true -%}
+    {%- if site.shop.enabled and bk_products.size > 0 %}
+    <div class="product-cards spaced">
+      {%- for p in bk_products limit:4 %}
+      <article class="product-card"><a href="{{ p.url | relative_url }}"><img src="{{ p.image | relative_url }}" alt="{{ p.image_alt }}" loading="lazy"><span class="video-title">{{ p.title }}</span><span>{{ p.price }}</span></a></article>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+    {%- endif %}
+    <div class="book-grid">
+      {%- for b in bk_all %}{% unless bks.leave_out_featured and b.url == bk_feat.url %}
+      {% include book-card.html book=b %}
+      {%- endunless %}{% endfor %}
+    </div>
+    {%- if bks.note_while_shop_closed and bks.note_while_shop_closed != "" %}{% unless site.shop.enabled %}
+    <p class="buy-note spaced-top">{{ bks.note_while_shop_closed }}</p>
+    {%- endunless %}{% endif %}
+    {%- if site.amazon.associates and bks.show_amazon_note %}<p class="small-print">As an Amazon Associate I earn from qualifying purchases.</p>{% endif %}
+  </div>
+</section>
+{%- endif %}

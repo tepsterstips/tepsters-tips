@@ -1,63 +1,27 @@
 ---
+layout: sections
 title: Books
 description: 'Books by Tom Pearson, including "20 Things I Wish Someone Had Told Me" and "Pearson Ancestry: From England To America."'
 permalink: /books/
-layout: bare
+sections:
+  - type: page_header
+    eyebrow: "By [author]"
+    title: Books
+    lead: Stories and lessons from a lifetime of asking questions, and a family's 443-year journey from England to America.
+  - type: featured_book
+    space_above: small
+    eyebrow: Featured book
+    show_release_date: true
+    description: teaser
+    link_label: Read the full description
+    show_quote: true
+  - type: books
+    background: cream
+    heading: More books
+    leave_out_featured: true
+  - type: text
+    heading: Formats and where to buy
+    text: "Every book is available on Amazon in paperback and for Kindle, and the Kindle editions are free to read with Kindle Unlimited. Audiobook editions are in the works; subscribe below to hear when they're ready."
+    show_amazon_links: true
+  - type: newsletter
 ---
-{%- assign books = site.books | sort: "order" -%}
-{%- assign fb = books | where: "featured", true | first -%}
-{%- unless fb %}{% assign fb = books | first %}{% endunless -%}
-
-<header class="page-hero">
-  <div class="wrap">
-    <p class="eyebrow">By {{ site.author_name }}</p>
-    <h1>Books</h1>
-    <p class="lead">Stories and lessons from a lifetime of asking questions, and a family's 443-year journey from England to America.</p>
-  </div>
-</header>
-
-<section class="section section-tight-top" aria-labelledby="fb-title">
-  <div class="wrap book-feature">
-    <a class="book-feature-cover" href="{{ fb.url | relative_url }}" tabindex="-1" aria-hidden="true">
-      <img src="{{ fb.cover | relative_url }}" alt="" width="330" height="497">
-    </a>
-    <div>
-      <p class="eyebrow">Featured book &middot; {{ fb.released }}</p>
-      <h2 id="fb-title">{{ fb.title }}</h2>
-      {%- if fb.subtitle != "" %}<p class="book-subtitle">{{ fb.subtitle }}</p>{% endif %}
-      <p class="book-hook">{{ fb.hook }}</p>
-      <p>{{ fb.teaser | default: fb.short }}</p>
-      {% include buy-buttons.html book=fb %}
-      <p><a href="{{ fb.url | relative_url }}">Read the full description</a></p>
-      {%- for q in fb.quotes limit:1 %}
-      <figure class="pull-quote"><blockquote><p>&ldquo;{{ q.text }}&rdquo;</p></blockquote><figcaption>&mdash; {{ q.source }}</figcaption></figure>
-      {%- endfor %}
-    </div>
-  </div>
-</section>
-
-{%- if books.size > 1 %}
-<section class="section cream" aria-labelledby="more-books">
-  <div class="wrap">
-    <h2 id="more-books" class="section-title">More books</h2>
-    <div class="book-grid">
-      {%- for b in books %}{% unless b.url == fb.url %}
-      {% include book-card.html book=b %}
-      {%- endunless %}{% endfor %}
-    </div>
-  </div>
-</section>
-{%- endif %}
-
-<section class="section" aria-labelledby="formats">
-  <div class="wrap"><div class="prose">
-    <h2 id="formats">Formats and where to buy</h2>
-    <p>Every book is available on Amazon in paperback and for Kindle, and the Kindle editions are free to read with Kindle Unlimited. Audiobook editions are in the works; subscribe below to hear when they're ready.</p>
-    {%- if site.amazon.author_page_url != "" %}
-    <p><a class="btn btn-secondary" href="{{ site.amazon.author_page_url }}" rel="noopener" data-track="amazon-author-page">{% include icon.html name="amazon" %}<span>Tom's Amazon Author Page</span></a></p>
-    {%- endif %}
-    {%- if site.amazon.associates %}<p class="small-print">As an Amazon Associate I earn from qualifying purchases.</p>{% endif %}
-  </div></div>
-</section>
-
-<div class="wrap">{% include newsletter.html id="books" %}</div>

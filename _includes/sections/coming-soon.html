@@ -1,0 +1,13 @@
+{%- assign cs = include.sec -%}
+{%- unless site.shop.enabled and cs.only_while_shop_closed %}
+<section class="section{{ include.bg }}{{ include.top }}" aria-labelledby="{{ include.sid }}">
+  <div class="wrap">
+    {% include sections/head.html sec=cs sid=include.sid %}
+    <ul class="coming-grid">
+      {%- for it in cs.items %}
+      <li class="coming"><h3>{{ it.title }}</h3><p>{{ it.text }}</p></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endunless %}
