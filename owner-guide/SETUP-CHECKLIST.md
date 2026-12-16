@@ -41,6 +41,8 @@ The free plan is all you need.
 3. You can now edit every file of the site. Its settings (publishing and the web address) stay
    with the current owner until the site moves into your account in step 6.
 
+If the site is moved straight into your account instead, skip this step and go to step 6.
+
 ## 4. Your web address: tepsterstips.com (nothing to buy)
 
 **tepsterstips.com** is registered for you, paid several years ahead, and connected to the
@@ -79,11 +81,11 @@ Your business card says www.tomtepster.com; use www.tepsterstips.com on new card
    automation*), **Add a domain**, type `tepsterstips.com`, click **Add domain**. GitHub shows a
    TXT record. In Porkbun's DNS for tepsterstips.com add a record with **Type** `TXT`, **Host**
    the part GitHub shows before `.tepsterstips.com`, and **Answer** the value GitHub shows. Back on
-   GitHub click **Verify** (if it fails, wait an hour and try again). The previous owner removes
-   their own verification first, because only one GitHub account can hold it.
-3. In Porkbun's DNS for tepsterstips.com, edit the **CNAME** record whose Host is `www` so its
-   Answer is `YOUR-USERNAME.github.io` (your GitHub username). Leave the four **A** records as
-   they are.
+   GitHub click **Verify** (if it fails, wait an hour and try again). Only one GitHub account can
+   hold the verification, so the previous owner releases theirs before the move.
+3. In Porkbun's DNS for tepsterstips.com, check the **CNAME** record whose Host is `www`: its
+   Answer should be `YOUR-USERNAME.github.io` (your GitHub username). If it already is, leave it;
+   if not, edit it. Leave the four **A** records as they are.
 4. Open the repository's **Settings**, then **Pages**, and check: *Deploy from a branch*,
    **main**, **/ (root)**; **Custom domain** `www.tepsterstips.com`; **Enforce HTTPS** ticked.
 
