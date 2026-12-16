@@ -23,7 +23,7 @@ HEADER = (
 )
 RUNS = "https://github.com/{repo}/actions"
 # Control characters, DEL, C1 controls, byte-order marks and non-characters.
-BAD_CHARS = re.compile("[\x00-\x08\x0b-\x1f\x7f-\x9f﻿￾￿]")
+BAD_CHARS = re.compile("[\x00-\x08\x0b-\x1f\x7f-\x9f\ufeff\ufffe\uffff]")
 
 
 def read_status(path):
