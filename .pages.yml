@@ -94,8 +94,8 @@ components:
   sections:
     type: block
     label: Sections (top to bottom)
-    description: Add, remove, hide or drag sections to change the page. Each section has its own settings.
-    list: { collapsible: { collapsed: true } }
+    description: Add, remove, hide or drag sections to change the page. Click a section to open its settings.
+    list: { collapsible: { collapsed: true, summary: "{index}. {title}{heading}" } }
     blockKey: type
     blocks:
       - name: page_header
