@@ -47,13 +47,13 @@ you can manage it and neither needs the other's permission.
 **Then open the click editor, Pages CMS (2 minutes).**
 
 Pages CMS is a free editor where you change the site by clicking: words, pictures, sections,
-the menu, books, videos, colors and fonts. It's already switched on for your site; you only
-sign in.
+pages, the menu, books, videos, colors and fonts, the header and footer, and every label. It's
+already switched on for your site; you only sign in.
 
 1. Go to **app.pagescms.org** and click **Sign in with GitHub**. The first time, GitHub asks
    whether Pages CMS may use your account: click the green **Authorize** button.
-2. Open **tepsterstips / tepsters-tips**. You'll see **Pages**, **Theme**, **Menu**, **Books**
-   and more in the left menu. HOW-TO-UPDATE.md explains each one.
+2. Open **tepsterstips / tepsters-tips**. You'll see **Pages**, **Design**, **Books**,
+   **Videos**, **Settings** and more in the left menu. HOW-TO-UPDATE.md explains each one.
 
 If **tepsters-tips** isn't in the list, you haven't joined the group yet: do point 1 above,
 then reload the page.
@@ -181,9 +181,10 @@ GoatCounter dashboard.
 4. **Audiobooks:** if you publish through ACX (Audible), choose **non-exclusive** distribution if
    you want to sell audiobooks yourself. Exclusive distribution doesn't allow it.
 5. **Ebooks:** while they're in KDP Select (Kindle Unlimited), don't sell the ebook editions here.
-6. Add products in the click editor (**Shop items**, **New shop item**). Then open **Policy
-   pages**, **Shipping, returns and refunds**, fill in everything in [square brackets], and
-   **Save**. Finally, in **Site settings**, **Shop**, turn on **Shop is open** and **Save**.
+6. Add products in the click editor (**Shop items**, **New shop item**). Then open **Settings**,
+   **Policy pages**, **Shipping, returns and refunds**, fill in everything in [square
+   brackets], empty the **Reminder box at the top**, and **Save**. Finally, in **Site
+   settings**, **Shop**, turn on **Shop is open** and **Save**.
 
 ## 15. Help Google find your site (20 minutes)
 

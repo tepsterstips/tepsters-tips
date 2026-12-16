@@ -13,9 +13,12 @@ website fee, no website builder, and nothing locked in. Here is what you need to
 - **Your books** with covers, full descriptions, review quotes and Buy on Amazon buttons.
 - **A shop that's ready for later:** for now it shows your books and what's coming (merch,
   prints and bookmarks, audiobooks). When you're ready, you add products and switch it on.
-- **A click editor (Pages CMS):** change words and pictures, add, move, hide or delete
-  sections, make new pages, pick colors, fonts and the text size, and change every site
-  setting (email, newsletter, shop, links), all with forms and buttons. No code.
+- **A click editor (Pages CMS):** change words and pictures; add, move, hide or delete
+  sections from more than 30 kinds (galleries, questions and answers, events, a countdown,
+  reviews, maps and more); make new pages; pick colors (or your own), fonts, shapes and the
+  text size; run an announcement strip across the top; change the header, footer and every
+  label; send old addresses to new pages; and change every site setting (email, newsletter,
+  shop, links). All with forms and buttons. No code.
 - **Built for easy reading:** a text-size and high-contrast button (the **Aa** button at the
   top), no pop-ups, no autoplay, and it works on computers, tablets and phones.
 

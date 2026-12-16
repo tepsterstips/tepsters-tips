@@ -24,6 +24,9 @@ change. Keep answers short, and give one complete file per message.
 5. **Keep it private and cookie-free.** Don't add trackers, ad scripts, chat widgets, embedded
    players or other third-party scripts without asking Tom first; they change the privacy policy
    and cookie notice (`privacy.md`, `cookies.md`), which must then be updated in the same change.
+   The one built-in exception is the `embed` section ("Map, podcast player or other site's
+   box"): it loads nothing from the other site until the visitor clicks **Show it**, and the
+   policy pages add a line about it by themselves (`_includes/uses-embeds.html`).
 6. **Keep it accessible.** Every image needs meaningful `alt` text (or `alt=""` if decorative).
    Keep text contrast at WCAG AA or better, keep the text-size and contrast controls working, use
    real headings in order, and keep links and buttons usable by keyboard.
@@ -47,13 +50,21 @@ change. Keep answers short, and give one complete file per message.
 - The repository is `tepsterstips/tepsters-tips`, owned by the GitHub organization
   `tepsterstips`.
 - **Pages are built from sections.** The main pages (`index.html`, `videos.html`, `books.html`,
-  `shop.html`, `about.html`, `work-with-me.html`, `contact.html`, `newsletter.html`) and any page
-  in `pages/` use `layout: sections`. Their content is the `sections:` list in the front
-  matter, not HTML. Each item has a `type:` (for example `page_header`, `big_header`, `text`,
-  `cards`, `videos`, `featured_book`), drawn by `_includes/section.html` and
-  `_includes/sections/`. The fields each type takes are listed in `.pages.yml`. To change a
-  page's words, edit the values in its `sections:` list; to add a section, add an item of an
-  existing type. Text fields called `text` are Markdown.
+  `shop.html`, `about.html`, `work-with-me.html`, `contact.html`, `newsletter.html`,
+  `articles.html`, `podcast.html`, `404.html`) and any page in `pages/` use `layout: sections`.
+  Their content is the `sections:` list in the front matter, not HTML. Each item has a `type:`,
+  drawn by `_includes/section.html` and `_includes/sections/`. The types are `page_header`,
+  `big_header`, `call_to_action`, `text`, `picture_and_text`, `picture`, `gallery`, `columns`,
+  `cards`, `story`, `quote`, `faq`, `timeline`, `stats`, `featured_book`, `books`,
+  `testimonials`, `shop_products`, `coming_soon`, `videos`, `video`, `embed`, `podcast_list`,
+  `events`, `countdown`, `articles_list`, `newsletter`, `newsletter_archive`, `contact`,
+  `social_links`, `logos`, `qr_codes`, `buttons` and `divider`. The fields each type takes are
+  listed in `.pages.yml`. Most types also take the style keys `background` (`plain`, `cream`,
+  `gray`, `dark`), `space_above` and `space_below` (`normal`, `small`, `none`, `large`),
+  `align` (`left`, `center`) and `hide`. To change a page's words, edit the values in its
+  `sections:` list; to add a section, add an item of an existing type. Longer text fields
+  (`text`, `answer`, and the rich-text boxes) go through Markdown, so Markdown or plain HTML
+  both work.
 - `.pages.yml` sets up the Pages CMS editor: which files it shows and which fields each form
   has. If you add a field to a section type or a front matter key to a page, add it to
   `.pages.yml` in the same change; Pages CMS removes keys it doesn't know from list items
@@ -82,7 +93,11 @@ change. Keep answers short, and give one complete file per message.
 | --- | --- |
 | Site-wide settings (name, contact email, newsletter, shop on/off, Amazon, visitor counts, social links, Google code, daily video updates) | `_config.yml`, edited in Pages CMS under **Site settings**. Saving there removes the file's `#` notes and keeps undeclared (technical) keys. |
 | Menu across the top and bottom | `_data/menu.yml` (falls back to `navigation:` in `_config.yml`) |
-| Theme: color scheme, fonts, site-wide text size | `_data/theme.yml` (choices are styled in `assets/css/site.css`) |
+| Theme: color scheme (or `custom` with three color codes), heading and body fonts, text size, button shape, corners, page width, banner look, fade-in, extra CSS (`custom_css`) | `_data/theme.yml` (choices are styled in `assets/css/site.css` as `html[data-...]` rules; `_layouts/default.html` turns them into attributes) |
+| Header, footer, logo, browser tab icon, announcement bar | `_data/header_footer.yml` (`_includes/header.html`, `footer.html`, `announcement.html`) |
+| Fixed labels used across the site (newsletter box, contact form, buy buttons, search, embeds, countdown, display panel) | `_data/words.yml`. Templates fall back to the old wording when a key is empty. |
+| Redirects from old addresses | `_redirects/*.md` with `permalink: /old/` and `to: /new/` (layout `redirect`, kept out of the sitemap) |
+| News feed for feed readers | `feed.xml` (Atom, built from `_posts`, no plugin) |
 | Pages CMS editor setup | `.pages.yml` |
 | New pages made in the editor (address `/file-name/`) | `pages/*.html` |
 | Books (one file per book; text below the `---` is the description) | `_books/*.md` |
@@ -97,14 +112,14 @@ change. Keep answers short, and give one complete file per message.
 | Podcast episodes (future) | `_data/podcast.yml` (Pages CMS: **Podcast episodes**) |
 | Policy pages (privacy, terms, cookies, accessibility, affiliate disclosure, shipping and returns) | `privacy.md`, `terms.md`, `cookies.md`, `accessibility.md`, `affiliate-disclosure.md`, `shop-policies.md` (Pages CMS: **Policy pages**; keep their `{% if %}` lines) |
 | Daily "latest videos" refresh | `.github/workflows/update-latest-videos.yml` runs `tools/update_latest_videos.py` each morning only when `youtube.update_latest_videos: true` |
-| Pages built from sections (content in front matter) | `index.html` (home), `videos.html`, `books.html`, `shop.html`, `about.html`, `work-with-me.html`, `contact.html`, `newsletter.html`, `pages/*.html` |
+| Pages built from sections (content in front matter) | `index.html` (home), `videos.html`, `books.html`, `shop.html`, `about.html`, `work-with-me.html`, `contact.html`, `newsletter.html`, `articles.html`, `podcast.html`, `404.html`, `pages/*.html` |
 | Section types | `_includes/section.html`, `_includes/sections/*.html` |
-| Other page templates | `articles.html`, `search.html`, `podcast.html`, `404.html` |
+| Other page templates | `search.html`, `feed.xml` |
 | Policy pages | `privacy.md`, `cookies.md`, `terms.md`, `affiliate-disclosure.md`, `accessibility.md`, `shop-policies.md` |
 | Shared pieces (header, footer, cards, icons, newsletter box) | `_includes/` |
 | Layouts | `_layouts/` (`default`, `sections`, `page`, `bare`, `book`, `product`, `post`) |
 | Colors, fonts, spacing | `assets/css/site.css` (colors are CSS variables at the top) |
-| Menu, display options, search | `assets/js/site.js` |
+| Menu, display options, search, announcement close, events, countdown, embed click-to-load, fade-in | `assets/js/site.js` |
 | Video auto-update script and workflow | `tools/` |
 | Guides for Tom | `START-HERE.md`, `owner-guide/` |
 
@@ -123,6 +138,13 @@ change. Keep answers short, and give one complete file per message.
 - **Add a product:** copy `_products/example-product.md`, remove `published: false`, fill in
   the fields (photo in `assets/images/products/`), and add the payment link as `buy_url`.
   Products only show when `shop.enabled: true` in `_config.yml`.
+- **Change a label that appears on many pages** (for example "Buy on Amazon" or the
+  newsletter box): edit `_data/words.yml` (Pages CMS: **Design**, **Words around the site**).
+- **Send an old address to a new page:** add `_redirects/<name>.md` with `permalink:` (the old
+  address, starting and ending with `/`) and `to:` (Pages CMS: **Settings**, **Redirects**).
+- **A small style change:** put it in `custom_css` in `_data/theme.yml` (Pages CMS: **Theme**,
+  **Extra style code**) rather than editing `assets/css/site.css`, so Tom can undo it in the
+  editor. Give CSS only, without `<style>` tags; the site removes any `<` from that box.
 - **Turn on the newsletter, contact form or visitor counts:** fill the matching setting in
   Pages CMS **Site settings** (it saves `_config.yml`); the site shows the feature
   automatically. Update `privacy.md` if the wording there doesn't already cover it (most of it

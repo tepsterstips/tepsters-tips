@@ -26,7 +26,7 @@ components:
         - { value: plain, label: White }
         - { value: cream, label: Cream (the theme's soft color) }
         - { value: gray, label: Light gray }
-        - { value: dark, label: Dark (the theme's dark color, white words) }
+        - { value: dark, label: "Dark (the theme's dark color, white words)" }
   space_above:
     type: select
     label: Space above
@@ -195,7 +195,7 @@ components:
             options:
               values:
                 - { value: starry, label: Dark banner (like the top of the home page) }
-                - { value: dark, label: Dark, plain }
+                - { value: dark, label: "Dark, plain" }
                 - { value: picture, label: A picture (darkened so the words stand out) }
                 - { value: cream, label: Cream }
                 - { value: gray, label: Light gray }
@@ -842,7 +842,7 @@ content:
         type: file
         path: index.html
         fields:
-          - { name: description, component: page_fields_description }
+          - { name: description, component: page_fields_description, description: "Live at [www.tepsterstips.com](https://www.tepsterstips.com/) . Saved changes show there in 1 to 2 minutes." }
           - { name: image, component: page_fields_image }
           - { name: sections, component: sections }
       - name: videos-page
@@ -852,19 +852,19 @@ content:
         type: file
         path: videos.html
         fields:
-          - { name: title, component: page_fields_title }
+          - { name: title, component: page_fields_title, description: "Live at [www.tepsterstips.com/videos/](https://www.tepsterstips.com/videos/)" }
           - { name: description, component: page_fields_description }
           - { name: image, component: page_fields_image }
           - { name: sitemap, component: page_fields_sitemap }
           - { name: sections, component: sections }
-      - { name: books-page, label: Books, icon: Book02, description: "Live at [www.tepsterstips.com/books/](https://www.tepsterstips.com/books/)", type: file, path: books.html, fields: [ { name: title, component: page_fields_title }, { name: description, component: page_fields_description }, { name: image, component: page_fields_image }, { name: sitemap, component: page_fields_sitemap }, { name: sections, component: sections } ] }
-      - { name: shop-page, label: Shop, icon: ShoppingBag01, description: "Live at [www.tepsterstips.com/shop/](https://www.tepsterstips.com/shop/)", type: file, path: shop.html, fields: [ { name: title, component: page_fields_title }, { name: description, component: page_fields_description }, { name: image, component: page_fields_image }, { name: sitemap, component: page_fields_sitemap }, { name: sections, component: sections } ] }
-      - { name: about-page, label: About, icon: UserCircle, description: "Live at [www.tepsterstips.com/about/](https://www.tepsterstips.com/about/)", type: file, path: about.html, fields: [ { name: title, component: page_fields_title }, { name: description, component: page_fields_description }, { name: image, component: page_fields_image }, { name: sitemap, component: page_fields_sitemap }, { name: sections, component: sections } ] }
-      - { name: work-page, label: Work with me, icon: Briefcase01, description: "Live at [www.tepsterstips.com/work-with-me/](https://www.tepsterstips.com/work-with-me/)", type: file, path: work-with-me.html, fields: [ { name: title, component: page_fields_title }, { name: description, component: page_fields_description }, { name: image, component: page_fields_image }, { name: sitemap, component: page_fields_sitemap }, { name: sections, component: sections } ] }
-      - { name: contact-page, label: Contact, icon: Mail01, description: "Live at [www.tepsterstips.com/contact/](https://www.tepsterstips.com/contact/)", type: file, path: contact.html, fields: [ { name: title, component: page_fields_title }, { name: description, component: page_fields_description }, { name: image, component: page_fields_image }, { name: sitemap, component: page_fields_sitemap }, { name: sections, component: sections } ] }
-      - { name: newsletter-page, label: Newsletter, icon: Megaphone01, description: "Live at [www.tepsterstips.com/newsletter/](https://www.tepsterstips.com/newsletter/)", type: file, path: newsletter.html, fields: [ { name: title, component: page_fields_title }, { name: description, component: page_fields_description }, { name: image, component: page_fields_image }, { name: sitemap, component: page_fields_sitemap }, { name: sections, component: sections } ] }
-      - { name: articles-page, label: Articles page, icon: News01, description: "Live at [www.tepsterstips.com/articles/](https://www.tepsterstips.com/articles/) once there is an article. Write articles under Articles and newsletters.", type: file, path: articles.html, fields: [ { name: title, component: page_fields_title }, { name: description, component: page_fields_description }, { name: image, component: page_fields_image }, { name: sitemap, component: page_fields_sitemap }, { name: sections, component: sections } ] }
-      - { name: podcast-page, label: Podcast page, icon: Mic01, description: "Live at [www.tepsterstips.com/podcast/](https://www.tepsterstips.com/podcast/) . Add episodes under Podcast episodes.", type: file, path: podcast.html, fields: [ { name: title, component: page_fields_title }, { name: description, component: page_fields_description }, { name: image, component: page_fields_image }, { name: sitemap, component: page_fields_sitemap }, { name: sections, component: sections } ] }
+      - { name: books-page, label: Books, icon: Book02, description: "Live at [www.tepsterstips.com/books/](https://www.tepsterstips.com/books/)", type: file, path: books.html, fields: [ { name: title, component: page_fields_title, description: "Live at [www.tepsterstips.com/books/](https://www.tepsterstips.com/books/)" }, { name: description, component: page_fields_description }, { name: image, component: page_fields_image }, { name: sitemap, component: page_fields_sitemap }, { name: sections, component: sections } ] }
+      - { name: shop-page, label: Shop, icon: ShoppingBag01, description: "Live at [www.tepsterstips.com/shop/](https://www.tepsterstips.com/shop/)", type: file, path: shop.html, fields: [ { name: title, component: page_fields_title, description: "Live at [www.tepsterstips.com/shop/](https://www.tepsterstips.com/shop/)" }, { name: description, component: page_fields_description }, { name: image, component: page_fields_image }, { name: sitemap, component: page_fields_sitemap }, { name: sections, component: sections } ] }
+      - { name: about-page, label: About, icon: UserCircle, description: "Live at [www.tepsterstips.com/about/](https://www.tepsterstips.com/about/)", type: file, path: about.html, fields: [ { name: title, component: page_fields_title, description: "Live at [www.tepsterstips.com/about/](https://www.tepsterstips.com/about/)" }, { name: description, component: page_fields_description }, { name: image, component: page_fields_image }, { name: sitemap, component: page_fields_sitemap }, { name: sections, component: sections } ] }
+      - { name: work-page, label: Work with me, icon: Briefcase01, description: "Live at [www.tepsterstips.com/work-with-me/](https://www.tepsterstips.com/work-with-me/)", type: file, path: work-with-me.html, fields: [ { name: title, component: page_fields_title, description: "Live at [www.tepsterstips.com/work-with-me/](https://www.tepsterstips.com/work-with-me/)" }, { name: description, component: page_fields_description }, { name: image, component: page_fields_image }, { name: sitemap, component: page_fields_sitemap }, { name: sections, component: sections } ] }
+      - { name: contact-page, label: Contact, icon: Mail01, description: "Live at [www.tepsterstips.com/contact/](https://www.tepsterstips.com/contact/)", type: file, path: contact.html, fields: [ { name: title, component: page_fields_title, description: "Live at [www.tepsterstips.com/contact/](https://www.tepsterstips.com/contact/)" }, { name: description, component: page_fields_description }, { name: image, component: page_fields_image }, { name: sitemap, component: page_fields_sitemap }, { name: sections, component: sections } ] }
+      - { name: newsletter-page, label: Newsletter, icon: Megaphone01, description: "Live at [www.tepsterstips.com/newsletter/](https://www.tepsterstips.com/newsletter/)", type: file, path: newsletter.html, fields: [ { name: title, component: page_fields_title, description: "Live at [www.tepsterstips.com/newsletter/](https://www.tepsterstips.com/newsletter/)" }, { name: description, component: page_fields_description }, { name: image, component: page_fields_image }, { name: sitemap, component: page_fields_sitemap }, { name: sections, component: sections } ] }
+      - { name: articles-page, label: Articles page, icon: News01, description: "Live at [www.tepsterstips.com/articles/](https://www.tepsterstips.com/articles/) once there is an article. Write articles under Articles and newsletters.", type: file, path: articles.html, fields: [ { name: title, component: page_fields_title, description: "Live at [www.tepsterstips.com/articles/](https://www.tepsterstips.com/articles/) once there is an article. Write articles under Articles and newsletters." }, { name: description, component: page_fields_description }, { name: image, component: page_fields_image }, { name: sitemap, component: page_fields_sitemap }, { name: sections, component: sections } ] }
+      - { name: podcast-page, label: Podcast page, icon: Mic01, description: "Live at [www.tepsterstips.com/podcast/](https://www.tepsterstips.com/podcast/) . Add episodes under Podcast episodes.", type: file, path: podcast.html, fields: [ { name: title, component: page_fields_title, description: "Live at [www.tepsterstips.com/podcast/](https://www.tepsterstips.com/podcast/) . Add episodes under Podcast episodes." }, { name: description, component: page_fields_description }, { name: image, component: page_fields_image }, { name: sitemap, component: page_fields_sitemap }, { name: sections, component: sections } ] }
       - name: not-found-page
         label: Page not found (404)
         icon: Alert02
@@ -872,7 +872,7 @@ content:
         type: file
         path: 404.html
         fields:
-          - { name: title, component: page_fields_title }
+          - { name: title, component: page_fields_title, description: "This page shows when someone opens an address that doesn't exist, e.g. [www.tepsterstips.com/nothing-here/](https://www.tepsterstips.com/nothing-here/)" }
           - { name: sections, component: sections }
       - name: more-pages
         label: More pages (make your own)
@@ -884,7 +884,7 @@ content:
         view: { fields: [title], primary: title }
         create: { label: New page }
         fields:
-          - { name: title, component: page_fields_title, required: true }
+          - { name: title, component: page_fields_title, required: true, description: "The page's address is its name in small letters with dashes: Speaking Events is at www.tepsterstips.com/speaking-events/ . Add it to the Menu to link to it." }
           - { name: published, type: boolean, label: Show this page on the site, default: true, description: Turn off to take the page down without deleting it. }
           - { name: description, component: page_fields_description }
           - { name: image, component: page_fields_image }

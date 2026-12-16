@@ -1,0 +1,3 @@
+{%- comment -%} Sets uses_embeds to true when any shown page section is a box from another site (the "embed" section). The policy pages use it. {%- endcomment -%}
+{%- assign uses_embeds = false -%}
+{%- for ue_page in site.pages -%}{%- for ue_sec in ue_page.sections -%}{%- if ue_sec.type == "embed" and ue_sec.hide != true -%}{%- assign uses_embeds = true -%}{%- endif -%}{%- endfor -%}{%- endfor -%}

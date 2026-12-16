@@ -43,7 +43,9 @@ This list points at the parts that need your eye most, and the questions only yo
 - **Channel topics** on the Videos page, taken from your channel description, plus "Hands-on DIY"
   for the Audi and metalwork videos.
 - **Fine-print pages** (privacy, cookies, terms, affiliate disclosure, accessibility, shop
-  policies) are plain-language templates, not legal advice.
+  policies) are plain-language templates, not legal advice. Each shows a yellow reminder box
+  at the top until you've checked it: in the click editor, open **Settings**, **Policy
+  pages**, the page, empty **Reminder box at the top**, and **Save**.
 
 ## From YouTube, as-is
 

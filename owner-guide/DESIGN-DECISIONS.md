@@ -30,3 +30,11 @@ Why the site is built the way it is, so future changes keep the same spirit.
   outside service.
 - **Colors** were checked for contrast: the main text is at WCAG AAA level, links and buttons at AA or
   better.
+- **Everything that can be a setting is one** in the click editor (Pages CMS): theme, header,
+  footer, labels, section styles, redirects. Pages CMS is free and saves plain files in the
+  same repository, so nothing is locked in. It has no live preview or drag-and-drop canvas;
+  the only true visual editors for this kind of site are paid services (around $50 a month),
+  so the editor shows a **Live at** link instead.
+- **New effects stay calm:** the fade-in while scrolling is off by default and switches itself
+  off for visitors whose device asks for less motion; boxes from other sites (maps, players)
+  load only when the visitor clicks, so the site still sets no cookies on its own.

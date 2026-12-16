@@ -17,7 +17,10 @@ This website belongs to {{ site.author_name }} ("I", "me"), the creator of Tepst
 {%- else %}
 - **Visitor counts.** The site does not currently count or track visitors.
 {%- endif %}
-- **Your display choices.** If you change the text size or contrast, that choice is saved in your own browser (local storage) so it is remembered next time. It never leaves your device.
+- **Your display choices.** If you change the text size or contrast, or close the announcement strip at the top, that choice is saved in your own browser (local storage) so it is remembered next time. It never leaves your device.
+{%- include uses-embeds.html %}{% if uses_embeds %}
+- **Boxes from other websites.** Some pages can show a box from another website, such as a map or a player. Nothing is loaded from that website until you click **Show it**; after that, its own privacy policy applies.
+{%- endif %}
 
 ## Information you choose to share
 

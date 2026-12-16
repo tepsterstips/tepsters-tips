@@ -3,47 +3,82 @@
 Everything is done in your web browser. No software to install. There are two ways:
 
 - **The click editor (Pages CMS)**, the easy way, for everything: words, pictures, sections,
-  pages, the menu, books, videos, colors and fonts, and the site settings (email, newsletter,
-  shop, links). Forms and buttons, no code.
-- **Editing files on github.com**, if you ever want to change the design itself (the layout
-  or styling files), usually with an AI assistant writing the new text.
+  pages, the menu, books, videos, colors and fonts, the header and footer, an announcement
+  bar, every label on the site, redirects, and the site settings (email, newsletter, shop,
+  links). Forms and buttons, no code.
+- **Editing files on github.com**, only if you ever want something the editor doesn't offer,
+  usually with an AI assistant writing the new text.
 
 ## The click editor (Pages CMS)
 
 **Open it:** go to **app.pagescms.org**, click **Sign in with GitHub**, and open
 **tepsterstips / tepsters-tips**. It only opens for GitHub accounts that are owners or editors
 of the site, so a visitor to the website can't get in. (It's already switched on. If you can't
-see the site there, do step 3 of SETUP-CHECKLIST.md first.)
+see the site there, do step 3 of SETUP-CHECKLIST.md first.) The free plan is all the site
+needs; you can ignore the **Upgrade plan** box in the editor.
 
 **What's in the left menu:**
 
-- **Pages:** Home, Videos, Books, Shop, About, Work with me, Contact, Newsletter, and
-  **More pages** (make your own new pages here).
-- **Theme:** the color scheme, the fonts and the text size for the whole site.
-- **Menu:** the links across the top and bottom of every page.
-- **Site settings:** the site's name and tagline, your contact email and contact form, the
-  newsletter, opening the shop, Amazon links, visitor counts, social media links, daily video
-  updates and Google.
+- **Pages:** Home, Videos, Books, Shop, About, Work with me, Contact, Newsletter, Articles
+  page, Podcast page, Page not found (404), and **More pages (make your own)**.
+- **Design:**
+  - **Theme (colors, fonts, shapes):** the color scheme (or your own three colors), the fonts
+    for headings and for the text, text size, button shape, corners, page width, the look of
+    the dark banners, and a gentle fade-in while scrolling.
+  - **Header, footer and announcement bar:** a strip across the very top for news, the logo
+    and browser tab icon, a header that stays at the top while scrolling, the button on the
+    right of the header, and everything in the footer.
+  - **Menu (top and bottom of every page):** the page links.
+  - **Words around the site:** every fixed label, like the newsletter box, the contact page
+    labels, the buy buttons and the search page.
 - **Books**, **Articles and newsletters**, **Videos** (hand-picked videos, playlists and
-  channel topics), **Shop items**.
-- **Policy pages:** privacy, terms, cookies, accessibility, affiliate disclosure, and shipping
-  and returns.
-- **Podcast episodes:** add an episode and a Podcast page and footer link appear by themselves.
+  channel topics), **Shop items**, **Podcast episodes** (add an episode and a Podcast page
+  and footer link appear by themselves).
+- **Settings:** **Site settings** (the site's name and tagline, your email, the newsletter,
+  the shop, Amazon links, visitor counts, social media links, daily video updates and
+  Google), **Policy pages**, and **Redirects (old addresses)**.
 
 **Change a page:** open it under **Pages**. Each page is a list of **sections** from top to
-bottom (a banner, a featured book, videos, text, cards, a picture and so on). Each section shows
-its number and heading, with a gray tag saying what kind it is.
+bottom. Each section shows its number and heading, with a gray tag saying what kind it is.
 
-- Click a section to open it and change its words, pictures, buttons or background.
+- Click a section to open it and change its words, pictures or buttons.
 - **Add a section:** click **Add item** at the bottom of the list. A new, empty numbered
-  section appears; click it, pick a kind under **Choose a content block** (Text, Quote, Big
-  picture, Cards with icons and so on), then fill it in.
+  section appears; click it, pick a kind under **Choose a content block**, then fill it in.
 - **Move a section:** drag it up or down by the dotted handle on its left.
 - **Delete a section:** click its **trash can** icon. To take it off the page for now without
   losing it, turn on **Hide this section** instead. (The small **x** beside the gray tag empties
   the section so you can pick a different kind; you won't often need it.)
 - Click **Save** at the top right. The site updates in 1-2 minutes. Reload the page to see the
   change: **Ctrl+F5** on Windows, **Cmd+Shift+R** on a Mac.
+
+**There's no live preview** in this editor: after saving, open the page on the site to see
+it. Each page in the editor has a **Live at** link under its first box that opens it.
+
+**Kinds of section you can add** (any page, any order):
+
+- **Headings and words:** Page title, Big dark banner, Call to action (a band with a heading
+  and buttons), Text, Picture and text, Long story with photos beside it, Quote, Questions and
+  answers, Timeline, Number highlights, Row of buttons, Divider or empty space.
+- **Pictures:** Big picture, Picture gallery (2, 3 or 4 across, with captions; visitors can
+  click to see a picture full size), Columns with pictures, Cards with icons, Logo strip.
+- **Books and shop:** Featured book, All books, Reviews and kind words (typed in, or the review
+  quotes of one of your books), Shop items, Coming soon list.
+- **Videos and audio:** Videos (your newest or hand-picked), One YouTube video (paste its
+  link), Podcast episodes, and **Map, podcast player or other site's box**: paste the embed
+  code a site gives you (Google Maps, Spotify, a sign-up form...). Visitors see a short note
+  and a **Show it** button first, so the other site loads only if they choose.
+- **Dates:** Events and appearances (past ones hide by themselves the day after), Countdown to
+  a date (book launch, premiere...).
+- **Staying in touch:** Latest articles, Newsletter sign-up box, List of past newsletters,
+  Contact cards and message form, Social media buttons, QR codes.
+
+**Style options:** at the bottom of most sections:
+
+- **Background:** White, Cream, Light gray or Dark (white words). A dark or gray band between
+  white ones helps a page read in clear parts.
+- **Space above** and **Space below:** Normal, Small, None or Large.
+- **Line up the words:** on the left or in the middle.
+- **Hide this section.**
 
 **Make a new page:** **Pages**, **More pages (make your own)**, **New page**. Fill in **Page
 name**, add sections (start with **Page title**, so the page has a heading at the top), and
@@ -54,12 +89,24 @@ a page you made, use the **⋮** button next to it in the **More pages** list.
 
 **Pictures:** every picture box has two buttons: **Select** picks a picture already on the
 site, **Upload** adds a new one from your computer. Photos look best around 1200-1600 pixels
-wide. Always fill in the box that describes the picture, for people who can't see it.
+wide. Always fill in the box that describes the picture, for people who can't see it. A new
+upload with the same name as an existing picture asks whether to keep both or replace it.
 
 **Common jobs:**
 
-- **Colors, fonts or text size:** **Theme**, pick from the lists, **Save**.
-- **Reorder or change the menu:** **Menu**, drag the lines, change the words, **Save**.
+- **Colors, fonts, shapes or text size:** **Design**, **Theme**, pick from the lists, **Save**.
+  For colors of your own, choose **My own colors** and type three color codes (like
+  `#1d2843`; the box's description links to a site where you can pick a color and copy its
+  code). Pick a dark main color and a bright highlight color, so words stay easy to read.
+- **Announce something across the top of every page** (a new book, a premiere):
+  **Design**, **Header, footer and announcement bar**, turn on **Show the announcement bar**,
+  type the message and, if you like, a link, **Save**. Turn it off the same way.
+- **Change the logo, the browser tab icon, the header button or the footer:** **Design**,
+  **Header, footer and announcement bar**.
+- **Change a label you can't find on a page** (for example "Get the newsletter" or "Buy on
+  Amazon"): **Design**, **Words around the site**.
+- **Reorder or change the menu:** **Design**, **Menu**, drag the lines, change the words,
+  **Save**.
 - **Add a book:** **Books**, **New book**, fill it in (upload the cover under **Front cover**),
   then **Create entry**. To show it on the home page, turn on **Featured book** for it and turn
   it off for the old one.
@@ -68,15 +115,24 @@ wide. Always fill in the box that describes the picture, for people who can't se
   drag a video to the top to make it the big one. **Add item** adds a video: paste the 11
   letters after `v=` in its YouTube link, and its title.
 - **Write an article or post a newsletter issue:** **Articles and newsletters**, **New
-  article**. For a newsletter issue, choose **Newsletter issue** under **Kind**.
+  article**. For a newsletter issue, choose **Newsletter issue** under **Kind**. The site's
+  news feed (`www.tepsterstips.com/feed.xml`, for feed readers) updates by itself.
 - **Add a shop item:** **Shop items**, **New shop item**.
-- **Change your email address, newsletter, contact form or social media links:** **Site
-  settings**, change the box, **Save**. Leave a box empty to hide that feature.
+- **Pick the picture shown when a page is shared** in messages and on social media: open the
+  page and fill in **Picture shown when this page is shared**. Wide pictures work best (1200
+  by 630). Books use their cover.
+- **Change your email address, newsletter, contact form or social media links:** **Settings**,
+  **Site settings**, change the box, **Save**. Leave a box empty to hide that feature.
 - **Open or close the shop:** **Site settings**, **Shop**, **Shop is open**, **Save**. Fill in
   **Policy pages**, **Shipping, returns and refunds** before you open it.
-- **Update a policy page:** **Policy pages**, pick the page, change the text, update **Last
-  updated**, **Save**. The page text uses Markdown (`##` starts a heading, `-` starts a list
-  line); leave the lines with `{%` and `%}` as they are, they show or hide parts by themselves.
+- **Update a policy page:** **Settings**, **Policy pages**, pick the page, change the text,
+  update **Last updated**, **Save**. The page text uses Markdown (`##` starts a heading, `-`
+  starts a list line); leave the lines with `{%` and `%}` as they are, they show or hide parts
+  by themselves. Each policy page starts with a yellow reminder box: once you've read the page
+  and it's right for you, empty the **Reminder box at the top** and save, and the box goes.
+- **Send an old address to a new page** (say you renamed a page, or printed an address on a
+  flyer): **Settings**, **Redirects (old addresses)**, **New redirect**, type the old address
+  (like `/old-page/`) and where it should go, **Create entry**.
 
 **Good to know about Site settings:** it saves the site's main settings file, `_config.yml`.
 The first save there removes the `#` notes from that file (the form's own descriptions explain
@@ -93,8 +149,9 @@ taken out, green was put in). To put a whole earlier version back, open the file
 click **History**, open the earlier version and copy it back (see "If something goes wrong"
 below), or ask your AI assistant to help.
 
-**Good to know:** the editor rewrites the file it saves without the `#` notes some files have.
-That doesn't change how the site works.
+**Good to know:** the editor rewrites the file it saves without the `#` notes some files have,
+and it may write in the default choice for a setting you didn't touch. Neither changes how the
+site looks.
 
 ## Editing files on github.com (any change)
 
@@ -276,15 +333,28 @@ like help writing the words, or for something the editor doesn't cover.
 
 ### Fix or reword something
 
+Most words are in the click editor: on the page itself, or under **Design**, **Words around
+the site** for labels that appear on many pages. For anything else:
+
 > On my ___ page it says "___". Change it to say ___. Here is the file: [paste it].
+
+### Add your own style touch
+
+> Here is how my site's sections are built: [paste the part of `assets/css/site.css` you want
+> to change]. Write a short piece of CSS that ___ (for example "makes the footer line
+> italic"). I'll paste it into the "Extra style code" box in my editor's Theme page, so give
+> me only the CSS, with no `<style>` tags.
 
 ### Change a color
 
-> The easy way: open **Theme** in the click editor and pick a color scheme. To fine-tune a
-> color beyond those choices, use this prompt:
+> The easy way: open **Design**, **Theme** in the click editor and pick a color scheme, or
+> choose **My own colors** and type three color codes. For help choosing codes, use this
+> prompt:
 >
-> Here is the top of `assets/css/site.css` with my color settings: [paste the `:root` part].
-> I'd like ___ to be more ___. Keep the text contrast at WCAG AA or better.
+> My website has a dark main color (banners, footer, buttons, with white words on it), a
+> bright highlight color (small labels and gold words on the dark color) and a very light
+> background color. I'd like it to feel ___. Suggest three color codes, and check that white
+> text on the dark color and the highlight color on the dark color both pass WCAG AA.
 
 ---
 

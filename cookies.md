@@ -11,7 +11,10 @@ template_note: "This describes the site as built. If you ever add a service that
 {%- if site.analytics.goatcounter and site.analytics.goatcounter != "" %}
 - Visitor counting uses GoatCounter, which works without cookies.
 {%- endif %}
-- If you change the text size or contrast, your choice is saved in your browser's local storage, not in a cookie, and never leaves your device.
+- If you change the text size or contrast, or close the announcement strip at the top, your choice is saved in your browser's local storage, not in a cookie, and never leaves your device.
+{%- include uses-embeds.html %}{% if uses_embeds %}
+- Some pages can show a box from another website, such as a map or a player. It loads only if you click **Show it**, and that website may then set cookies of its own.
+{%- endif %}
 {%- if site.shop.enabled %}
 - When you check out, you go to the payment service's own page, which may use cookies of its own to process the payment securely.
 {%- endif %}
