@@ -13,11 +13,43 @@
       nav.classList.toggle('is-open', !open);
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+      if (e.key === 'Escape' && nav.classList.contains('is-open') && !document.querySelector('.sub-toggle[aria-expanded="true"]')) {
         toggle.setAttribute('aria-expanded', 'false');
         nav.classList.remove('is-open');
         toggle.focus();
       }
+    });
+  }
+
+  /* ---- Menu items that open a small list of links ---- */
+  var subToggles = Array.prototype.slice.call(document.querySelectorAll('.sub-toggle'));
+  function setSub(btn, open) {
+    btn.setAttribute('aria-expanded', String(open));
+    var list = document.getElementById(btn.getAttribute('aria-controls'));
+    if (list) list.classList.toggle('is-open', open);
+  }
+  function closeSubs(except) {
+    subToggles.forEach(function (b) { if (b !== except && b.getAttribute('aria-expanded') === 'true') setSub(b, false); });
+  }
+  if (subToggles.length) {
+    subToggles.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var open = b.getAttribute('aria-expanded') === 'true';
+        closeSubs(b);
+        setSub(b, !open);
+      });
+      var item = b.parentNode;
+      item.addEventListener('focusout', function (e) {
+        if (e.relatedTarget && !item.contains(e.relatedTarget)) setSub(b, false);
+      });
+    });
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest || !e.target.closest('.has-sub')) closeSubs(null);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      var openBtn = document.querySelector('.sub-toggle[aria-expanded="true"]');
+      if (openBtn) { setTimeout(function () { closeSubs(null); openBtn.focus(); }, 0); }
     });
   }
 
@@ -94,14 +126,14 @@
       q = (q || '').trim().toLowerCase();
       list.innerHTML = '';
       if (!q) { status.textContent = words('hint', 'Type a word or two, like "Audi", "migration" or "lessons".'); return; }
-      var words = q.split(/\s+/);
+      var terms = q.split(/\s+/);
       var hits = index.filter(function (item) {
         var hay = (item.title + ' ' + item.text + ' ' + item.kind).toLowerCase();
-        return words.every(function (w) { return hay.indexOf(w) !== -1; });
+        return terms.every(function (w) { return hay.indexOf(w) !== -1; });
       });
       hits.sort(function (a, b) {
-        var at = a.title.toLowerCase().indexOf(words[0]) !== -1 ? 0 : 1;
-        var bt = b.title.toLowerCase().indexOf(words[0]) !== -1 ? 0 : 1;
+        var at = a.title.toLowerCase().indexOf(terms[0]) !== -1 ? 0 : 1;
+        var bt = b.title.toLowerCase().indexOf(terms[0]) !== -1 ? 0 : 1;
         return at - bt;
       });
       status.textContent = hits.length === 0
