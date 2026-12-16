@@ -1,4 +1,5 @@
 # Filled in by the site after each run of Domain records. Changes here do nothing.
-checked: ""
-result: Not run yet
-details: ""
+checked: "2026-12-16 20:35 UTC"
+result: "Off: nothing sent"
+details: |-
+  "Send these records to Porkbun" is off, so nothing was sent. Turn it on and save to send them.
