@@ -17,7 +17,7 @@
 <section class="newsletter{% if include.compact %} newsletter-compact{% endif %}" aria-labelledby="nl-{{ include.id | default: 'main' }}">
   <div class="newsletter-text">
     {%- if nl_gift_pic != "" and include.compact != true %}
-    <img class="nl-gift-pic" src="{{ nl_gift_pic | relative_url }}" alt="{{ nl_gift_alt }}" width="120" height="160" loading="lazy">
+    <img class="nl-gift-pic" src="{{ nl_gift_pic | relative_url }}" alt="{{ nl_gift_alt | escape }}" width="120" height="160" loading="lazy">
     {%- endif %}
     {%- if nl_eyebrow != "" %}
     <p class="eyebrow">{{ nl_eyebrow }}</p>{% endif %}

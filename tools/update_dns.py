@@ -9,14 +9,17 @@ site uses) and passes the JSON file's path:
 
 Safety rules, so a typo can't take the website or email down:
   * Nothing is sent unless "Send these records to Porkbun" is on.
-  * "Test run only" (on until switched off) asks Porkbun to check each change
-    without making it (the API's dryRun).
-  * Nothing is ever deleted. A TXT, MX, A or AAAA record is added next to the
-    ones already there and an existing one is never changed; a CNAME is the
-    one kind that is updated in place, because a name can have only one.
+  * "Test run only" (on until switched off) reads the domain's records from
+    Porkbun and lists what would be added, without sending any change.
+  * Records are only ever added. Nothing at Porkbun is deleted or changed.
+  * A record that would clash with one already there is refused, with the
+    reason: a CNAME on a host that already has records, a second SPF record
+    (v=spf1) or a second DMARC record (v=DMARC1) on the same host. An MX next
+    to existing ones is added with a note, since email can then be split.
   * The records that keep the website working (A, AAAA, ALIAS and CNAME on the
     domain itself and on www) are refused, as are NS and SOA.
-  * Every record is checked before anything is sent; one problem stops the run.
+  * Every record is checked, against the rules and against what is already at
+    Porkbun, before anything is sent; one problem stops the run.
 
 The API keys come from the repository secrets PORKBUN_API_KEY and
 PORKBUN_SECRET_API_KEY and are never printed. The result is written to
@@ -30,7 +33,6 @@ import re
 import sys
 import time
 import urllib.error
-import urllib.parse
 import urllib.request
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -68,7 +70,10 @@ def call(path, body, keys):
                 return json.loads(resp.read() or b"{}")
         except urllib.error.HTTPError as err:
             if err.code == 429 and attempt == 1:
-                wait = min(int(err.headers.get("Retry-After", "5") or 5), 30)
+                try:
+                    wait = min(max(int(err.headers.get("Retry-After") or 5), 1), 30)
+                except ValueError:  # an HTTP date instead of seconds
+                    wait = 5
                 time.sleep(wait)
                 continue
             try:
@@ -77,7 +82,7 @@ def call(path, body, keys):
                 return {"status": "ERROR", "message": f"HTTP {err.code}"}
         except (urllib.error.URLError, TimeoutError, ValueError) as err:
             return {"status": "ERROR", "message": f"Could not reach Porkbun: {err}"}
-    return {"status": "ERROR", "message": "Porkbun asked to slow down twice."}
+    return {"status": "ERROR", "message": "No answer from Porkbun."}
 
 
 def clean_name(raw, domain):
@@ -128,6 +133,8 @@ def check(records, domain):
             if not HOST.match(content):
                 problems.append(f"{where}: the value must be a name like mail.example.com.")
                 continue
+        if rtype == "TXT" and len(content) >= 2 and content[0] == content[-1] == '"' and '"' not in content[1:-1]:
+            content = content[1:-1].strip()  # pasted with its quotes: send the words only
         if rtype == "TXT" and len(content) > 2000:
             problems.append(f"{where}: the value is too long.")
             continue
@@ -158,6 +165,9 @@ def same_content(rtype, a, b):
     if rtype == "TXT":
         return a.strip('"') == b.strip('"')
     return a == b
+
+
+NOT_SENT = "Nothing sent: something needs a look (see the details)"
 
 
 def write_status(test_only, ok, head=None):
@@ -191,19 +201,19 @@ def main(path):
     domain = str(conf.get("domain") or "").strip().lower().rstrip(".")
     if not DOMAIN.match(domain):
         say(f"The domain {domain!r} doesn't look like a domain name (e.g. example.com).")
-        write_status(test_only, False)
+        write_status(test_only, False, NOT_SENT)
         return 1
     keys = (os.environ.get("PORKBUN_API_KEY", ""), os.environ.get("PORKBUN_SECRET_API_KEY", ""))
     if not all(keys):
         say("Not set up yet: add the repository secrets PORKBUN_API_KEY and PORKBUN_SECRET_API_KEY (setup checklist, step 16).")
-        write_status(test_only, False)
+        write_status(test_only, False, NOT_SENT)
         return 1
     wanted, problems = check(conf.get("records"), domain)
     if problems:
         for p in problems:
             say(p)
         say("Nothing was sent: fix the records above and save again.")
-        write_status(test_only, False)
+        write_status(test_only, False, NOT_SENT)
         return 1
     if not wanted:
         say("There are no records to send.")
@@ -214,42 +224,82 @@ def main(path):
     if found.get("status") != "SUCCESS":
         say(f"Porkbun said: {found.get('message') or found.get('code') or 'no answer'}. "
             "Check that API access is on for this domain at Porkbun and that the keys are right.")
-        write_status(test_only, False)
+        write_status(test_only, False, NOT_SENT)
         return 1
     existing = found.get("records") or []
-    ok = True
+
+    def at(full, rtype=None):
+        return [r for r in existing if str(r.get("name", "")).lower().rstrip(".") == full
+                and (rtype is None or str(r.get("type", "")).upper() == rtype)]
+
+    def starts(value, tag):
+        return str(value).strip().strip('"').strip().lower().startswith(tag)
+
+    # First pass: decide what to do with each record and find clashes, so a
+    # problem stops the run before anything is sent.
+    plan, clashes = [], []
     for rec in wanted:
         full = f"{rec['name']}.{domain}" if rec["name"] else domain
         label = f"{rec['type']} {full} → {rec['content']}"
-        same = [r for r in existing if str(r.get("type", "")).upper() == rec["type"]
-                and str(r.get("name", "")).lower().rstrip(".") == full]
+        same = at(full, rec["type"])
         if any(same_content(rec["type"], r.get("content", ""), rec["content"])
                and (rec["prio"] is None or str(r.get("prio", "")) == str(rec["prio"])) for r in same):
+            plan.append((rec, label, "there", None))
+            continue
+        if rec["type"] == "CNAME" and at(full):
+            have = ", ".join(sorted({f"{r.get('type')} {r.get('content')}" for r in at(full)}))
+            clashes.append(f"{label}: {full} already has records ({have}). A CNAME can't share its host, "
+                           "so change it at Porkbun (Domain Management, Details, DNS).")
+            continue
+        if rec["type"] != "CNAME" and at(full, "CNAME"):
+            clashes.append(f"{label}: {full} is a CNAME at Porkbun, so it can't have other records. "
+                           "Change it at Porkbun if the service asks you to.")
+            continue
+        for tag, what in (("v=spf1", "an SPF"), ("v=dmarc1", "a DMARC")):
+            if rec["type"] == "TXT" and starts(rec["content"], tag):
+                old = [r for r in same if starts(r.get("content", ""), tag)]
+                if old:
+                    clashes.append(f"{label}: {full} already has {what} record ({old[0].get('content')}). "
+                                   f"It may have only one, so combine the two into one at Porkbun.")
+                    break
+        else:
+            note = None
+            if rec["type"] == "MX" and same:
+                have = ", ".join(sorted({str(r.get("content")) for r in same}))
+                note = (f"  Note: {full} already has MX records ({have}). Email may be split between "
+                        "them; if the new service says so, remove the old ones at Porkbun.")
+            plan.append((rec, label, "add", note))
+    if clashes:
+        for c in clashes:
+            say(c)
+        say("Nothing was sent: fix or remove the records above and save again.")
+        write_status(test_only, False, NOT_SENT)
+        return 1
+
+    ok = True
+    for rec, label, action, note in plan:
+        if action == "there":
             say(f"Already there: {label}")
             continue
-        body = {"content": rec["content"], "ttl": str(rec["ttl"])}
-        if rec["prio"] is not None:
-            body["prio"] = str(rec["prio"])
         if test_only:
-            body["dryRun"] = True
-        if rec["type"] == "CNAME" and same:
-            path = f"/dns/editByNameType/{domain}/CNAME/{urllib.parse.quote(rec['name'], safe='')}"
-            verb = "Would change" if test_only else "Changed"
+            say(f"Would add: {label}")
         else:
-            body.update({"name": rec["name"], "type": rec["type"]})
-            path = f"/dns/create/{domain}"
-            verb = "Would add" if test_only else "Added"
-        answer = call(path, body, keys)
-        if answer.get("status") == "SUCCESS":
-            say(f"{verb}: {label}")
-            for warning in answer.get("warnings") or []:
-                say(f"  Porkbun's note: {warning}")
-        else:
-            ok = False
-            say(f"Could not send {label}: {answer.get('message') or answer.get('code') or 'no answer'}")
-        time.sleep(0.3)
+            body = {"name": rec["name"], "type": rec["type"], "content": rec["content"], "ttl": str(rec["ttl"])}
+            if rec["prio"] is not None:
+                body["prio"] = str(rec["prio"])
+            answer = call(f"/dns/create/{domain}", body, keys)
+            if answer.get("status") == "SUCCESS":
+                say(f"Added: {label}")
+                for warning in answer.get("warnings") or []:
+                    say(f"  Porkbun's note: {warning}")
+            else:
+                ok = False
+                say(f"Could not add {label}: {answer.get('message') or answer.get('code') or 'no answer'}")
+            time.sleep(0.3)
+        if note:
+            say(note)
     if test_only:
-        say("This was a test run: nothing changed. Turn off \"Test run only\" and save to make the changes.")
+        say("This was a test run: the keys work and nothing changed. Turn off \"Test run only\" and save to add them.")
     write_status(test_only, ok)
     return 0 if ok else 1
 

@@ -55,10 +55,21 @@ def text_of(el, tag):
     return (found.text or "").strip() if found is not None and found.text else ""
 
 
+SAFE_URL = re.compile(r"^https?://[^\s\"'<>`]+$")
+
+
+def safe_url(url):
+    """A plain web address, or "" (nothing that could break out of an attribute)."""
+    url = (url or "").strip()
+    return url if SAFE_URL.match(url) else ""
+
+
 def plain(words, limit=320):
     """HTML show notes to a short plain sentence or two."""
-    words = re.sub(r"<[^>]+>", " ", words or "")
-    words = re.sub(r"\s+", " ", html.unescape(words)).strip()
+    words = words or ""
+    for _ in range(2):  # notes are sometimes escaped twice
+        words = re.sub(r"<[^>]*>", " ", html.unescape(words))
+    words = re.sub(r"\s+", " ", words).strip()
     if len(words) > limit:
         words = words[:limit].rsplit(" ", 1)[0].rstrip(",;:.") + "…"
     return words
@@ -94,9 +105,9 @@ def main():
     for item in channel.findall("item"):
         title = plain(text_of(item, "title"), 200)
         enclosure = item.find("enclosure")
-        audio = enclosure.get("url", "").strip() if enclosure is not None else ""
-        link = text_of(item, "link") or audio
-        if not title or not link.startswith(("https://", "http://")):
+        audio = safe_url(enclosure.get("url", "")) if enclosure is not None else ""
+        link = safe_url(text_of(item, "link")) or audio
+        if not title or not link:
             continue
         date = ""
         published = text_of(item, "pubDate")

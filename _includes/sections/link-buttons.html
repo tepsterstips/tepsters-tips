@@ -7,11 +7,11 @@
 {%- if off_urls == nil %}{% include off-pages.html %}{% endif -%}
 {%- assign lb_heading = lb.heading | default: "" | strip -%}
 {%- assign lb_tag = "h2" -%}
-{%- if page.simple == true and include.sid == "s1" %}{% assign lb_tag = "h1" %}{% endif -%}
+{%- if page.simple == true %}{% include simple-h1.html %}{% if include.sid == sp_lb_sid %}{% assign lb_tag = "h1" %}{% endif %}{% endif -%}
 <section class="section{{ include.bg }}{{ include.top }}"{% if lb_heading != "" %} aria-labelledby="{{ include.sid }}"{% endif %}>
   <div class="wrap link-page">
     {%- if lb.picture and lb.picture != "" %}
-    <img class="link-page-photo" src="{{ lb.picture | relative_url }}" alt="{{ lb.picture_alt }}" width="112" height="112">
+    <img class="link-page-photo" src="{{ lb.picture | relative_url }}" alt="{{ lb.picture_alt | escape }}" width="112" height="112">
     {%- endif %}
     {%- if lb_heading != "" %}
     <{{ lb_tag }} id="{{ include.sid }}" class="link-page-name">{{ lb_heading }}</{{ lb_tag }}>

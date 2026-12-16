@@ -7,7 +7,14 @@
 {%- endcomment -%}
 {%- assign pl = include.sec -%}
 {%- assign pl_count = pl.count | default: 100 | plus: 0 -%}
-{%- assign pl_typed = site.data.podcast | default: empty -%}
+{%- comment -%} Typed episodes newest first (the editor adds new ones at the bottom); undated ones last. {%- endcomment -%}
+{%- assign pl_dated = "" | split: "" -%}{%- assign pl_undated = "" | split: "" -%}
+{%- for ep in site.data.podcast -%}
+  {%- assign ep_d = ep.date | default: "" | append: "" | strip -%}
+  {%- if ep_d == "" %}{% assign pl_undated = pl_undated | push: ep %}{% else %}{% assign pl_dated = pl_dated | push: ep %}{% endif -%}
+{%- endfor -%}
+{%- if pl_dated.size > 1 %}{% assign pl_dated = pl_dated | sort: "date" | reverse %}{% endif -%}
+{%- assign pl_typed = pl_dated | concat: pl_undated -%}
 {%- assign pl_feed = "" | split: "" -%}
 {%- if site.podcast.update_from_feed == true and site.data.podcast_feed.size > 0 -%}
   {%- assign pl_titles = "|" -%}
@@ -33,10 +40,10 @@
         {%- if ka >= kb %}{% assign ep = a %}{% assign pa = pa | plus: 1 %}{% else %}{% assign ep = b %}{% assign pb = pb | plus: 1 %}{% endif -%}
       {%- elsif a %}{% assign ep = a %}{% assign pa = pa | plus: 1 %}{% else %}{% assign ep = b %}{% assign pb = pb | plus: 1 %}{% endif %}
       <li>
-        <h2><a href="{{ ep.url }}" rel="noopener" data-track="podcast-{{ n }}">{{ ep.title }}</a></h2>
+        <h2><a href="{{ ep.url | escape }}" rel="noopener" data-track="podcast-{{ n }}">{{ ep.title | escape }}</a></h2>
         {%- if ep.date and ep.date != "" %}<p class="post-date">{{ ep.date | date: "%B %-d, %Y" }}{% include podcast-length.html value=ep.duration %}{% if pd_out != "" %} &middot; {{ pd_out }}{% endif %}</p>{% endif %}
-        {%- if ep.description and ep.description != "" %}<p>{{ ep.description }}</p>{% endif %}
-        {%- if pl.show_player and ep.audio and ep.audio != "" %}<audio class="podcast-player" controls preload="none" src="{{ ep.audio }}"></audio>{% endif %}
+        {%- if ep.description and ep.description != "" %}<p>{{ ep.description | escape }}</p>{% endif %}
+        {%- if pl.show_player and ep.audio and ep.audio != "" %}<audio class="podcast-player" controls preload="none" src="{{ ep.audio | escape }}"></audio>{% endif %}
       </li>
       {%- endfor %}
     </ul>

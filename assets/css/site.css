@@ -702,7 +702,7 @@ html[data-contrast="high"] .newsletter { background: #000; }
 .link-page-list { list-style: none; margin: 0 0 1.5rem; padding: 0; display: grid; gap: .75rem; }
 .link-page-list .btn { width: 100%; justify-content: center; }
 .link-page .link-page-social { justify-content: center; }
-.page-simple .simple-footer { text-align: center; padding: 1.5rem 1rem 2.5rem; font-size: .92rem; color: var(--ink-soft); }
+.page-simple .simple-footer { display: flex; justify-content: center; align-items: center; gap: 1rem; padding: 1.5rem 1rem 2.5rem; font-size: .92rem; color: var(--ink-soft); }
 .page-simple .simple-footer a { color: inherit; }
 
 /* ---------- Press kit ---------- */
@@ -947,14 +947,15 @@ html[data-contrast="high"] .announce { background: #000; color: #fff; }
 .bg-dark .btn-ghost, .bg-picture .btn-ghost, .cta.space .btn-ghost { color: #fff; border-color: rgba(255, 255, 255, .55); }
 .bg-dark .btn-ghost:hover, .bg-picture .btn-ghost:hover, .cta.space .btn-ghost:hover { border-color: #fff; color: #fff; }
 .bg-dark :focus-visible, .bg-picture :focus-visible { outline-color: var(--amber); }
-.bg-dark :is(.topic, .book-card, .qr-card, .coming, .contact-card, .faq-item, .quote-card, .event-card, .col-card.boxed),
-.bg-picture :is(.topic, .book-card, .qr-card, .coming, .contact-card, .faq-item, .quote-card, .event-card, .col-card.boxed) {
+.bg-dark :is(.topic, .book-card, .qr-card, .coming, .contact-card, .faq-item, .quote-card, .event-card, .col-card.boxed, .press-bio, .press-file),
+.bg-picture :is(.topic, .book-card, .qr-card, .coming, .contact-card, .faq-item, .quote-card, .event-card, .col-card.boxed, .press-bio, .press-file) {
   --ink: var(--ink-light); --ink-soft: var(--ink-soft-light); --amber-text: var(--amber-text-light);
   --cyan-text: var(--cyan-text-light); --line: var(--line-light); --bg-soft: var(--bg-soft-light);
   color: var(--ink);
 }
-.bg-dark :is(.topic, .book-card, .qr-card, .coming, .contact-card, .faq-item, .quote-card, .event-card, .col-card.boxed) .btn-primary,
-.bg-picture :is(.topic, .book-card, .qr-card, .coming, .contact-card, .faq-item, .quote-card, .event-card, .col-card.boxed) .btn-primary { background: var(--navy-800); color: #fff; }
+.bg-dark :is(.topic, .book-card, .qr-card, .coming, .contact-card, .faq-item, .quote-card, .event-card, .col-card.boxed, .press-bio, .press-file) .btn-primary,
+.bg-picture :is(.topic, .book-card, .qr-card, .coming, .contact-card, .faq-item, .quote-card, .event-card, .col-card.boxed, .press-bio, .press-file) .btn-primary { background: var(--navy-800); color: #fff; }
+.bg-dark :is(.press-bio, .press-file) .btn-ghost, .bg-picture :is(.press-bio, .press-file) .btn-ghost { color: var(--ink); border-color: var(--line); }
 html[data-contrast="high"] .bg-dark, html[data-contrast="high"] .bg-picture { background: #000; }
 .section.pt-0 { padding-top: 0; }
 .section.pt-lg { padding-top: clamp(3.5rem, 9vw, 7rem); }

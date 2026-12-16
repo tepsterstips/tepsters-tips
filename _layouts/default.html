@@ -69,7 +69,7 @@
   {%- endif %}
   {%- comment -%} Other services' verification tags, pasted whole in Site settings; only their name and code are used. {%- endcomment -%}
   {%- for vt in site.verification_tags %}
-  {%- assign vt_tag = vt.tag | default: "" | replace: "'", '"' -%}
+  {%- assign vt_tag = vt.tag | default: "" | replace: "“", '"' | replace: "”", '"' | replace: "‘", "'" | replace: "’", "'" | replace: "'", '"' -%}
   {%- if vt_tag contains 'name="' and vt_tag contains 'content="' -%}
   {%- assign vt_name = vt_tag | split: 'name="' | last | split: '"' | first | strip -%}
   {%- assign vt_code = vt_tag | split: 'content="' | last | split: '"' | first | strip -%}
@@ -121,10 +121,20 @@
   {% include header.html %}
   {%- endunless %}
   <main id="main" tabindex="-1">
+    {%- if page.simple == true %}{% include simple-h1.html %}{% if sp_need_h1 %}
+    <h1 class="sr-only">{{ page.title | escape }}</h1>{% endif %}{% endif %}
     {{ content }}
   </main>
   {%- if page.simple == true %}
-  <footer class="simple-footer"><a href="{{ '/' | relative_url }}">{{ site.title }}</a></footer>
+  <footer class="simple-footer">
+    <a href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    {%- unless site.data.header_footer.header.show_display_options == false %}
+    <button class="icon-btn" type="button" data-display-toggle aria-expanded="false" aria-controls="display-panel" aria-label="Text size and contrast">{% include icon.html name="type" %}</button>
+    {%- endunless %}
+  </footer>
+  {%- unless site.data.header_footer.header.show_display_options == false %}
+  {% include display-panel.html %}
+  {%- endunless %}
   {%- else %}
   {% include footer.html %}
   {%- endif %}

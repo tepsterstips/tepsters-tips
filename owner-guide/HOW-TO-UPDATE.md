@@ -202,8 +202,8 @@ upload with the same name as an existing picture asks whether to keep both or re
   still show, and typing an episode with the same title as one from the feed changes its
   words. The Podcast episodes section can show a play button for each episode.
 - **Add a record to your domain** (a service asks you to add a TXT, MX or CNAME record):
-  **Settings**, **Domain records**, after the one-time setup in step 16. Nothing is ever
-  deleted from there (a CNAME replaces the one at its host); remove a record at Porkbun.
+  **Settings**, **Domain records**, after the one-time setup in step 16. Records are only
+  ever added there; change or remove one at Porkbun.
 
 **Turn anything on or off:** every part of the site has a switch, so you can try something
 and take it away again without deleting it.

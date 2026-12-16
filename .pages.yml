@@ -1793,7 +1793,7 @@ content:
             list: { collapsible: { collapsed: true, summary: "{fields.service}" } }
             fields:
               - { name: service, type: string, label: Which service (for your own reference) }
-              - { name: tag, type: string, label: The whole tag, required: true }
+              - { name: tag, type: string, label: The whole tag, required: true, pattern: { regex: "^.*(name=.*content=|content=.*name=).*$", message: "Paste the whole tag the service gives you: it has name= and content= in it." } }
           - name: contact
             type: object
             label: Contact
@@ -1883,12 +1883,12 @@ content:
         path: _data/dns.yml
         fields:
           - { name: enabled, type: boolean, label: Send these records to Porkbun, default: false, description: "Needs the one-time setup in the setup checklist (step 16). Then every save sends the list. The result shows under Domain records: last result about a minute later." }
-          - { name: test_only, type: boolean, label: "Test run only (Porkbun checks the records but nothing changes)", default: true, description: "Leave on for the first save and read the result, then turn it off and save again to make the changes." }
+          - { name: test_only, type: boolean, label: "Test run only (nothing changes at Porkbun)", default: true, description: "Leave on for the first save: the result checks the keys and lists what would be added. Then turn it off and save again to add them." }
           - { name: domain, type: string, label: Domain, default: tepsterstips.com, required: true }
           - name: records
             type: object
             label: Records to add
-            description: "Copy each record exactly as the service gives it. Nothing is ever deleted: each record is added next to the ones already there, except a CNAME, which replaces the one at its host. To remove a record, do it at Porkbun (Domain Management, Details, DNS). The records that keep the website working can't be changed here."
+            description: "Copy each record exactly as the service gives it. Records are only ever added, never changed or deleted: to change or remove one, do it at Porkbun (Domain Management, Details, DNS). A record that would clash with one already there (a second SPF or DMARC record, or a CNAME on a host that has records) is refused, with the reason in the result. The records that keep the website working can't be changed here."
             list: { collapsible: { collapsed: true, summary: "{fields.type} {fields.name} {fields.note}" } }
             fields:
               - name: type

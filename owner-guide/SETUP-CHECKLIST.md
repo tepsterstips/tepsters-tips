@@ -266,9 +266,9 @@ verification tags**, click **Add item**, type the service's name, paste the tag,
 Services sometimes ask you to add a record to your domain's DNS: an email service (step 7), a
 search engine or a newsletter service proving the domain is yours. You can always add these at
 Porkbun. This step lets you add them in the click editor instead. It is safe by design: the
-editor never deletes a record (it adds each one next to those already there; a CNAME is the
-one kind it replaces, because a host can have only one), and it can't touch the records that
-keep the website working (the table at the end of this page).
+editor only ever **adds** records, never changes or deletes one, refuses a record that would
+clash with one already there (it says why), and can't touch the records that keep the website
+working (the table at the end of this page).
 
 1. **Porkbun, make a key:** sign in at **porkbun.com**, click **ACCOUNT** at the top right and
    choose **API Access**. Give the key a title (for example `website editor`), choose its
@@ -286,7 +286,8 @@ keep the website working (the table at the end of this page).
    **Records to add** and fill in the record exactly as the service gave it (**Type**, **Host**,
    **Value**, and for an MX record its **Priority**). Leave **Test run only** on, turn on **Send
    these records to Porkbun**, and click **Save**.
-5. About a minute later, open **Domain records: last result**. It lists what would be added. If
+5. About a minute later, open **Domain records: last result** (reload the page if it still shows
+   the old result). It lists what would be added, and nothing has changed at Porkbun yet. If
    it looks right, go back, turn off **Test run only**, and click **Save**. The result page then
    says **Added**. DNS changes can take a while to reach everyone. If it says **Off: nothing
    sent**, **Send these records to Porkbun** was off when you saved.

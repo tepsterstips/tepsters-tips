@@ -1,0 +1,19 @@
+{%- comment -%}
+  On a simple page (no header), which part carries the page's one main
+  heading: a Page title or Big banner section if there is one; otherwise the
+  first shown section when it is Link buttons with a heading (sp_lb_sid names
+  it); otherwise _layouts/default.html adds a hidden heading with the page name
+  for screen readers (sp_need_h1).
+{%- endcomment -%}
+{%- assign sp_title_h1 = false -%}
+{%- assign sp_first = nil -%}
+{%- assign sp_lb_sid = "" -%}
+{%- for s in page.sections -%}
+  {%- if s.hide %}{% continue %}{% endif -%}
+  {%- unless sp_first %}{% assign sp_first = s %}{% assign sp_first_sid = "s" | append: forloop.index %}{% endunless -%}
+  {%- if s.type == "page_header" %}{% assign sp_title_h1 = true %}{% endif -%}
+  {%- if s.type == "big_header" and s.title and s.title != "" %}{% assign sp_title_h1 = true %}{% endif -%}
+{%- endfor -%}
+{%- assign sp_first_heading = sp_first.heading | default: "" | strip -%}
+{%- if sp_title_h1 == false and sp_first.type == "link_buttons" and sp_first_heading != "" %}{% assign sp_lb_sid = sp_first_sid %}{% endif -%}
+{%- if sp_title_h1 == false and sp_lb_sid == "" %}{% assign sp_need_h1 = true %}{% else %}{% assign sp_need_h1 = false %}{% endif -%}
