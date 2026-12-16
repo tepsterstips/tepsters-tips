@@ -584,6 +584,7 @@ components:
               - { name: name, type: string, label: Who said it }
               - { name: detail, type: string, label: A few words about them (optional), description: "e.g. Amazon review, or Reader in Ohio" }
               - { name: link, type: string, label: Link to the full review (optional) }
+              - { name: video, type: string, label: The video's link (if it's about a video), description: "Shows a Watch the video link under the review." }
               - name: stars
                 type: select
                 label: Stars

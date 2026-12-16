@@ -26,7 +26,8 @@ sitemap: false
 {%- for t in site.data.channel_topics -%}
 {{ sep }}{"kind":"Channel topic","title":{{ t.title | jsonify }},"url":{{ "/videos/" | relative_url | jsonify }},"text":{{ t.text | jsonify }}}{%- assign sep = "," -%}
 {%- endfor -%}
-{%- for pg in site.pages -%}{%- if pg.title and pg.sitemap != false and pg.show_page != false and pg.url != "/404.html" -%}
+{%- for pg in site.pages -%}{%- assign pg_off = false -%}{%- if pg.needs == "newsletter" and site.newsletter.enabled == false %}{% assign pg_off = true %}{% endif -%}
+{%- if pg.title and pg.sitemap != false and pg.show_page != false and pg_off == false and pg.url != "/404.html" -%}
 {%- assign pg_text = pg.content -%}
 {%- if pg.sections -%}{%- capture pg_text -%}{%- for sc in pg.sections -%}{%- unless sc.hide %} {{ sc.title }} {{ sc.title_accent }} {{ sc.lead }} {{ sc.heading }} {{ sc.intro }} {{ sc.text | markdownify }} {% for f in sc.facts %}{{ f }} {% endfor %}{% for c in sc.cards %}{{ c.title }} {{ c.text | markdownify }} {% endfor %}{% for it in sc.items %}{{ it.title }} {{ it.text }} {% endfor %}{{ sc.text_after | markdownify }}{%- endunless -%}{%- endfor -%}{%- endcapture -%}{%- endif -%}
 {{ sep }}{"kind":"Page","title":{{ pg.title | jsonify }},"url":{{ pg.url | relative_url | jsonify }},"text":{{ pg.description | default: "" | append: " " | append: pg_text | strip_html | normalize_whitespace | truncatewords: 60 | jsonify }}}{%- assign sep = "," -%}

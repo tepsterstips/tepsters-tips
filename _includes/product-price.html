@@ -1,7 +1,8 @@
 {%- comment -%} A shop item's price, with the old price crossed out when "Was" is filled in, and Sold out. {%- endcomment -%}
 {%- assign pp = include.p -%}
 {%- assign sw = site.data.words.shop -%}
-{%- if pp.price and pp.price != "" or pp.sold_out %}
+{%- assign pp_price = pp.price | default: "" | append: "" | strip -%}
+{%- if pp_price != "" or pp.sold_out == true %}
 <{{ include.tag | default: "p" }} class="product-price{% if include.small %} product-price-small{% endif %}">
   {%- if pp.was_price and pp.was_price != "" %}<s class="was-price"><span class="sr-only">{{ sw.was_words | default: "Was" }} </span>{{ pp.was_price }}</s> <span class="sr-only">{{ sw.now_words | default: "now" }} </span>{% endif %}
   {{- pp.price -}}

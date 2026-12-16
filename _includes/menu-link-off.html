@@ -1,4 +1,8 @@
-{%- comment -%} Sets link_off to true when include.url points to a switched-off page (needs off-pages.html first). {%- endcomment -%}
+{%- comment -%}
+  Sets link_off to true when include.url points to a switched-off page, or to
+  an address on this site that doesn't exist (needs off-pages.html first).
+  Links to other websites are never left out.
+{%- endcomment -%}
 {%- assign link_off = false -%}
 {%- assign lo_url = include.url | default: "" | strip -%}
 {%- if lo_url != "" -%}
@@ -6,4 +10,16 @@
   {%- assign lo_key = "|" | append: lo_url | append: "|" -%}
   {%- assign lo_key2 = "|" | append: lo_url | append: "/|" -%}
   {%- if off_urls contains lo_key -%}{%- assign link_off = true -%}{%- elsif lo_last != "/" and off_urls contains lo_key2 -%}{%- assign link_off = true -%}{%- endif -%}
+  {%- assign lo_first = lo_url | slice: 0, 2 -%}
+  {%- assign lo_one = lo_url | slice: 0 -%}
+  {%- if link_off == false and site_urls and lo_one == "/" and lo_first != "//" -%}
+    {%- assign lo_path = lo_url | split: "#" | first | split: "?" | first | default: "/" -%}
+    {%- assign lo_plast = lo_path | slice: -1 -%}
+    {%- assign lo_k1 = "|" | append: lo_path | append: "|" -%}
+    {%- assign lo_k2 = "|" | append: lo_path | append: "/|" -%}
+    {%- assign lo_k3 = "|" | append: lo_path | append: "index.html|" -%}
+    {%- unless site_urls contains lo_k1 or site_urls contains lo_k2 or site_urls contains lo_k3 -%}
+      {%- assign link_off = true -%}
+    {%- endunless -%}
+  {%- endif -%}
 {%- endif -%}

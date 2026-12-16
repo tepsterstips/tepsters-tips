@@ -16,7 +16,7 @@
   {%- assign sp_all = sp_pick -%}
 {%- endif -%}
 {%- if spx.hide_sold_out -%}{%- assign sp_all = sp_all | where_exp: "p", "p.sold_out != true" -%}{%- endif -%}
-{%- if spx.only_video_products -%}{%- assign sp_all = sp_all | where_exp: "p", "p.video" -%}{%- endif -%}
+{%- if spx.only_video_products -%}{%- assign sp_all = sp_all | where_exp: "p", "p.video" | where_exp: "p", "p.video != ''" -%}{%- endif -%}
 {%- assign sp_limit = spx.count | plus: 0 -%}{%- if sp_limit < 1 %}{% assign sp_limit = 1000 %}{% endif -%}
 {%- assign sp_layout = spx.layout | default: "featured_and_grid" -%}
 {%- if spx.only_video_products and spx.layout == nil %}{% assign sp_layout = "grid" %}{% endif -%}
@@ -26,7 +26,11 @@
 {%- if sp_layout == "featured_and_grid" or sp_layout == "featured_only" %}
 <section class="section section-tight-top" aria-label="{{ sw.featured_label | default: 'Featured' }}">
   <div class="wrap product-grid">
-    <div class="product-media"><a href="{{ sp_hero.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ sp_hero.image | relative_url }}" alt="{{ sp_hero.image_alt }}"></a></div>
+    {%- assign sp_hero_pic = sp_hero.image | default: "" | strip -%}
+    {%- if sp_hero_pic == "" %}{% for pic in sp_hero.pictures %}{% if pic.picture and pic.picture != "" %}{% assign sp_hero_pic = pic.picture %}{% break %}{% endif %}{% endfor %}{% endif -%}
+    {%- if sp_hero_pic != "" %}
+    <div class="product-media"><a href="{{ sp_hero.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ sp_hero_pic | relative_url }}" alt="{{ sp_hero.image_alt }}"></a></div>
+    {%- endif %}
     <div>
       <p class="eyebrow">{{ sw.featured_label | default: "Featured" }}</p>
       <h2>{{ sp_hero.title }}</h2>
@@ -56,7 +60,9 @@
       {%- for p in sp_all limit: sp_limit %}
       <article class="product-card{% if p.sold_out %} is-sold-out{% endif %}">
         <a href="{{ p.url | relative_url }}">
-          {%- if p.image and p.image != "" %}<img src="{{ p.image | relative_url }}" alt="{{ p.image_alt }}" loading="lazy">{% endif %}
+          {%- assign sp_pic = p.image | default: "" | strip -%}{%- assign sp_alt = p.image_alt -%}
+          {%- if sp_pic == "" %}{% for pic in p.pictures %}{% if pic.picture and pic.picture != "" %}{% assign sp_pic = pic.picture %}{% assign sp_alt = pic.alt %}{% break %}{% endif %}{% endfor %}{% endif -%}
+          {%- if sp_pic != "" %}<img src="{{ sp_pic | relative_url }}" alt="{{ sp_alt }}" loading="lazy">{% endif %}
           <span class="product-card-text">
             <span class="video-title">{{ p.title }}</span>
             {%- include product-price.html p=p tag="span" small=true %}

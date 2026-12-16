@@ -4,11 +4,13 @@
   list        = from the Reviews list (Pages CMS > Reviews), filtered by "about",
                 a book, and "featured only"
   book_quotes = a book's review quotes (Books)
-  Older sections without "source" use a book's quotes when a book is picked.
+  A section without "source" uses a book's quotes when a book is picked, the
+  reviews typed into it when it has some, and otherwise the Reviews list (the
+  same as the editor's default).
 {%- endcomment -%}
 {%- assign tm = include.sec -%}
 {%- assign tm_source = tm.source | default: "" -%}
-{%- if tm_source == "" -%}{%- if tm.book and tm.book != "" -%}{%- assign tm_source = "book_quotes" -%}{%- else -%}{%- assign tm_source = "typed" -%}{%- endif -%}{%- endif -%}
+{%- if tm_source == "" -%}{%- if tm.book and tm.book != "" -%}{%- assign tm_source = "book_quotes" -%}{%- elsif tm.items.size > 0 -%}{%- assign tm_source = "typed" -%}{%- else -%}{%- assign tm_source = "list" -%}{%- endif -%}{%- endif -%}
 {%- assign tm_kind = "" -%}
 {%- case tm_source -%}
 {%- when "book_quotes" -%}

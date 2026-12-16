@@ -8,16 +8,22 @@ layout: default
 <article class="wrap product-page">
   <div class="product-grid">
     <div class="product-media">
-      {%- if p.image and p.image != "" %}
-      <img src="{{ p.image | relative_url }}" alt="{{ p.image_alt }}" width="600" height="600" data-product-main>
+      {%- comment -%} With no main photo, the first of "More photos" is shown big. {%- endcomment -%}
+      {%- assign p_main = p.image | default: "" | strip -%}
+      {%- assign p_main_alt = p.image_alt -%}
+      {%- if p_main == "" and p_pics.size > 0 %}{% assign p_main = p_pics[0].picture %}{% assign p_main_alt = p_pics[0].alt %}{% endif -%}
+      {%- if p_main != "" %}
+      <img src="{{ p_main | relative_url }}" alt="{{ p_main_alt }}" width="600" height="600" data-product-main>
       {%- endif %}
-      {%- if p_pics.size > 0 %}
+      {%- assign p_count = p_pics.size -%}
+      {%- if p.image and p.image != "" %}{% assign p_count = p_count | plus: 1 %}{% endif -%}
+      {%- if p_count > 1 %}
       <ul class="product-thumbs" aria-label="{{ sw.more_photos | default: 'More photos' }}">
         {%- if p.image and p.image != "" %}
         <li><a href="{{ p.image | relative_url }}" data-product-thumb aria-current="true"><img src="{{ p.image | relative_url }}" alt="{{ p.image_alt | default: p.title }}" loading="lazy" width="80" height="80"></a></li>
         {%- endif %}
         {%- for pic in p_pics %}
-        <li><a href="{{ pic.picture | relative_url }}" data-product-thumb><img src="{{ pic.picture | relative_url }}" alt="{{ pic.alt | default: p.title }}" loading="lazy" width="80" height="80"></a></li>
+        <li><a href="{{ pic.picture | relative_url }}" data-product-thumb{% if forloop.first and p_main == pic.picture %}{% unless p.image and p.image != "" %} aria-current="true"{% endunless %}{% endif %}><img src="{{ pic.picture | relative_url }}" alt="{{ pic.alt | default: p.title }}" loading="lazy" width="80" height="80"></a></li>
         {%- endfor %}
       </ul>
       {%- endif %}

@@ -2,10 +2,22 @@
   Lists the addresses of pages that are switched off ("Show this page on the
   site" off in the editor, or the Newsletter page while the newsletter is off),
   so menus and footers can leave their links out. Sets off_urls: "|/a/|/b/|".
+  Also lists every address the site has (site_urls), so a menu link to a page,
+  book or shop item that was taken off the site ("Show on the site" off) or
+  deleted is left out too, instead of leading to a "page not found".
 {%- endcomment -%}
 {%- assign off_urls = "|" -%}
+{%- assign site_urls = "|" -%}
 {%- for pg in site.pages -%}
   {%- if pg.show_page == false or pg.needs == "newsletter" and site.newsletter.enabled == false -%}
     {%- assign off_urls = off_urls | append: pg.url | append: "|" -%}
   {%- endif -%}
+  {%- assign site_urls = site_urls | append: pg.url | append: "|" -%}
+{%- endfor -%}
+{%- for d in site.documents -%}
+  {%- if d.show_page == false %}{% assign off_urls = off_urls | append: d.url | append: "|" %}{% endif -%}
+  {%- assign site_urls = site_urls | append: d.url | append: "|" -%}
+{%- endfor -%}
+{%- for sf in site.static_files -%}
+  {%- assign site_urls = site_urls | append: sf.path | append: "|" -%}
 {%- endfor -%}

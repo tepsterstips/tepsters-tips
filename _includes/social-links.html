@@ -1,7 +1,8 @@
 {%- comment -%}
   Social media buttons, from the "Social media links" list in the editor
   (_data/social_links.yml). large = with names (About page, sections).
-  Links marked "Hide" are skipped. An email address becomes a mailto: link.
+  Links marked "Hide" are skipped. An email address becomes a mailto: link,
+  and a phone number with the Phone icon a tel: link.
 {%- endcomment -%}
 {%- assign sl_list = site.data.social_links | default: site.social_links -%}
 {%- assign sl_names = include.large -%}
@@ -15,6 +16,7 @@
   {%- assign sl_url = s.url | strip -%}
   {%- assign sl_icon = s.icon | default: "link" -%}
   {%- if sl_url contains "@" %}{% unless sl_url contains "://" or sl_url contains "mailto:" %}{% assign sl_url = "mailto:" | append: sl_url %}{% endunless %}{% endif -%}
+  {%- if sl_icon == "phone" %}{% unless sl_url contains ":" %}{% assign sl_url = "tel:" | append: sl_url | remove: " " | remove: "(" | remove: ")" | remove: "-" | remove: "." %}{% endunless %}{% endif -%}
   {%- assign sl_name = s.name | default: "" | strip -%}{% if sl_name == "" %}{% assign sl_name = sl_icon | capitalize %}{% endif -%}
   <li><a href="{{ sl_url }}" rel="noopener me" data-track="social-{{ sl_icon }}"{% unless sl_names %} aria-label="{{ sl_name }}"{% endunless %}>{% include icon.html name=sl_icon %}{% if sl_names %}<span>{{ sl_name }}</span>{% endif %}</a></li>
   {%- endif %}
