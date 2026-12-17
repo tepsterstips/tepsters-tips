@@ -3,9 +3,10 @@ layout: default
 ---
 {% include page-hero.html eyebrow=page.eyebrow lead=page.lead %}
 <div class="wrap{% unless page.wide %} prose-wrap{% endunless %}">
-  {%- if page.template_note %}
+  {%- assign template_note = page.template_note | default: "" | strip -%}
+  {%- if template_note != "" %}
   <aside class="template-note" role="note">
-    <strong>Template for Tom to review.</strong> {{ page.template_note }}
+    <strong>Template for Tom to review.</strong> {{ template_note }}
   </aside>
   {%- endif %}
   <div class="{% unless page.wide %}prose{% endunless %}">

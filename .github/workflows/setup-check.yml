@@ -32,7 +32,11 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
+      # The newest main, not the commit that started this run: an earlier run
+      # may have saved a newer result since.
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Read the settings, policy pages and shop items
         run: |

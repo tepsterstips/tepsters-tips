@@ -39,7 +39,13 @@ def text(value):
 
 
 def on(value):
+    """Switched on: like a template's `== true`."""
     return value is True or text(value).lower() in ("true", "yes", "on")
+
+
+def not_off(value):
+    """Not switched off: like a template's `!= false` (missing or empty counts as on)."""
+    return value is not False and text(value).lower() not in ("false", "no", "off")
 
 
 def section(config, name):
@@ -54,7 +60,7 @@ def find_problems(bundle):
     problems = []
 
     contact = section(config, "contact")
-    if on(contact.get("show_email", True)) and not text(contact.get("email")):
+    if not_off(contact.get("show_email")) and not text(contact.get("email")):
         problems.append(
             "Contact: Show my email address is on, but no address is typed in. "
             "Type it in Site settings > Contact > Email address shown on the site, "
@@ -75,28 +81,33 @@ def find_problems(bundle):
         )
 
     youtube = section(config, "youtube")
-    if on(youtube.get("update_latest_videos")) and not text(youtube.get("channel_id")).startswith("UC"):
+    # An empty Channel id is fine: tools/update_latest_videos.py then uses the
+    # channel the site was built for. A value not starting with UC is ignored.
+    channel_id = text(youtube.get("channel_id"))
+    if on(youtube.get("update_latest_videos")) and channel_id and not channel_id.startswith("UC"):
         problems.append(
-            "Latest videos: the morning update is on, but the Channel id is empty or "
-            "doesn't start with UC. Fill it in under Site settings > YouTube (it's in "
-            "YouTube Studio, Settings, Channel, Advanced settings)."
+            "Latest videos: the Channel id under Site settings > YouTube doesn't start "
+            "with UC, so it's ignored. Paste the channel id (it starts with UC; YouTube "
+            "shows it under Settings, Advanced settings), not the @name or the link."
         )
 
     podcast = section(config, "podcast")
-    if on(podcast.get("update_from_feed")) and not text(podcast.get("feed_url")):
+    # tools/update_podcast.py stops unless the feed address starts with https://
+    if on(podcast.get("update_from_feed")) and not text(podcast.get("feed_url")).startswith("https://"):
         problems.append(
             "Podcast: filling in episodes from the feed is on, but the RSS feed address "
-            "is empty. Paste it under Site settings > Podcast."
+            "is empty or doesn't start with https:// . Paste it from your podcast host "
+            "under Site settings > Podcast."
         )
 
     shop_on = on(section(config, "shop").get("enabled"))
     if shop_on:
         has_item = False
         for item in products:
-            if not isinstance(item, dict) or not on(item.get("published", True)):
+            if not isinstance(item, dict) or not not_off(item.get("published")):
                 continue
             links = item.get("buy_links") or []
-            if any(
+            if text(item.get("buy_url")) or any(
                 isinstance(l, dict) and text(l.get("url")) and not on(l.get("hide"))
                 for l in links
             ):
@@ -114,7 +125,7 @@ def find_problems(bundle):
             continue
         if key == "shop-policies" and not shop_on:
             continue  # only linked once the shop is open
-        if not on(page.get("show_page", True)):
+        if not not_off(page.get("show_page")):
             continue
         if text(page.get("template_note")):
             problems.append(
