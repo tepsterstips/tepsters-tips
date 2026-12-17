@@ -1782,7 +1782,7 @@ content:
         path: _data/setup_check.yml
         fields:
           - { name: checked, type: string, label: Since, readonly: true }
-          - { name: result, type: string, label: Result, readonly: true }
+          - { name: result, type: string, label: Result, readonly: true, description: "Filled in by the site about a minute after each save of Site settings, a policy page or a shop item (reload this page to see it). It lists only what's half-finished. The step-by-step guide is the [setup checklist](https://github.com/tepsterstips/tepsters-tips/blob/main/owner-guide/SETUP-CHECKLIST.md)." }
           - { name: details, type: text, label: What to do next, readonly: true }
       - name: site-settings
         label: Site settings (name, email, newsletter, shop, links)
@@ -1791,7 +1791,7 @@ content:
         type: file
         path: _config.yml
         fields:
-          - { name: title, type: string, label: Site name, required: true, description: Shown in the header and footer and in Google. }
+          - { name: title, type: string, label: Site name, required: true, description: "Shown in the header and footer and in Google. Setting things up for the first time? The [setup checklist](https://github.com/tepsterstips/tepsters-tips/blob/main/owner-guide/SETUP-CHECKLIST.md) goes through these settings one by one." }
           - { name: tagline, type: string, label: Tagline, description: The short line under the site name. }
           - { name: author_name, type: string, label: Your name as shown on the site }
           - { name: description, type: text, label: Description for Google, description: Used for any page that has no description of its own. }
@@ -1820,7 +1820,7 @@ content:
           - name: newsletter
             type: object
             label: Newsletter
-            description: Fill in ONE of the two addresses. Leave both empty and the sign-up boxes invite people to subscribe on YouTube instead.
+            description: Usually only the sign-up link. Leave it and the form address empty and the sign-up boxes invite people to subscribe on YouTube instead.
             fields:
               - { name: enabled, type: boolean, label: Newsletter on, default: true, description: "Off: the sign-up boxes, the Newsletter page and its links disappear." }
               - { name: signup_url, type: string, label: Link to the newsletter's sign-up page, description: "The simple way: your newsletter service (Buttondown, Kit, MailerLite...) shows a link to its sign-up page for you. Paste it here and every sign-up box on the site uses it." }
@@ -1937,6 +1937,7 @@ content:
           - name: latest_videos
             label: Latest videos (from YouTube)
             type: object
+            description: "Filled in by the site's morning jobs when a result changes, so an old date is normal. Turn the jobs on in Site settings. Every run is listed at [github.com/tepsterstips/tepsters-tips/actions](https://github.com/tepsterstips/tepsters-tips/actions)."
             fields:
               - { name: checked, type: string, label: Since, readonly: true }
               - { name: result, type: string, label: Result, readonly: true }
