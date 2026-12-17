@@ -104,7 +104,10 @@ def find_problems(bundle):
     if shop_on:
         has_item = False
         for item in products:
-            if not isinstance(item, dict) or not not_off(item.get("published")):
+            if not isinstance(item, dict):
+                continue
+            # Jekyll's own rule: hidden when published is false or present but empty.
+            if item.get("published", True) in (None, False):
                 continue
             links = item.get("buy_links") or []
             if text(item.get("buy_url")) or any(
