@@ -5,6 +5,6 @@ latest_videos:
   result: "Off"
   details: "Off in Site settings (Update the latest videos every morning). Nothing to do."
 podcast:
-  checked: ""
-  result: "Not run yet"
-  details: "Shows the result after the next morning run (about 6-7 am Pacific time)."
+  checked: "2026-12-17 01:26 UTC"
+  result: "Off"
+  details: "Off in Site settings (Podcast, fill in new episodes from the feed). Nothing to do."
