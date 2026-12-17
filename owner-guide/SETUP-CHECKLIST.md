@@ -7,7 +7,8 @@ each company's current pricing page before you sign up.
 
 **Not sure what's left?** In the click editor, open **Settings**, then **Setup check**. About a
 minute after each save, it lists anything half-finished (for example an email switch that's on
-with no address) and says what to do next. If it says **All clear**, nothing is half-done.
+with no address) and says what to do next. **All clear** means none of the settings it checks
+is half-done; it can't see your accounts at other companies.
 
 Keep a list of every account you create (website, username, what it's for) somewhere safe, such
 as a password manager.
@@ -71,8 +72,9 @@ then reload the page.
 
 **tepsterstips.com** already works: it's registered, paid several years ahead, and the site is
 live at **https://www.tepsterstips.com**. The only thing left is whose account it's in. For now
-it's held in the site builder's account at Porkbun (the domain company). Steps 5 and 6 move it
-into your own Porkbun account, so that you control it. The site keeps working throughout.
+it's held in the site builder's account at Porkbun (the domain company). Steps 5 and 6 transfer
+the ownership of the name into your own Porkbun account, so that you control it. The site itself
+doesn't move and keeps working throughout.
 
 Your business card says www.tomtepster.com; use www.tepsterstips.com on new cards.
 
@@ -133,7 +135,7 @@ Pick a service with a free starter plan. As of December 2026: **Buttondown** is 
 first 100 subscribers, **Kit** up to 10,000 subscribers, and **MailerLite** up to 250 subscribers
 and 2,500 emails a month (check the current terms when you sign up). Then, in the click editor,
 open **Site settings**, go to **Newsletter**, paste the link to the service's **sign-up page**
-(every service has one; look for "hosted form", "landing page" or "share link") into **Link to
+(most services have one; look for "hosted form", "landing page" or "share link") into **Link to
 the newsletter's sign-up page**, and click **Save**. That's all most people need.
 
 *Advanced, optional:* to have the site's sign-up boxes post straight to the service instead,
@@ -212,7 +214,8 @@ which searches bring people to it.
    `<meta name="google-site-verification" content="abc123..." />`. Copy that whole line (the
    **Copy** button next to it does it).
 3. In the click editor, open **Site settings**, paste it into **Google verification code** (the
-   site uses only the code inside it, so pasting just the code works too), and
+   site uses only the code inside it, so pasting just the code works too; it's normal for the
+   whole tag to stay in the box after you save), and
    click **Save**. Wait 2 minutes, then click **Verify** in Search Console.
 4. Under **Sitemaps**, submit `https://www.tepsterstips.com/sitemap.xml`.
 
@@ -279,7 +282,7 @@ for the item, and an item can have several (see **How the shop works** in HOW-TO
 6. Add products in the click editor (**Shop items**, **New shop item**), with a **Buy
    buttons** line for each place to buy. Then open **Settings**,
    **Policy pages**, **Shipping, returns and refunds**, fill in everything in [square
-   brackets], empty the **Reminder box at the top**, and **Save**. Finally, in **Site
+   brackets], delete the words in the **Reminder box at the top**, and **Save**. Finally, in **Site
    settings**, **Shop**, turn on **Shop is open** and **Save**.
 
 ## 16. Domain records from the editor (15 minutes, optional, after step 6)

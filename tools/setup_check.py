@@ -119,7 +119,7 @@ def find_problems(bundle):
         if text(page.get("template_note")):
             problems.append(
                 f"{label}: the yellow reminder box still shows at the top of the page. "
-                f"Check the page, then empty Reminder box at the top under Settings > "
+                f"Check the page, then delete the words in Reminder box at the top under Settings > "
                 f"Policy pages > {label}."
             )
 
