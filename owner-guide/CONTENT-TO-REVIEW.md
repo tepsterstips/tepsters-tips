@@ -14,7 +14,7 @@ This list points at the parts that need your eye most, and the questions only yo
 3. **Contact email.** Still to be decided. Until it's set, the Contact page invites people to
    comment on a video instead. A message form that emails you is ready too: switch it on with
    your address (SETUP-CHECKLIST.md step 10).
-4. **Amazon Author Page link.** Add it once you've claimed your books (checklist step 12).
+4. **Amazon Author Page link.** Add it once you've claimed your books (checklist step 11).
 5. **Free sample chapter.** You asked for one. If you'd like it, upload a PDF of the chapter in
    the editor (**Books**, **Edit** next to the book, **Free sample to download**). Check your
    KDP Select terms first, since the ebooks are enrolled.

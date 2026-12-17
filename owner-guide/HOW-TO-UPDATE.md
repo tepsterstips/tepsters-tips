@@ -39,10 +39,13 @@ needs; you can ignore the **Upgrade plan** box in the editor.
   else), **Articles and newsletters**, **Videos** (hand-picked videos, playlists and channel
   topics), **Shop items**, **Podcast episodes** (add an episode and a Podcast page and footer
   link appear by themselves).
-- **Settings:** **Site settings** (the site's name and tagline, your email, the contact form,
+- **Settings:** **Setup check** (lists anything half-finished, such as a switch that's on
+  with its address still empty, and what to do next; **All clear** when there's nothing),
+  **Site settings** (the site's name and tagline, your email, the contact form,
   the newsletter, the shop, Amazon links, visitor counts, daily video and podcast updates, and
   verification codes for Google and other services), **Policy pages**, **Redirects (old
-  addresses)**, and **Domain records** (DNS records for your domain, after setup step 16).
+  addresses)**, **Domain records** (DNS records for your domain, after setup step 16), and two
+  read-only result pages: **Domain records: last result** and **Automations: last results**.
 
 **Change a page:** open it under **Pages**. Each page is a list of **sections** from top to
 bottom. Each section shows its number and heading, with a gray tag saying what kind it is.
@@ -228,7 +231,7 @@ for an item works: for example Stripe Payment Links, Square, PayPal, Gumroad, Pa
 Shopify, Fourthwall or Ko-fi. An item can have several buttons (say, **Buy now** with Stripe
 and **Buy on Etsy**). If a service gives you code instead of a link (a ready-made Buy button
 or cart), add a **Code from another service** section to a page and paste it there. Fees and
-sales tax differ by service: see setup step 14.
+sales tax differ by service: see setup step 15.
 
 **Good to know about Site settings:** it saves the site's main settings file, `_config.yml`.
 The first save there removes the `#` notes from that file (the form's own descriptions explain

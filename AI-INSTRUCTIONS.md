@@ -189,8 +189,14 @@ change. Keep answers short, and give one complete file per message.
   `_config.yml`. Templates must treat a missing setting like an empty one: write
   `{% if site.x and site.x != "" %}`, never `{% if site.x != "" %}`.
 - **Google Search Console code:** `google_search_console_code` in `_config.yml` adds the
-  `google-site-verification` meta tag. Don't use the key `google_site_verification`: the SEO
-  plugin prints an empty tag for it when it is blank.
+  `google-site-verification` meta tag. It may hold the bare code or the whole `<meta>` tag
+  (the layout keeps only its `content="..."`). Don't use the key `google_site_verification`:
+  the SEO plugin prints an empty tag for it when it is blank.
+- **Setup check:** `.github/workflows/setup-check.yml` runs `tools/setup_check.py` after each
+  save of `_config.yml`, a policy page or a shop item, and writes `_data/setup_check.yml`
+  (read-only in Pages CMS under Settings, Setup check). It lists only half-finished settings.
+  When you add a setting that only works once something else is filled in, add a check there,
+  matching the template's own rule.
 
 ## Business facts to respect
 

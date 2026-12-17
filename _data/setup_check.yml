@@ -1,0 +1,5 @@
+# Filled in by the site after each save of the settings, policy pages or
+# shop items (.github/workflows/setup-check.yml). Changes here do nothing.
+checked: "2026-12-17 01:48 UTC"
+result: "4 things to finish"
+details: "- Contact: Show my email address is on, but no address is typed in. Type it in Site settings > Contact > Email address shown on the site, or turn the switch off.\n- Privacy policy: the yellow reminder box still shows at the top of the page. Check the page, then empty Reminder box at the top under Settings > Policy pages > Privacy policy.\n- Terms of use: the yellow reminder box still shows at the top of the page. Check the page, then empty Reminder box at the top under Settings > Policy pages > Terms of use.\n- Cookie notice: the yellow reminder box still shows at the top of the page. Check the page, then empty Reminder box at the top under Settings > Policy pages > Cookie notice."

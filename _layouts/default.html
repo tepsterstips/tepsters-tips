@@ -64,8 +64,14 @@
   <meta name="robots" content="noindex, nofollow">
   {%- endif %}
   {% seo %}
-  {%- if site.google_search_console_code and site.google_search_console_code != "" %}
-  <meta name="google-site-verification" content="{{ site.google_search_console_code }}">
+  {%- comment -%} Google's code: the bare code, or the whole tag Search Console shows (then only its content="..." is used). {%- endcomment -%}
+  {%- assign gsc_code = site.google_search_console_code | default: "" | strip | replace: "“", '"' | replace: "”", '"' | replace: "‘", "'" | replace: "’", "'" | replace: "'", '"' -%}
+  {%- if gsc_code contains 'content="' -%}
+  {%- assign gsc_code = gsc_code | split: 'content="' | last | split: '"' | first | strip -%}
+  {%- endif -%}
+  {%- if gsc_code != "" and gsc_code contains "<" or gsc_code contains ">" or gsc_code contains '"' -%}{%- assign gsc_code = "" -%}{%- endif -%}
+  {%- if gsc_code != "" %}
+  <meta name="google-site-verification" content="{{ gsc_code | escape }}">
   {%- endif %}
   {%- comment -%} Other services' verification tags, pasted whole in Site settings; only their name and code are used. {%- endcomment -%}
   {%- for vt in site.verification_tags %}

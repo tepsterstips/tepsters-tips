@@ -880,7 +880,7 @@ components:
           - { name: eyebrow, type: string, label: Small label (optional), description: Leave these three empty to use the words from Words around the site. }
           - { name: heading, type: string, label: Heading (optional) }
           - { name: text, type: text, label: Words under the heading (optional) }
-          - { name: gift, type: string, label: Free gift line (optional), description: "e.g. Free: the first chapter of my book. Send the gift itself from your newsletter service's welcome email (setup checklist, step 8). Leave empty to use the one in Words around the site." }
+          - { name: gift, type: string, label: Free gift line (optional), description: "e.g. Free: the first chapter of my book. Send the gift itself from your newsletter service's welcome email. Leave empty to use the one in Words around the site." }
           - { name: gift_picture, type: image, label: Picture of the gift (optional), description: e.g. the book cover. }
           - { name: gift_alt, type: string, label: Describe the picture (for people who can't see it) }
           - { name: hide, component: hide }
@@ -1391,7 +1391,7 @@ content:
               - { name: link_button, type: string, label: Button words when you use a sign-up page link }
               - { name: not_ready_text, type: text, label: Words shown until a newsletter service is set up }
               - { name: not_ready_button, type: string, label: Button shown until then }
-              - { name: gift, type: string, label: "Free gift line on every sign-up box (optional)", description: "e.g. Free: the first chapter of my book. The newsletter service's welcome email sends the gift (setup checklist, step 8)." }
+              - { name: gift, type: string, label: "Free gift line on every sign-up box (optional)", description: "e.g. Free: the first chapter of my book. Set up your newsletter service's welcome email to send the gift or a link to it." }
               - { name: gift_picture, type: image, label: Picture of the gift (optional) }
               - { name: gift_alt, type: string, label: Describe the picture }
           - name: contact
@@ -1774,9 +1774,20 @@ content:
     label: Settings
     type: group
     items:
+      - name: setup-check
+        label: Setup check (anything half-finished)
+        icon: CheckList
+        description: "Filled in by the site about a minute after each save of Site settings, a policy page or a shop item. It lists only what's half-finished, with what to do next. The full step-by-step setup guide: [setup checklist](https://github.com/tepsterstips/tepsters-tips/blob/main/owner-guide/SETUP-CHECKLIST.md)."
+        type: file
+        path: _data/setup_check.yml
+        fields:
+          - { name: checked, type: string, label: Since, readonly: true }
+          - { name: result, type: string, label: Result, readonly: true }
+          - { name: details, type: text, label: What to do next, readonly: true }
       - name: site-settings
         label: Site settings (name, email, newsletter, shop, links)
         icon: Settings01
+        description: "First time here? The [setup checklist](https://github.com/tepsterstips/tepsters-tips/blob/main/owner-guide/SETUP-CHECKLIST.md) goes through these one by one. After you save, Setup check (just above in the menu) lists anything left half-finished."
         type: file
         path: _config.yml
         fields:
@@ -1785,7 +1796,7 @@ content:
           - { name: author_name, type: string, label: Your name as shown on the site }
           - { name: description, type: text, label: Description for Google, description: Used for any page that has no description of its own. }
           - { name: indexable, type: boolean, label: Let Google and other search engines list the site, description: Turn off to hide the whole site from search results. }
-          - { name: google_search_console_code, type: string, label: Google verification code, description: "Optional. From Google Search Console's HTML tag: paste only the code inside content=\"...\" (setup step 15)." }
+          - { name: google_search_console_code, type: string, label: Google verification code, description: "Optional. In Google Search Console choose HTML tag as the way to verify, then paste the whole tag it shows, or only the code inside content=\"...\": either works. Save, wait 2 minutes, then click Verify." }
           - name: verification_tags
             type: object
             label: Other services' verification tags (Bing, Pinterest, Facebook and others)
@@ -1812,9 +1823,9 @@ content:
             description: Fill in ONE of the two addresses. Leave both empty and the sign-up boxes invite people to subscribe on YouTube instead.
             fields:
               - { name: enabled, type: boolean, label: Newsletter on, default: true, description: "Off: the sign-up boxes, the Newsletter page and its links disappear." }
-              - { name: signup_url, type: string, label: Link to the newsletter's sign-up page }
-              - { name: form_action, type: string, label: Sign-up form address, description: "The action=\"...\" address from the service's embedded form." }
-              - { name: email_field, type: string, label: Name of the form's email box, description: Usually email. }
+              - { name: signup_url, type: string, label: Link to the newsletter's sign-up page, description: "The simple way: your newsletter service (Buttondown, Kit, MailerLite...) shows a link to its sign-up page for you. Paste it here and every sign-up box on the site uses it." }
+              - { name: form_action, type: string, label: "Sign-up form address (advanced, usually empty)", description: "Only if you'd rather have the sign-up box post straight to the service: the action=\"...\" address from its embedded form. The link above is simpler." }
+              - { name: email_field, type: string, label: "Name of the form's email box (advanced)", description: "Only with the form address above. Usually email." }
           - name: shop
             type: object
             label: Shop
@@ -1878,11 +1889,11 @@ content:
           - { name: to, type: string, label: New address, required: true, description: "A page on this site, e.g. /books/ , or another site starting with https://" }
       - name: domain-records
         label: Domain records (DNS, advanced)
-        description: "For records a service asks you to add to your domain (email at your domain, verification codes). Each save sends the list to Porkbun once the one-time setup is done (setup checklist, step 16)."
+        description: "For records a service asks you to add to your domain (email at your domain, verification codes). Each save sends the list to Porkbun once the one-time setup is done: a Porkbun API key saved in GitHub (the setup checklist, Domain records from the editor, explains it)."
         type: file
         path: _data/dns.yml
         fields:
-          - { name: enabled, type: boolean, label: Send these records to Porkbun, default: false, description: "Needs the one-time setup in the setup checklist (step 16). Then every save sends the list. The result shows under Domain records: last result about a minute later." }
+          - { name: enabled, type: boolean, label: Send these records to Porkbun, default: false, description: "Needs the one-time Porkbun key setup (setup checklist, Domain records from the editor). Then every save sends the list. The result shows under Domain records: last result about a minute later." }
           - { name: test_only, type: boolean, label: "Test run only (nothing changes at Porkbun)", default: true, description: "Leave on for the first save: the result checks the keys and lists what would be added. Then turn it off and save again to add them." }
           - { name: domain, type: string, label: Domain, default: tepsterstips.com, required: true }
           - name: records

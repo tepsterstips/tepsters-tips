@@ -1,0 +1,70 @@
+# Fills in Settings > "Setup check" in Pages CMS: a short list of settings
+# that are half-finished (for example the shop is open but has no items).
+# Runs a minute after each save of Site settings, a policy page or a shop item.
+# It only reads the site's own files; see tools/setup_check.py.
+
+name: Setup check
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - _config.yml
+      - privacy.md
+      - terms.md
+      - cookies.md
+      - accessibility.md
+      - affiliate-disclosure.md
+      - shop-policies.md
+      - "_products/**"
+      - tools/setup_check.py
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: setup-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read the settings, policy pages and shop items
+        run: |
+          ruby -ryaml -rjson -rdate -e '
+            def yload(text) = YAML.safe_load(text, permitted_classes: [Date, Time], aliases: true)
+            def front(path)
+              return nil unless File.exist?(path)
+              parts = File.read(path).split(/^---\s*$/, 3)
+              parts.length >= 3 ? (yload(parts[1]) || {}) : {}
+            end
+            pages = %w[privacy terms cookies accessibility affiliate-disclosure shop-policies]
+              .to_h { |n| [n, front("#{n}.md")] }
+            products = Dir["_products/*.md"].sort.reject { |p| File.basename(p) == "example-product.md" }
+              .map { |p| front(p) }
+            print JSON.generate({ config: yload(File.read("_config.yml")) || {}, pages: pages, products: products })
+          ' > "$RUNNER_TEMP/setup.json"
+
+      - name: Check for half-finished settings
+        run: python3 tools/setup_check.py "$RUNNER_TEMP/setup.json"
+
+      - name: Save if the result changed, then rebuild the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- _data/setup_check.yml && git ls-files --error-unmatch _data/setup_check.yml >/dev/null 2>&1; then
+            echo "Nothing new to save."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/setup_check.yml
+          git commit -m "Update the setup check"
+          git pull --rebase --quiet
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true

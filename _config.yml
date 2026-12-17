@@ -34,7 +34,8 @@ baseurl: ""
 indexable: true
 
 # Google Search Console "HTML tag" code (only the part inside content="...").
-# Leave "" until Google asks for it (SETUP-CHECKLIST.md, step 15).
+# Leave "" until Google asks for it (SETUP-CHECKLIST.md, step 12). The whole
+# <meta> tag works too: the site uses only the code inside content="...".
 google_search_console_code: ""
 
 # Other services' verification tags (Bing, Pinterest, Facebook...), each pasted

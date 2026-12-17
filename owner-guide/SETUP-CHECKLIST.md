@@ -1,8 +1,13 @@
 # Setup checklist
 
-Things only you can set up, because they are accounts in your own name. Do them in order. Each
-step says roughly how long it takes. Prices and plans change, so check each company's current
-pricing page before you sign up.
+Things only you can set up, because they are accounts in your own name. There are three parts:
+**Part 1** (your accounts, in order), **Part 2** (the main features, any order) and **Part 3**
+(optional extras). Each step says roughly how long it takes. Prices and plans change, so check
+each company's current pricing page before you sign up.
+
+**Not sure what's left?** In the click editor, open **Settings**, then **Setup check**. About a
+minute after each save, it lists anything half-finished (for example an email switch that's on
+with no address) and says what to do next. If it says **All clear**, nothing is half-done.
 
 Keep a list of every account you create (website, username, what it's for) somewhere safe, such
 as a password manager.
@@ -13,6 +18,10 @@ will walk you through one click at a time. Never type a password, sign-in code o
 into an AI chat.
 
 ---
+
+# Part 1: your accounts and the web address (do these first, in order)
+
+About an hour in all. After this, the site, the editor and the web address are all in your name.
 
 ## 1. Turn on two-step sign-in for your main email (10 minutes)
 
@@ -58,11 +67,12 @@ already switched on for your site; you only sign in.
 If **tepsters-tips** isn't in the list, you haven't joined the group yet: do point 1 above,
 then reload the page.
 
-## 4. Your web address: tepsterstips.com (nothing to buy)
+## 4. About your web address, tepsterstips.com (just reading, nothing to buy)
 
-**tepsterstips.com** is registered for you, paid several years ahead, and connected to the
-site, which is live at **https://www.tepsterstips.com**. For now the address is held in another
-Porkbun account (Porkbun is the domain company); step 6 moves it into your own.
+**tepsterstips.com** already works: it's registered, paid several years ahead, and the site is
+live at **https://www.tepsterstips.com**. The only thing left is whose account it's in. For now
+it's held in the site builder's account at Porkbun (the domain company). Steps 5 and 6 move it
+into your own Porkbun account, so that you control it. The site keeps working throughout.
 
 Your business card says www.tomtepster.com; use www.tepsterstips.com on new cards.
 
@@ -70,10 +80,11 @@ Your business card says www.tomtepster.com; use www.tepsterstips.com on new card
 
 1. Sign up at **porkbun.com** with your own email address.
 2. In your account settings, turn on **two-factor authentication**.
-3. If Porkbun asks you to verify your ID, do it. (Porkbun checks the ID of new accounts before
-   domains can move between accounts.)
-4. Send your Porkbun username to the person who built the site. Never send a password or a
-   sign-in code.
+3. If Porkbun asks you to verify your ID, finish that **before** the next point. (Porkbun
+   checks the ID of new accounts before domains can move between accounts, and the move in
+   step 6 expires if it waits too long.)
+4. Then send your Porkbun username to the person who built the site. Never send a password or
+   a sign-in code.
 
 ## 6. Take ownership of the web address (15 minutes)
 
@@ -94,6 +105,10 @@ The site is already in the shared **tepsterstips** organization from step 3, and
 address already points to it. Just check, in Porkbun's DNS for tepsterstips.com, that the
 **CNAME** record whose Host is `www` has the Answer `tepsterstips.github.io`, and leave the four
 **A** records as they are.
+
+# Part 2: switch on the main features (any order, whenever you like)
+
+Each one is a few settings in the click editor. Skip any you don't want yet.
 
 ## 7. Email at your web address (30 minutes)
 
@@ -117,15 +132,14 @@ shown on the site**, and click **Save**. It will appear on the Contact page and 
 Pick a service with a free starter plan. As of December 2026: **Buttondown** is free for the
 first 100 subscribers, **Kit** up to 10,000 subscribers, and **MailerLite** up to 250 subscribers
 and 2,500 emails a month (check the current terms when you sign up). Then, in the click editor,
-open **Site settings**, go to **Newsletter**, and either:
+open **Site settings**, go to **Newsletter**, paste the link to the service's **sign-up page**
+(every service has one; look for "hosted form", "landing page" or "share link") into **Link to
+the newsletter's sign-up page**, and click **Save**. That's all most people need.
 
-- paste the link to its **hosted sign-up page** into **Link to the newsletter's sign-up page**,
-  **or**
-- paste the address its **embedded form** posts to (in the form's HTML it's the `action="..."`
-  part) into **Sign-up form address**, and put the name of its email box in **Name of the form's
-  email box**.
-
-Click **Save**.
+*Advanced, optional:* to have the site's sign-up boxes post straight to the service instead,
+leave that link empty and paste the address its **embedded form** posts to (in the form's HTML
+it's the `action="..."` part) into **Sign-up form address**, with the name of its email box in
+**Name of the form's email box**.
 
 The sign-up boxes across the site switch on by themselves. If the service gives you only a
 code to paste (an "embed" form), you can instead add a **Code from another service** section
@@ -181,19 +195,34 @@ you'd rather people skip that step. To use a different form service (for example
 paste the form address it gives you into **Use a different form service instead**. To stop
 the form, turn off **Show the message form on the Contact page**.
 
-## 11. Visitor counts (10 minutes, optional)
-
-Sign up at **goatcounter.com** (privacy-friendly, no cookies; check that its plans fit a site that
-sells books). Choose a code such as `tepsterstips`, then put it in **Site settings**, **Visitor
-counts**, **GoatCounter code**, and **Save**. You'll see visits, popular pages, and clicks to YouTube and Amazon on your
-GoatCounter dashboard. **Count visitors** in the same place turns counting off without deleting
-the code.
-
-## 12. Amazon Author Page (15 minutes)
+## 11. Amazon Author Page (15 minutes)
 
 1. Sign in at **author.amazon.com** with your KDP login and claim both books.
 2. Copy your Author Page link into **Site settings**, **Amazon**, **Amazon Author Page link**,
    and **Save**. The Author Page button appears on the Books page.
+
+## 12. Help Google find your site (20 minutes)
+
+The site is already open to search engines. This step helps Google find it sooner and shows you
+which searches bring people to it.
+
+1. Go to **search.google.com/search-console** and add a property. Choose **URL prefix** and
+   type `https://www.tepsterstips.com/`.
+2. When it asks how to verify, choose **HTML tag**. It shows a line like
+   `<meta name="google-site-verification" content="abc123..." />`. Copy that whole line (the
+   **Copy** button next to it does it).
+3. In the click editor, open **Site settings**, paste it into **Google verification code** (the
+   site uses only the code inside it, so pasting just the code works too), and
+   click **Save**. Wait 2 minutes, then click **Verify** in Search Console.
+4. Under **Sitemaps**, submit `https://www.tepsterstips.com/sitemap.xml`.
+
+**Other search engines and services** (Bing, Pinterest, Facebook and others) ask for the same
+kind of tag. Copy the **whole** tag they show, then in **Site settings**, under **Other services'
+verification tags**, click **Add item**, type the service's name, paste the tag, and click
+**Save**. If a service offers a DNS record instead, you can add that under **Domain records**
+(step 16).
+
+# Part 3: optional extras (only if and when you want them)
 
 ## 13. Amazon Associates (20 minutes, optional)
 
@@ -205,7 +234,15 @@ the code.
 3. In **Site settings**, **Amazon**, turn on **I'm an Amazon Associate** and **Save**. The
    required disclosure appears automatically.
 
-## 14. Open the shop (when you're ready)
+## 14. Visitor counts (10 minutes, optional)
+
+Sign up at **goatcounter.com** (privacy-friendly, no cookies; check that its plans fit a site that
+sells books). Choose a code such as `tepsterstips`, then put it in **Site settings**, **Visitor
+counts**, **GoatCounter code**, and **Save**. You'll see visits, popular pages, and clicks to YouTube and Amazon on your
+GoatCounter dashboard. **Count visitors** in the same place turns counting off without deleting
+the code.
+
+## 15. Open the shop (when you're ready)
 
 The site shows your items and their **Buy** buttons; a store or payment service takes the
 payment and tells you about the order. Each **Buy** button is the link that service gives you
@@ -244,26 +281,6 @@ for the item, and an item can have several (see **How the shop works** in HOW-TO
    **Policy pages**, **Shipping, returns and refunds**, fill in everything in [square
    brackets], empty the **Reminder box at the top**, and **Save**. Finally, in **Site
    settings**, **Shop**, turn on **Shop is open** and **Save**.
-
-## 15. Help Google find your site (20 minutes)
-
-The site is already open to search engines. This step helps Google find it sooner and shows you
-which searches bring people to it.
-
-1. Go to **search.google.com/search-console** and add a property. Choose **URL prefix** and
-   type `https://www.tepsterstips.com/`.
-2. When it asks how to verify, choose **HTML tag**. It shows a line like
-   `<meta name="google-site-verification" content="abc123..." />`. Copy only the code inside the
-   quotes after `content=`.
-3. In the click editor, open **Site settings**, paste it into **Google verification code**, and
-   click **Save**. Wait 2 minutes, then click **Verify** in Search Console.
-4. Under **Sitemaps**, submit `https://www.tepsterstips.com/sitemap.xml`.
-
-**Other search engines and services** (Bing, Pinterest, Facebook and others) ask for the same
-kind of tag. Copy the **whole** tag they show, then in **Site settings**, under **Other services'
-verification tags**, click **Add item**, type the service's name, paste the tag, and click
-**Save**. If a service offers a DNS record instead, you can add that under **Domain records**
-(step 16).
 
 ## 16. Domain records from the editor (15 minutes, optional, after step 6)
 
